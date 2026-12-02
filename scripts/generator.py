@@ -105,6 +105,10 @@ for strategy in ["sat-unsat", "unsat-sat"]:
         CONFIGS.append(dict(**BASE, progression=progression, opt_strategy=strategy))
         
 CONFIGS.append(dict(**BEST, opt_strategy="binary"))
+CONFIGS.append(dict(**BASE, opt_strategy="binary"))
+# unsat-sat with progression 1 (sat-unsat with progression 1 is above)
+CONFIGS.append(dict(**BEST, progression="1", opt_strategy="unsat-sat"))
+CONFIGS.append(dict(**BASE, progression="1", opt_strategy="unsat-sat"))
 
 COMMON = {"lang": "cpp", "verbose": "progression-last-model"}
 
