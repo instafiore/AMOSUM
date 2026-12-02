@@ -1,6 +1,7 @@
 """Helpers for the JLS results: load the TSV runs, add the metrics, build the tables and write them to Excel.
 
-Used by `load.ipynb` (results_tsv -> results_csv) and `analysis_tables.ipynb` (results_csv -> results_xlsx).
+Used by `load.ipynb` (results_tsv -> results_csv), `analysis_tables.ipynb` (results_csv -> results_xlsx) and
+`paper.ipynb` (results_csv -> paper/xlsx, paper/latex).
 """
 import re
 from pathlib import Path
@@ -267,3 +268,88 @@ def to_xlsx(name: str, table: pd.DataFrame, pivot: Optional[pd.DataFrame] = None
         if pivot is not None:
             pivot.to_excel(w, sheet_name="pivot")
     return path
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# paper (paper.ipynb): the comparisons of the paper, LaTeX in the CILC table style
+# --------------------------------------------------------------------------------------------------------------------
+
+PAPER_DIR = HERE / "paper"
+PAPER_BENCHMARKS = ["CA", "GA", "K", "TSP", "WGC", "WOD"]
+PAPER_METRICS = ["optimum", "score", "win"]
+METRIC_HEADERS = {"optimum": "O", "score": "Score", "win": "Win"}
+PAPER_CAPTION = (r"in terms of \textit{Optimum Found} ($O$), \textit{Score}, and \textit{Win}. "
+                 "Bold values indicate the best result for each metric and benchmark.")
+
+
+def paper_section(df: pd.DataFrame, solvers: Dict[str, str]):
+    """The runs of clingo (always, the first row) and of the given solvers ({solver: display name}), with the metrics
+    recomputed among them; returns (runs, display names in order)."""
+    solvers = {"clingo": "clingo", **solvers}
+    df = df[df["solver"].isin(solvers)]
+    missing = set(solvers) - set(df["solver"])
+    assert not missing, f"no runs of {missing}"
+    assert check_complete(df).empty, "some instances lack a run of some solver"
+    df = add_metrics(df)
+    df["solver"] = df["solver"].map(solvers)
+    return df, list(solvers.values())
+
+
+def paper_pivot(df: pd.DataFrame, names: List[str], benchmarks: List[str] = PAPER_BENCHMARKS,
+                metrics: List[str] = PAPER_METRICS) -> pd.DataFrame:
+    """Rows the solvers (in the order of names), columns (benchmark, metric) plus a Total group."""
+    p = metrics_pivot(df, ["bench"], metrics=metrics, rows="solver")
+    benches = [b for b in benchmarks if b in p.columns.get_level_values(0)] + ["Total"]
+    p = p.reindex(index=names, columns=pd.MultiIndex.from_product([benches, metrics]))
+    p.index.name = "Solver"
+    p.columns.names = ["Benchmark", "metric"]
+    return p
+
+
+def paper_ranking(df: pd.DataFrame) -> pd.DataFrame:
+    """Total score, wins and optima per amomaximize solver (clingo excluded), best first (score, then win, then
+    optimum)."""
+    t = metrics_table(df[df["solver"] != "clingo"], []).set_index("solver")[["score", "win", "optimum"]]
+    return t.sort_values(["score", "win", "optimum"], ascending=False)
+
+
+def paper_latex(p: pd.DataFrame, caption: str, label: str, resize: Optional[bool] = None) -> str:
+    """The CILC table style, transposed: a row per solver, a group of O / Score / Win per benchmark (and Total), the
+    best value of each column in bold (ties all bold, zeros never).
+    resize: wrap the tabular in \\resizebox{\\textwidth}{!} (default: more than 3 groups of columns)."""
+    groups = list(dict.fromkeys(p.columns.get_level_values(0)))
+    metrics = list(dict.fromkeys(p.columns.get_level_values(1)))
+    resize = len(groups) > 3 if resize is None else resize
+    fmt = {"optimum": lambda v: str(int(v)), "win": lambda v: str(int(v)), "score": "{:.3f}".format}
+    lines = [r"\begin{table}[t]", ""]
+    if resize:
+        lines.append(r"\resizebox{\textwidth}{!}{%")
+    lines += [r"\begin{tabular}{l" + "l" * len(metrics) * len(groups) + "}", r"\toprule",
+              " & " + " & ".join(rf"\multicolumn{{{len(metrics)}}}{{c}}{{{g}}}" for g in groups) + r" \\",
+              "Solver & " + " & ".join(METRIC_HEADERS[m] for _ in groups for m in metrics) + r" \\", r"\midrule"]
+    best = p.max()
+    for name, row in p.iterrows():
+        cells = []
+        for g in groups:
+            for m in metrics:
+                v = row[(g, m)]
+                s = fmt[m](v)
+                cells.append(rf"\textbf{{{s}}}" if v == best[(g, m)] and v != 0 else s)
+        lines.append(rf"\textsc{{{name}}} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    if resize:
+        lines.append("}")
+    lines += [rf"\caption{{{caption}}}", rf"\label{{{label}}}", r"\end{table}", ""]
+    return "\n".join(lines)
+
+
+def paper_save(number: int, name: str, df: pd.DataFrame, names: List[str], caption: str,
+               out_dir: Path = PAPER_DIR) -> pd.DataFrame:
+    """<out_dir>/xlsx/<number>_<name>.xlsx (table: one row per benchmark and solver; pivot) and
+    <out_dir>/latex/<number>_<name>.tex (label tab:<name>; the caption followed by PAPER_CAPTION); returns the pivot."""
+    p = paper_pivot(df, names)
+    to_xlsx(f"{number}_{name}", metrics_table(df, ["bench"]), p, xlsx_dir=Path(out_dir) / "xlsx")
+    latex_dir = Path(out_dir) / "latex"
+    latex_dir.mkdir(parents=True, exist_ok=True)
+    (latex_dir / f"{number}_{name}.tex").write_text(paper_latex(p, f"{caption} {PAPER_CAPTION}", f"tab:{name}"))
+    return p

@@ -31,6 +31,8 @@ share/python-wheels/
 *.egg
 MANIFEST
 
+/Users/instafiore/Workspace/AMOSUM/experiments/results/JLS/results_csv/results.csv
+
 *tmp*
 
 # PyInstaller
