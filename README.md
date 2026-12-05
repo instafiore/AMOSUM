@@ -70,17 +70,6 @@ environment (`WASP_EXE`, set at every `conda activate`), then checks the three c
 `--wasp` can be left out if `WASP_EXE` is already set or `wasp` is on the `PATH`; without WASP, `amowasp` is not set
 up. `./install.sh --no-pip` only rebuilds `amoclingo-core`; `./install.sh --help` lists the options.
 
-## Additional build step for the IJCAI version
-
-To build the IJCAI version, run:
-
-```bash
-source ./install_ijcai_version.sh [<path_to_wasp_exe>]
-```
-
-The `<path_to_wasp_exe>` argument is optional if the executable is already available through the environment configuration.
-
-
 ---
 
 # Usage
@@ -164,25 +153,51 @@ amoclingo tests/benchmarks/kn_toy_max/encoding-amomaximize.asp tests/benchmarks/
 
 ---
 
-# IJCAI Version
+# Benchmarks of the paper
 
-## AMOWASP-BASE-PY
+`benchmarks/` holds the encodings of the six optimization benchmarks of the experimental evaluation, one folder each:
+
+| Folder | Benchmark | Instances |
+|---|---|---|
+| `CombinatorialAuctionsOpt` | Combinatorial Auctions (CA) | 170 |
+| `GroupAssignmentOpt` | Group Assignment (GA) | 280 |
+| `KnapsackOpt` | Knapsack (K) | 100 |
+| `TspOpt` | Traveling Salesman Problem (TSP) | 100 |
+| `GraphColouringOpt` | Weighted Graph Coloring (WGC) | 300 |
+| `WOD` | Weighted Operator Dispatch (WOD) | 100 |
+
+Each folder has three encodings:
+
+- `encoding-amosum-amo.asp`: the encoding with `#amomaximize`, for `amoclingo`;
+- `encoding-plain-amo.asp`: the same problem with `#maximize` and plain AMO constraints, for `clingo`;
+- `encoding-checker.asp`: a checker of the answer sets.
+
+The instances are not included in the repository.
+
+## Configurations
+
+The algorithms of the paper are selected by `--opt-strategy` and `--progression`, with `--reason ijcai --lazy false`:
+
+| Paper | Options |
+|---|---|
+| SU-$1$, SU-$n$, SU-$n^2$, SU-$2^n$ | `--opt-strategy sat-unsat --progression 1` (`n`, `n^2`, `2^n`) |
+| US-$1$, US-$n$, US-$n^2$, US-$2^n$ | `--opt-strategy unsat-sat --progression 1` (`n`, `n^2`, `2^n`) |
+| BS | `--opt-strategy binary` |
+
+For example:
 
 ```bash
-bash amosum/ijcai_version/AMOSUM/amowasp-base.sh <encoding> <instance>
+amoclingo benchmarks/TspOpt/encoding-amosum-amo.asp <instance> --reason ijcai --lazy false \
+    --opt-strategy sat-unsat --progression n
 ```
 
-## AMOCLINGO-BASE-PY
+and the baseline:
 
 ```bash
-bash amosum/ijcai_version/AMOSUM/amoclingo-base-py.sh <encoding> <instance>
+clingo benchmarks/TspOpt/encoding-plain-amo.asp <instance>
 ```
 
-## AMOCLINGO-BASE-C
-
-```bash
-bash amosum/ijcai_version/AMOSUM/amoclingo-base-c.sh <encoding> <instance>
-```
+Each run had a time limit of 20 minutes and a memory limit of 8 GB.
 
 ---
 
