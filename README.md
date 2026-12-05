@@ -1,56 +1,48 @@
-# AMOSUM
+# Model-Guided Answer Set Optimization with At-Most-One Constraints
 
-**AMOSUM** introduces a novel class of constraints for **Answer Set Programming (ASP)** that tightly integrates the propagation capabilities of **sum aggregates** and **at-most-one (AMO)** constraints.
+This repository contains the implementation, the benchmark encodings and the instructions to reproduce the
+experiments of the paper
 
-ASP provides highly expressive modeling features, but many real-world applications require stronger inference during solving. Aggregates such as `sum` and `count`, together with exclusivity constraints like `amo`, are widely used in practical encodings. However, when these constraints are handled independently, propagation often misses deterministic consequences that emerge from their interaction.
+> M. Alviano, C. Dodaro, S. Fiorentino.
+> *Model-Guided Answer Set Optimization with At-Most-One Constraints.*
 
-**AMOSUM overcomes this limitation by unifying both forms of reasoning into a single constraint framework.**
+In several applications of Answer Set Programming (ASP), the literals contributing to the objective function are also
+subject to At-Most-One (AMO) constraints. The paper introduces the **`#amomaximize`** statement, which extends
+`#maximize` by embedding such constraints into the objective function, and computes its optima with the **`amosum`**
+propagator (Alviano, Dodaro, Fiorentino, Maratea, IJCAI 2024) inside three model-guided algorithms:
 
----
+- **SAT-UNSAT** (`su`): from a first stable model upwards, each bound asks for an improvement of `upd(step)`;
+- **UNSAT-SAT** (`us`): from the largest possible value downwards, each UNSAT bound lowers the next one by `upd(step)`;
+- **binary search** (`bs`): the middle of the interval between the best value found and the smallest UNSAT bound.
 
-# Overview
-
-AMOSUM constraints exploit the synergy between:
-
-- the additive reasoning of `sum` aggregates, and
-- the exclusivity reasoning of `amo` constraints.
-
-This integration enables significantly stronger propagation than treating the constraints separately.
-
-This repository provides:
-
-- A **novel constraint class** combining `sum` and `amo`
-- A **generalized notion of maximum achievable sum**, extending propagation beyond previously studied approaches
-- **Sound propagation rules**, including propagation on false literals
-- Efficient algorithms for computing **minimal reasons**, improving clause learning and reducing the search space
-- A complete **theoretical framework** together with **practical solver implementations**
+`upd` is a user-defined function of the step counter (`1`, `n`, `n^2`, `2^n`, ...), which generalizes the linear
+SAT-UNSAT and UNSAT-SAT strategies.
 
 ---
 
-# Features
+# The language
 
-AMOSUM includes:
+`#amomaximize` has the syntax of an `#amosum` constraint without the bound. Each element is
+`weight, terms : literals [group]`; the literals of the same group are subject to an AMO constraint, and the sum of
+the weights of the true literals is maximized. For example (Combinatorial Auctions, `benchmarks/CombinatorialAuctionsOpt`):
 
-- Native language extensions:
-  - `amosum` — **at-most-sum constraints**
-  - `eosum` — **exactly-one-sum constraints**
-- Implementations for both **Clingo** and **WASP**
-- **C++ propagators**
-- **Python propagators**
-- **Lazy propagation support**
-- An **experimental evaluation framework**
+```prolog
+{ x(I) } :- bid(I, _).
+:- x(B1), x(B2), package(B1, Item), package(B2, Item), B1 < B2.
+#amomaximize{ Value, I, G : x(I), bid(I, Value), group(I, G) [G] }.
+```
 
-Experimental results demonstrate **substantial performance improvements**, including **orders-of-magnitude speedups** on several benchmark domains.
+The repository also supports the `#amosum` and `#eosum` constraints of the IJCAI 2024 paper
+(`#amosum{ W, T : L [G] } >= B.`, with at most / exactly one true literal per group).
 
 ---
 
 # Dependencies
 
-The following software is required:
-
 * `make`
 * `conda`
-* [`wasp`](https://alviano.github.io/wasp/index.html), compiled with `SCRIPT=python38`
+* optionally, [`wasp`](https://alviano.github.io/wasp/index.html), compiled with `SCRIPT=python38`, for `amowasp`
+  (not used in the experiments of the paper)
 
 ---
 
@@ -61,101 +53,42 @@ Create the Conda environment, activate it and install everything at once:
 ```bash
 conda env create -f environment.yml
 conda activate amosum
-./install.sh --wasp <path_to_wasp_exe>
+./install.sh [--wasp <path_to_wasp_exe>]
 ```
 
 `install.sh` installs the Python packages (`amosum`, with the commands `amoclingo`, `amowasp` and `amosumparser`, and
-`fiore`), builds `amoclingo-core` (the C++ propagator) and stores the path of the `wasp` executable in the
-environment (`WASP_EXE`, set at every `conda activate`), then checks the three commands on a small program.
-`--wasp` can be left out if `WASP_EXE` is already set or `wasp` is on the `PATH`; without WASP, `amowasp` is not set
-up. `./install.sh --no-pip` only rebuilds `amoclingo-core`; `./install.sh --help` lists the options.
+`fiore`), builds `amoclingo-core` (the C++ propagator, on top of clingo's C API) and, with `--wasp`, stores the path
+of the `wasp` executable in the environment (`WASP_EXE`, set at every `conda activate`); then it checks the commands
+on a small program. `./install.sh --no-pip` only rebuilds `amoclingo-core`; `./install.sh --help` lists the options.
 
 ---
 
 # Usage
 
 ```bash
-amoclingo -h
-amowasp -h
+amoclingo <encoding> <instance> [options]          # C++ propagator (amoclingo-core), used in the paper
+amoclingo <encoding> <instance> -lg py [options]   # Python propagator, on clingo's Python API
+amowasp   <encoding> <instance> [options]          # Python propagator on WASP ($WASP_EXE, or --wasp <path>)
 ```
 
-All the commands take the ASP files (encoding, instance, ...) as positional arguments and the same options.
-
-## AMOCLINGO — C++ propagator (`amoclingo-core`)
-
-```bash
-amoclingo <encoding> <instance>
-```
-
-## AMOCLINGO — Python propagator (clingo's Python API)
-
-```bash
-amoclingo <encoding> <instance> -lg py
-```
-
-## AMOWASP — Python propagator on WASP
-
-```bash
-amowasp <encoding> <instance>          # WASP from $WASP_EXE, or --wasp <path>
-```
-
-The Python version is a port of the C++ one: same semantics, options, output and exit codes (10 SAT, 20 UNSAT,
-30 optimum). An equal tuple in two groups counts once (as clingo's `#sum{T: C}`).
-
-## Options
+`amoclingo -h` and `amowasp -h` list all the options. The Python version is a port of the C++ one: same semantics,
+options, output and exit codes (10 SAT, 20 UNSAT, 30 optimum). An equal tuple in two groups counts once (as clingo's
+`#sum{T: C}`).
 
 | Option | Values | Default |
 |---|---|---|
-| `--reason` | `nomin`, `ijcai` (all the false literals of the group), `min`, `minfly` (minimized reasons), `cmin` | `nomin` |
-| `--lazy` | `false`, `true`, `hybrid`, or a float in [0,1]: when to propagate | `false` |
-| `--opt-strategy` | `#amomaximize`: `sat-unsat` (upwards), `unsat-sat` (downwards), `binary` | `sat-unsat` |
-| `--progression` | step of the bound at step n for `sat-unsat` / `unsat-sat`: `1`, `2`, `2^n`, `n^2`, ... | `1` |
-
-On WASP each step of an `#amomaximize` search is a new WASP run.
+| `--opt-strategy` | algorithm for `#amomaximize`: `sat-unsat`, `unsat-sat`, `binary` | `sat-unsat` |
+| `--progression` | `upd` of `sat-unsat` / `unsat-sat`, an expression in the step `n` (from 0; a value below 1 counts as 1): `1`, `n`, `n^2`, `2^n`, ... | `1` |
+| `--reason` | reasons of the `amosum` propagator: `ijcai` (all the false literals of the group), `nomin`, `min`, `minfly`, `cmin` | `nomin` |
+| `--lazy` | when to propagate: `false`, `true`, `hybrid`, or a float in [0,1] | `false` |
 
 ---
 
-# Example Runs
+# Reproducing the experiments
 
-## Full propagation with IJCAI reason (AMOSUM-INF)
+## Benchmarks
 
-```bash
-amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
-    --reason ijcai
-```
-
-## Full propagation (AMOSUM-INF-R)
-
-```bash
-amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance>
-```
-
-## Full propagation with Minimization (AMOSUM-INF-MR)
-
-```bash
-amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
-    --reason min
-```
-
-## Lazy propagation (AMOSUM-L)
-
-```bash
-amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
-    --lazy true
-```
-
-## #amomaximize with exponential steps
-
-```bash
-amoclingo benchmarks/KnapsackOpt/encoding-amosum-amo.asp <instance> \
-    --opt-strategy unsat-sat --progression "2^n"
-```
-
----
-
-# Benchmarks of the paper
-
-`benchmarks/` holds the encodings of the six optimization benchmarks of the experimental evaluation, one folder each:
+`benchmarks/` holds the encodings of the six benchmarks of the paper, one folder each:
 
 | Folder | Benchmark | Instances |
 |---|---|---|
@@ -168,7 +101,7 @@ amoclingo benchmarks/KnapsackOpt/encoding-amosum-amo.asp <instance> \
 
 Each folder has three encodings:
 
-- `encoding-amosum-amo.asp`: the encoding with `#amomaximize`, for `amoclingo`;
+- `encoding-amosum-amo.asp`: the problem with `#amomaximize`, for `amoclingo`;
 - `encoding-plain-amo.asp`: the same problem with `#maximize` and plain AMO constraints, for `clingo`;
 - `encoding-checker.asp`: a checker of the answer sets.
 
@@ -176,22 +109,23 @@ The instances are not included in the repository.
 
 ## Configurations
 
-The algorithms of the paper are selected by `--opt-strategy` and `--progression`, with `--reason ijcai --lazy false`:
+The algorithms of the paper are selected by `--opt-strategy` and `--progression`, always with
+`--reason ijcai --lazy false`:
 
 | Paper | Options |
 |---|---|
-| SU-$1$, SU-$n$, SU-$n^2$, SU-$2^n$ | `--opt-strategy sat-unsat --progression 1` (`n`, `n^2`, `2^n`) |
-| US-$1$, US-$n$, US-$n^2$, US-$2^n$ | `--opt-strategy unsat-sat --progression 1` (`n`, `n^2`, `2^n`) |
-| BS | `--opt-strategy binary` |
+| `su`-`1`, `su`-`n`, `su`-`n^2`, `su`-`2^n` | `--opt-strategy sat-unsat --progression 1` (`n`, `n^2`, `2^n`) |
+| `us`-`1`, `us`-`n`, `us`-`n^2`, `us`-`2^n` | `--opt-strategy unsat-sat --progression 1` (`n`, `n^2`, `2^n`) |
+| `bs` | `--opt-strategy binary` |
 
-For example:
+For example, `su`-`n` on a TSP instance:
 
 ```bash
 amoclingo benchmarks/TspOpt/encoding-amosum-amo.asp <instance> --reason ijcai --lazy false \
     --opt-strategy sat-unsat --progression n
 ```
 
-and the baseline:
+and the baseline, clingo 5.8.0 with its default options:
 
 ```bash
 clingo benchmarks/TspOpt/encoding-plain-amo.asp <instance>
@@ -203,7 +137,7 @@ Each run had a time limit of 20 minutes and a memory limit of 8 GB.
 
 # Publication
 
-If you use AMOSUM in your research, please cite:
+If you use this code, please cite the paper above and the `amosum` propagator:
 
 ```bibtex
 @inproceedings{DBLP:conf/ijcai/AlvianoDFM24,
