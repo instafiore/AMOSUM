@@ -120,34 +120,34 @@ On WASP each step of an `#amomaximize` search is a new WASP run.
 ## Full propagation with IJCAI reason (AMOSUM-INF)
 
 ```bash
-amoclingo tests/benchmarks/gc/encoding-amosum-amo.asp tests/benchmarks/gc/instances/0001-graph_colouring-125-0_1200.asp \
+amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
     --reason ijcai
 ```
 
 ## Full propagation (AMOSUM-INF-R)
 
 ```bash
-amoclingo tests/benchmarks/gc/encoding-amosum-amo.asp tests/benchmarks/gc/instances/0001-graph_colouring-125-0_1200.asp
+amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance>
 ```
 
 ## Full propagation with Minimization (AMOSUM-INF-MR)
 
 ```bash
-amoclingo tests/benchmarks/gc/encoding-amosum-amo.asp tests/benchmarks/gc/instances/0001-graph_colouring-125-0_1200.asp \
+amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
     --reason min
 ```
 
 ## Lazy propagation (AMOSUM-L)
 
 ```bash
-amoclingo tests/benchmarks/gc/encoding-amosum-amo.asp tests/benchmarks/gc/instances/0001-graph_colouring-125-0_1200.asp \
+amoclingo benchmarks/GraphColouringOpt/encoding-amosum-amo.asp <instance> \
     --lazy true
 ```
 
 ## #amomaximize with exponential steps
 
 ```bash
-amoclingo tests/benchmarks/kn_toy_max/encoding-amomaximize.asp tests/benchmarks/kn_toy/instances/toy_le_5.asp \
+amoclingo benchmarks/KnapsackOpt/encoding-amosum-amo.asp <instance> \
     --opt-strategy unsat-sat --progression "2^n"
 ```
 

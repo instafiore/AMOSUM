@@ -12,8 +12,6 @@ fiore exists in C++ (`cpp/`) and in Python (`python/`, see below), mirroring eac
 ```
 fiore/cpp/
 ├── fiore.mk          sources, include flag: include it from the application's Makefile
-├── Makefile          fiore's own tests only (make -C fiore/cpp test)
-├── tests/            test_utils (no Clingo), test_solver, data/*.asp
 └── fiore/            the sources (included as "fiore/<area>/<file>.h")
     ├── utils/            generic, no Clingo                                      namespace fiore
     │   ├── constants.h       fiore::CONSTANTS (sentinels, exit codes, option keys)
@@ -50,7 +48,7 @@ LDLIBS   += -lclingo               # for FIORE_CLINGO_SRCS
 The sources are compiled with the application's own flags (C++20 required) into its own object
 folder. Inside fiore all includes are relative, so the folder can be copied anywhere.
 
-Initialisation, in this order (see `tests/test_solver.cpp`):
+Initialisation, in this order:
 
 ```cpp
 fiore::startWallTime();
@@ -70,16 +68,6 @@ application with its own command line (e.g. amosum) can use `Logger` and the con
 Macros expand to qualified names: `LOG(...)` → `::fiore::Logger`, `handleError(...)` →
 `::fiore::clingo::handle_error`. With `NDEBUG` undefined, `__debug__` is defined and enables `LOG`.
 `-DNSTATS` compiles out the statistics collection.
-
-## Tests
-
-```bash
-make test        # release and debug; STATS=0 to compile Statistics out
-```
-`test_utils` is compiled and linked without any Clingo include path or library.
-`test_solver` checks unsat cores under assumptions and a linear SAT-UNSAT loop on the PB
-propagator against `clingo --opt-mode=opt` (optima 1, 7, 89; satisfiable without optimisation;
-unsatisfiable).
 
 ## Changes with respect to WeakSatBasedLS
 

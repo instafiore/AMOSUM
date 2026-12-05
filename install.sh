@@ -67,7 +67,9 @@ fi
 
 # check: the three ways to solve, on a program whose answer is known (SAT, exit code 10)
 echo "== check"
-PROGRAM=tests/benchmarks/edge/ge_sat.asp
+PROGRAM="$(mktemp "${TMPDIR:-/tmp}/amosum-check.XXXXXX")"
+trap 'rm -f "$PROGRAM"' EXIT
+printf 'a.\n#amosum{1: a [g]} >= 1.\n' > "$PROGRAM"
 check() {
     local name="$1"; shift
     if "$@" "$PROGRAM" > /dev/null 2>&1; then status=0; else status=$?; fi
