@@ -108,8 +108,7 @@ Each folder has:
 - `instances/`: three of the instances of the paper.
 
 The full benchmark set and the experimental results (one row per run, and the metrics per benchmark) are on Zenodo:
-<https://doi.org/10.5281/zenodo.24977071>. There is one archive per benchmark; unpacking them in the root of this
-repository adds all the instances to `benchmarks/<benchmark>/instances/`.
+<https://doi.org/10.5281/zenodo.24977071>.
 
 ## Configurations
 
