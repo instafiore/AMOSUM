@@ -2,9 +2,8 @@
 #include <cctype>
 #include <stdexcept>
 
-// expression tree of a Progression; values saturate at +-2^62
 struct Progression::Node{
-    char op;                    // '0' number, 'n' the step, '+', '-', '*', '^', 'u' unary minus
+    char op;
     int64_t value = 0;
     std::shared_ptr<const Node> left, right;
 };
@@ -33,13 +32,10 @@ namespace {
             case '+': return clampValue((__int128)evaluate(node->left.get(), n) + evaluate(node->right.get(), n));
             case '-': return clampValue((__int128)evaluate(node->left.get(), n) - evaluate(node->right.get(), n));
             case '*': return clampValue((__int128)evaluate(node->left.get(), n) * evaluate(node->right.get(), n));
-            default : return power(evaluate(node->left.get(), n), evaluate(node->right.get(), n));     // '^'
+            default : return power(evaluate(node->left.get(), n), evaluate(node->right.get(), n));
         }
     }
 
-    // recursive descent:  expr := term (('+'|'-') term)*   term := unary ('*' unary)*
-    //                     unary := '-' unary | power        power := atom ('^' unary)?   (right associative)
-    //                     atom := number | 'n' | '(' expr ')'
     struct Parser{
         const std::string& text;
         size_t pos = 0;

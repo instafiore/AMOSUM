@@ -23,7 +23,6 @@ from fiore.wasp.plugin import WaspPlugin, install
 from amosum.core.py.program import AmosumConstraint
 from amosum.core.py.propagator import FALSE, TRUE, AmosumOptions, AmosumPropagator, build_solving_groups
 
-# filled by WASP: atom name -> variable
 atomNames = {}
 
 with open(os.environ["AMOWASP_CONFIG"]) as _f:
@@ -72,7 +71,7 @@ def _build(atom_names, level0):
     def solver_literal(member):
         var = atom_names.get(member.name)
         if var is None:
-            return FALSE                        # not in the ground program (or not shown): never true
+            return FALSE
         lit = var if member.positive else -var
         if lit in level0:
             return TRUE

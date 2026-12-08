@@ -13,7 +13,6 @@ def unsat_sat(backend, progression: Progression):
     amomaximize = backend.amomaximize()
     if amomaximize is None:
         return solve_once(backend)
-    # after a model the bound goes back above it: the clauses learnt under a bound must not outlive its call
     backend.use_volatile_clauses()
     max_value = max_possible_value(amomaximize)
     min_value = min(min_possible_value(amomaximize), max_value)
@@ -24,17 +23,15 @@ def unsat_sat(backend, progression: Progression):
         found, result = backend.solve()
         if result.is_sat():
             best = accept_model(found, best)
-            step = 0                            # back to the last UNSAT bound
+            step = 0
         elif result.is_unsat():
             unsat_bound = bound
             if best is None and unsat_bound <= min_value:
-                return None, result             # UNSAT where the #amomaximize constrains nothing: no answer set
+                return None, result
         else:
             return interrupted(best, result)
         if best is not None and best.amosum_cost + 1 >= unsat_bound:
             return optimum(best)
-        # unsat_bound - p(step), clamped to the smallest bound still open (above the last model's value, or the minimum
-        # possible value before any model)
         lower = best.amosum_cost + 1 if best is not None else min_value
         decrement = progression.at(step)
         bound = unsat_bound - decrement if unsat_bound - lower >= decrement else lower

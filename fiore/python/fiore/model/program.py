@@ -24,7 +24,6 @@ class Program:
     `ground` loads the files and grounds the base part; `add_rules` grounds more (ground) rules in a new part, which
     may use the atoms of the previous parts in their bodies; `refresh` reads the atoms again."""
 
-    # arguments of every Control: one model per solve call, #minimize not optimized (as fiore's C++ grounder)
     DEFAULT_ARGUMENTS = ["--models=1", "--opt-mode=ignore", "--warn=none"]
 
     def __init__(self, ctl: clingo.Control):

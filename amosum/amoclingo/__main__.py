@@ -21,15 +21,13 @@ CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp", "bin", "a
 def run_core(inputs: List[str], args: List[str]) -> int:
     with tempfile.TemporaryDirectory(prefix="amoclingo_") as tmp:
         rewritten = rewrite_all(inputs, tmp)
-        # the options before the files: amoclingo-core's parser takes everything after the first file as a file
         proc = subprocess.Popen([CORE, *args, *rewritten])
 
-        # SIGINT/SIGTERM are forwarded: amoclingo-core prints its best answer set and exits
         def forward(signum, frame):
             proc.send_signal(signum)
         signal.signal(signal.SIGINT, forward)
         signal.signal(signal.SIGTERM, forward)
-        return proc.wait()          # the temporary directory and the rewritten files are removed here
+        return proc.wait()
 
 
 def optimized_run():

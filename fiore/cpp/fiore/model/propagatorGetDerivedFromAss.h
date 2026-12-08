@@ -23,7 +23,6 @@ struct PropagatorGetDerivedFromAss: public ClingoPropagator{
     void addAssumption(const clingo_literal_t& l);
     void addAssumptionAndSet(const clingo_literal_t& l, const std::vector<clingo_literal_t>&& derivedFromL);
     void clearAssumptions();
-    // inline bool derivedFromAssumptions(const clingo_literal_t& plit) noexcept{ return targetsDerivedFromAssumptions.find(plit) != targetsDerivedFromAssumptions.end(); }
     inline bool isDerivedFromAssumptions(const clingo_literal_t& plit) noexcept{ return targetsDerivedFromAssumptions->contains(plit); }
     const std::vector<clingo_literal_t>& derivedFromAssumption(const clingo_literal_t& plit) noexcept;
     void removeFromIToLastAssumption(const size_t i) noexcept;
@@ -32,12 +31,10 @@ private:
     void removeAssumption(const clingo_literal_t& l);
     void setDerivedFromAssumption(const clingo_literal_t& plit, std::vector<clingo_literal_t>&& derivedLiterals) noexcept;
     Vector<const Literal*>* targets;
-    // unordered_set<clingo_literal_t> targetsDerivedFromAssumptions;
     std::unique_ptr<PerfectNSet<clingo_literal_t>> targetsDerivedFromAssumptions;
     Vector<clingo_literal_t> assumptions;
-    // unordered_set<clingo_literal_t> assumptionsSlitIds;
     std::unique_ptr<PerfectNSet<clingo_literal_t>> assumptionsSlitIds;
     std::unique_ptr<PerfectNHash<clingo_literal_t, std::vector<clingo_literal_t>>> mapTargetsDerivedFromAssumptionsSlits;
 };
 
-} // namespace fiore
+}

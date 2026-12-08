@@ -7,7 +7,7 @@ from typing import List, Optional, Sequence, Tuple
 
 MODEL = re.compile(r"^\{(.*)\}\s*$")
 
-_running: Optional[subprocess.Popen] = None        # the WASP run in progress (killed by stop_wasp)
+_running: Optional[subprocess.Popen] = None
 
 
 def split_atoms(text: str) -> List[str]:

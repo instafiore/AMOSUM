@@ -38,7 +38,7 @@ class WaspPlugin:
         units = list(self.units)
         derived = self.implementation.init_propagation() + self.implementation.on_literals_true([], 0, force=True)
         if BOTTOM in derived:
-            return [self.any_variable, -self.any_variable]          # inconsistent at level 0
+            return [self.any_variable, -self.any_variable]
         return units + derived
 
     def on_literal_true(self, lit: int, dl: int) -> List[int]:
@@ -47,15 +47,10 @@ class WaspPlugin:
         for d in derived:
             reason = list(self.implementation.get_reason_for_literal(d))
             if d == BOTTOM:
-                # a conflict: WASP wants a false literal and its reason, with a literal of the current level in the
-                # reason; not(lit) is false (lit was just set true) and of this level: the conflict literal, and in the
-                # reason too (with lazy propagation the other literals may all be of lower levels), as the old version
                 d = -lit
                 if d not in reason:
                     reason.append(d)
             elif dl > 0 and -lit not in reason and d != -lit:
-                # WASP wants a literal of the current decision level in every reason (clingo does not): not(lit) is
-                # false and of this level; adding a false literal keeps the clause valid (only weaker)
                 reason.append(-lit)
             self.reasons[d] = reason
             out.append(d)

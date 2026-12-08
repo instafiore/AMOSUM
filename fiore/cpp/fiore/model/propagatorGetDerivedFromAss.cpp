@@ -25,7 +25,6 @@ bool initImpPropagatorGetDerivedFromAss(clingo_propagate_init_t *_init, ClingoPr
         propGetDerFromAss->mapTargetsDerivedFromAssumptionsSlits.reset(new PerfectNHash<clingo_literal_t, std::vector<clingo_literal_t>>(NSlits));
         propGetDerFromAss->assumptionsSlitIds.reset(new PerfectNSet<clingo_literal_t>(NSlits));
 
-        // TODO: Understand if doing one at init or each init
         for(const SolvingLiteral* slit: propGetDerFromAss->ownedSolvingLiterals){
             const clingo_literal_t &watchedLiteral = slit->id;
             propGetDerFromAss->watchedLiterals.push_back(watchedLiteral);
@@ -51,33 +50,6 @@ bool initImpPropagatorGetDerivedFromAss(clingo_propagate_init_t *_init, ClingoPr
         std::string derivedFromAssumptionString = propGetDerFromAss->targetsDerivedFromAssumptions->toStringSet(propGetDerFromAss->solver->program->mapLiteralId2Literal.get()); 
         LOG(LogLevel::INFO,"Derived from assumptions: ",derivedFromAssumptionString);
     #endif
-
-    // remember that watches are persistent between calls
-    // for(const SolvingLiteral* slit: propGetDerFromAss->solvingLiterals){
-    //     const clingo_literal_t &watchedLiteral = slit->id;
-    //     bool alreadyInDerivedSet = false;
-    //     for(const Literal* plit: slit->programLiterals){
-    //         if(propGetDerFromAss->targetsDerivedFromAssumptions->contains(plit->id) || propGetDerFromAss->targetsDerivedFromAssumptions->contains(not_(plit->id))) alreadyInDerivedSet = true; 
-    //         break;
-    //     }
-    //     if(alreadyInDerivedSet){
-    //         #ifdef __debug__
-    //             LOG(LogLevel::DEBUG, propGetDerFromAss->name," not adding watch @ ", watchedLiteral, " because already in set of derived lits from assumptions - initImpPropagatorGetDerivedFromAss");    
-    //         #endif
-    //         handleError(clingo_propagate_init_remove_watch(_init, not_(watchedLiteral)));
-    //         continue;
-    //     }
-    //     #ifdef __debug__
-    //         LOG(LogLevel::DEBUG, propGetDerFromAss->name," adding watch @ ", watchedLiteral, " - initImpPropagatorGetDerivedFromAss");
-    //     #endif
-    //     propGetDerFromAss->watchedLiterals.push_back(watchedLiteral);
-    //     handleError(clingo_propagate_init_add_watch(_init, watchedLiteral));
-    //     #ifdef __debug__
-    //         LOG(LogLevel::DEBUG, propGetDerFromAss->name," adding watch @ ", not_(watchedLiteral), " - initImpPropagatorGetDerivedFromAss");
-    //     #endif
-    //     handleError(clingo_propagate_init_add_watch(_init, not_(watchedLiteral)));
-    //     propGetDerFromAss->watchedLiterals.push_back(not_(watchedLiteral));
-    // }
 
     #ifdef __debug__
         double elasped = elapsedTime(start);
@@ -177,4 +149,4 @@ const std::vector<clingo_literal_t>& PropagatorGetDerivedFromAss::derivedFromAss
     return this->mapTargetsDerivedFromAssumptionsSlits->get(slitAssumption);
 }
 
-} // namespace fiore
+}

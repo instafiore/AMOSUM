@@ -15,8 +15,6 @@ from fiore.utils.constants import BOTTOM
 
 from amosum.core.py.program import AmosumConstraint
 
-# what solver_literal returns for a member decided before search (C++: CONSTANTS::TOP) or never true (CONSTANTS::BOTTOM):
-# not literals, since in WASP every number may be a variable
 TRUE = "true"
 FALSE = "false"
 
@@ -43,12 +41,12 @@ class AmosumSolvingGroups:
     """The groups of an aggregate over solver literals, shared by the threads (never modified during search)."""
 
     def __init__(self):
-        self.constant = 0                       # weight of the groups decided by a fact (and of the negative rewriting)
+        self.constant = 0
         self.groups: List[AmosumSolvingGroup] = []
-        self.weight: Dict[int, int] = {}        # member -> sum of the weights of its elements
-        self.group_index: Dict[int, int] = {}   # member -> index of its owner group
-        self.moved_into: Dict[int, List[int]] = {}   # moved literal -> the groups where it has weight 0
-        self.watched: List[int] = []            # both polarities of every member and moved literal
+        self.weight: Dict[int, int] = {}
+        self.group_index: Dict[int, int] = {}
+        self.moved_into: Dict[int, List[int]] = {}
+        self.watched: List[int] = []
 
     def is_moved(self, l: int) -> bool:
         return l in self.moved_into
@@ -68,8 +66,6 @@ def build_solving_groups(constraint: AmosumConstraint, solver_literal: Callable[
     merged: Dict[int, int] = {}
     decided = [False] * n
 
-    # 1a. elements -> solver literals: equal solver literals are merged (weights summed) into the first group containing
-    #     them; a later group containing the same solver literal keeps it as a moved literal (weight 0 there)
     for gi, g in enumerate(groups):
         for member in g.members:
             w = member.weight
@@ -88,8 +84,6 @@ def build_solving_groups(constraint: AmosumConstraint, solver_literal: Callable[
                 moved[gi].append(slit)
             merged[slit] = merged.get(slit, 0) + w
 
-    # 1b. negative weights: w*s = |w|*not(s) - |w|: s becomes a moved literal of its group (worth 0 there), |w|*not(s) one
-    #     more element (merged into the owner of not(s), in a new group if not owned), the constant takes -|w|
     ids = [g.id for g in groups]
     aux = [g.aux for g in groups]
     negatives = sorted(l for l, w in merged.items() if w < 0)
@@ -119,12 +113,10 @@ def build_solving_groups(constraint: AmosumConstraint, solver_literal: Callable[
                 decided.append(False); ids.append(ids[gi] + "/not"); aux.append(False)
         merged[ns] = merged.get(ns, 0) + abs(w)
 
-    # 2. a group with a fact is decided: by the AMO/EO promise its other elements are false
     for gi in range(len(members)):
         if decided[gi]:
             members[gi], moved[gi] = [], []
 
-    # 3. groups over solver literals, ordered by (weight, literal); a group without own literals contributes 0
     for gi in range(len(members)):
         ms = moved_set[gi]
         group_members = [l for l in members[gi] if l not in ms]
@@ -141,7 +133,6 @@ def build_solving_groups(constraint: AmosumConstraint, solver_literal: Callable[
             s.moved_into.setdefault(l, []).append(index)
         s.groups.append(AmosumSolvingGroup(ids[gi], group_members, group_moved, aux[gi]))
 
-    # 4. watches: both polarities of every member and moved literal
     keys = set()
     for g in s.groups:
         for l in g.literals + g.moved:
@@ -207,7 +198,6 @@ class AmosumThreadGroup:
         for k in range(li + 1, len(self.ordL)):
             self.ordI[self.ordL[k]] -= 1
         self.ordL.pop(li)
-        # recomputed from scratch below: the old indices may point past the shortened list
         self.max_i = self.min_i = None
         self.update_max(undef, True, True)
         self.update_min(undef, True, True)
@@ -219,15 +209,15 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
 
     def __init__(self, shared: AmosumSolvingGroups, ge: bool, eo: bool, options: AmosumOptions, bound: Callable[[], int]):
         self.shared, self.ge, self.amo, self.options, self._bound = shared, ge, not eo, options, bound
-        self.group_index = dict(shared.group_index)          # own copy: level 0 removes literals
+        self.group_index = dict(shared.group_index)
         self.groups = [AmosumThreadGroup(g) for g in shared.groups]
-        self.value: Dict[int, bool] = {}                     # variable -> truth value of its positive literal
+        self.value: Dict[int, bool] = {}
         self.current_sum = shared.constant
         self.mps_value = shared.constant + sum(self.contribution(g) for g in self.groups)
         self.max_diff = 0
         for g in shared.groups:
             if g.aux:
-                continue                                     # changes only with the aggregate's body
+                continue
             max_w = shared.weight[g.literals[-1]]
             min_w = shared.weight[g.literals[0]] if (options.lazy_active or not self.amo) and not g.moved else 0
             self.max_diff = max(self.max_diff, abs(max_w - min_w))
@@ -238,7 +228,6 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
         self.slack: Optional[Dict[int, int]] = {} if options.minimize_on_the_fly and ge else None
         self.S: List[int] = []
 
-    # --- interpretation ---
     def is_true(self, l): v = self.value.get(abs(l)); return v is not None and v == (l > 0)
     def is_false(self, l): v = self.value.get(abs(l)); return v is not None and v != (l > 0)
     def is_undef(self, l): return abs(l) not in self.value
@@ -273,7 +262,6 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
             return mps <= 0 or b / mps >= o.lazy_perc
         return b <= 0 or mps / b >= o.lazy_perc
 
-    # --- protocol ---
     def init_propagation(self) -> List[int]:
         if not self.violated():
             return []
@@ -314,7 +302,6 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
                     g.moved_not_false += 1
                     self.mps_value += self.contribution(g) - before
 
-    # --- update ---
     def update_phase(self, changes, dl, force) -> bool:
         """applies the changes; returns True on a conflict (the bound is violated)"""
         self.decision_level = dl
@@ -370,7 +357,7 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
         elif x != second or not self.amo:
             return False
         else:
-            amo_condition = True            # the second maximum changed: matters for the "must be true" derivation
+            amo_condition = True
         after = self.contribution(g)
         self.mps_value += after - before
         return not self.amo_le() and (amo_condition or before != after)
@@ -419,7 +406,6 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
             g.set_max_min(l, self.ge)
         self.mps_value += self.contribution(g) - before
 
-    # --- propagation ---
     def derive(self, l, mps_h=0):
         self.S.append(l)
         self.reasons[l] = []
@@ -441,14 +427,13 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
             if ml is None:
                 continue
             base = self.mps() - self.contribution(g)
-            # without ml the group falls to its second maximum: if the bound is then lost, ml must be true
             second = g.update_max(self.is_undef, False, False)[0]
             mps_h = base + self.w(second)
             if mps_h < lb:
                 self.derive(ml, mps_h)
                 self.explain_max_without(ml, second, g)
                 continue
-            for l in g.ordL:                                # l true makes the group worth w(l): lighter first
+            for l in g.ordL:
                 if not self.is_undef(l):
                     continue
                 mps_h = base + self.w(l)
@@ -503,7 +488,6 @@ class AmosumPropagator(PropagatorPBConstraintImplementation):
         for d in list(self.S):
             self.explain_min_of_groups(d, self.group_of(d))
 
-    # --- reasons: literals false in the current assignment ---
     def explain_max_of_groups(self, derived, excluded):
         """ge: each group can't exceed its current value; min/minfly leave out what the slack allows"""
         if self.decision_level == 0:

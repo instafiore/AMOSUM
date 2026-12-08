@@ -269,12 +269,11 @@ void Vector<V>::swapLeftRigth(const size_t i){
     std::rotate(data.begin(), data.begin() + i + 1, data.end());
 }
 
-// moves the left part [0, i] to the back; the order inside each part is not preserved
 template<typename V>
 void Vector<V>::moveFrontToBack(const size_t i){
     const size_t n = data.size();
     if(i + 1 >= n) return;
-    const size_t L = i + 1;              // size of the left part
+    const size_t L = i + 1;
     const size_t m = std::min(L, n - L);
     std::swap_ranges(data.begin(), data.begin() + m, data.end() - m);
 }
@@ -321,7 +320,7 @@ template<typename V, typename DC, typename DI>
 void IterableSet<V,DC, DI>::set(const size_t& i, const V& elem)noexcept{
     const V old = this->data[i];
     if(old == elem) return;
-    assert(!contains(elem));   // a set cannot hold elem twice
+    assert(!contains(elem));
     this->data[i] = elem;
     indexer.set(elem, i);
     checker.remove(old);
@@ -336,7 +335,6 @@ void IterableSet<V,DC, DI>::reverse()noexcept{
 
 template<typename V, typename DC, typename DI>
 void IterableSet<V,DC, DI>::remove(const V& elem) noexcept{
-    // ! It does not maintain order
     if(contains(elem)){
         const size_t &i = indexer.get(elem);
         V x = this->data[i];
@@ -374,4 +372,4 @@ void IterableSet<V,DC, DI>::moveBackward(size_t i, size_t j) noexcept {
     resetIndexRange(i, j);
 }
 
-} // namespace fiore
+}

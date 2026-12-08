@@ -50,7 +50,6 @@ friend ClingoPropagatorInitializer;
     inline void setPolarityBasedOnAssignment(const Assignment* ass) noexcept { changedPolTargets = true; this->program->setPolaritiesLocalSearch(ass); }
     inline void setPolarity(const clingo_literal_t l, bool polarity) noexcept { changedPolTargets = true; this->program->setPolarityLocalSearch(l, polarity); }
     inline void setPolarity(const Literal* l, bool polarity) noexcept { setPolarity(l->id, polarity); }
-    // pins: a soft literal's polarity fixed above the default one (pol0/random polarity cannot overwrite it)
     inline void pin(const clingo_literal_t l) noexcept { this->program->pinLocalSearch(l); }
     inline void unpin(const clingo_literal_t l) noexcept { this->program->unpinLocalSearch(l); }
     inline void unpinAll() noexcept { for(const Literal* l: *program->softLiterals) unpin(l->id); }
@@ -131,7 +130,7 @@ private:
     PropagatorGetRestLiterals* getterRestLiterals;
     PropagatorGetDerivedFromAss* getterDerivedFromAss;
     bool changedPolTargets;
-    void updateStatistics() const noexcept;   // copies the clingo statistics of the last call into Statistics
+    void updateStatistics() const noexcept;
     bool collectUnsatCores;
     Core blamedAssumptions;
     std::vector<Core*> unsatCores;
@@ -142,4 +141,4 @@ private:
     #endif
 };
 
-} // namespace fiore
+}

@@ -51,7 +51,6 @@ void Program::addRule(Rule* &&rule, bool adding2Backend) noexcept{
     #ifdef __debug__
         LOG(LogLevel::DEBUG, "adding rule:  ",rule, " - Program::addRule");
     #endif
-    // this->rules.push_back(rule);
     this->rules.emplace_back(std::move(rule));
     if(adding2Backend) backendAddRule(rule);
 }
@@ -61,7 +60,7 @@ Literal* Program::freshLiteral() noexcept{
     openBackend();
         clingo_atom_t id;
         handleError(clingo_backend_add_atom(bk,NULL,&id));
-        this->addRule(new Rule(true, std::vector<clingo_atom_t>{id},  std::vector<clingo_literal_t>()), true);   // backendAddRule keeps it open
+        this->addRule(new Rule(true, std::vector<clingo_atom_t>{id},  std::vector<clingo_literal_t>()), true);
     if(!wasOpen) closeBackend();
     std::string name = createLiteralString(id);
     Literal* newLiteral = new Literal(id, name);
@@ -103,7 +102,6 @@ int64_t Program::preprocessCost(Vector<const Literal*>& ownedLiterals, UMNWeight
     std::unordered_map<clingo_atom_t, std::vector<const Literal*>> byAtom = Program::groupById(ownedLiterals);
     int64_t preprocessedCost = 0;
     for(auto&[atom, literals]: byAtom){
-        // negative weights: w·l = w + |w|·¬l
         const bool bothPolarity = literals.size() >= 2;
         std::vector<int64_t> weights;
         for(size_t i = 0; i < literals.size(); ++i){
@@ -123,7 +121,6 @@ int64_t Program::preprocessCost(Vector<const Literal*>& ownedLiterals, UMNWeight
             }
             weights.push_back(w);
         }
-        // both polarities: the minimum goes into the constant
         assert(literals.size() <= 2);
         if(!bothPolarity) continue;
         const int64_t minWeight = *std::min_element(weights.begin(), weights.end());
@@ -276,13 +273,11 @@ void Program::ProgramGrounder::addArgControl(std::string key, std::string value)
 Program::ProgramGrounder::ProgramGrounder(): program(nullptr), first(true){}
 
 const fiore::Literal* Program::addDisjunction(const std::vector<const fiore::Literal*>& literals, const std::string& name) noexcept{
-    // a local backend (Program::bk is open only inside openBackend/closeBackend)
     clingo_backend_t* backend;
     handleError(clingo_control_backend(ctl, &backend));
     handleError(clingo_backend_begin(backend));
     clingo_atom_t atom;
     handleError(clingo_backend_add_atom(backend, nullptr, &atom));
-    // atom :- l. for each literal: no choice, so by completion atom <-> l1 v l2 v ...
     for(const fiore::Literal* l: literals){
         const clingo_literal_t body = l->id;
         handleError(clingo_backend_rule(backend, false, &atom, 1, &body, 1));
@@ -309,7 +304,7 @@ Program* Program::ProgramGrounder::ground(const std::vector<std::string>& ASPInp
 
 
     handleError(clingo_control_new(fromVecStr2VecCstring(arguments), arguments.size(), clingo::clingoLogger, NULL, CONSTANTS::INFPlus32, &program->ctl));
-    clingo::controlToInterrupt = program->ctl;      // interrupted by SIGINT / SIGTERM (fiore/clingo/stop.h)
+    clingo::controlToInterrupt = program->ctl;
     for(std::string aspInput: ASPInputs) {
          #ifdef __debug__
             auto startLoadingTimeASPInput = startTimer();
@@ -364,7 +359,6 @@ Program* Program::ProgramGrounder::ground(const std::vector<std::string>& ASPInp
         clingo_literal_t literalId;
         clingo_symbol_t name;
 
-        // stop iteration if the end is reached
         handleError(clingo_symbolic_atoms_iterator_is_equal_to(symbolic_atoms, symbolic_atoms_it, symbolic_atoms_ie, &equal));
         if (equal) { break; }
 
@@ -376,7 +370,6 @@ Program* Program::ProgramGrounder::ground(const std::vector<std::string>& ASPInp
         #ifdef __debug__
             LOG(LogLevel::DEBUG, "Literal: ", literal);
         #endif
-        // mapLiteralId2Literal[literalId] = literal;
         program->mapLiteralId2Literal->set(literalId, literal);
        program->mapLiteralName2Literal[nameStr] = literal;
         program->mapLiteralSymbol2Literal[name] = literal;          
@@ -431,7 +424,6 @@ Program* Program::ProgramGrounder::ground(const std::vector<std::string>& ASPInp
     first = false;
     for(const Literal* l: *program->softLiterals) program->softAtomIds.insert(std::abs(l->id));
 
-    // one external per soft literal (false), with a sign heuristic above the default polarity, active while it is true
     program->openBackend();
     program->mapTarget2External.reset(new PerfectNHash<clingo_literal_t, clingo_literal_t>(program->maxSoftLiteralId + 1));
     for(const Literal* literal: *program->softLiterals){
@@ -440,15 +432,12 @@ Program* Program::ProgramGrounder::ground(const std::vector<std::string>& ASPInp
         handleError(clingo_backend_heuristic(program->bk, std::abs(literal->id), clingo_heuristic_type_sign,
             literal->id > 0 ? 1 : -1, program->priorityPolarity + 1, &program->mapTarget2External->get(literal->id), 1));
     }
-    // TOP/BOTTOM of the program literals: an atom reserved in clingo, so later atoms (addDisjunction) never get its id,
-    // and an external set to true, so clingo also sees it as true
     clingo_atom_t topAtom;
     handleError(clingo_backend_add_atom(program->bk, NULL, &topAtom));
     program->top = topAtom;
     program->bottom = -program->top;
     handleError(clingo_backend_external(program->bk, program->top, clingo_external_type_true));
     if(topAtom > program->maxLiteralId) program->maxLiteralId = topAtom;
-    // program-level sentinels: named literals, found by lookup like any other literal
     program->mapLiteralId2Literal->addLiteral(new Literal(program->top, "T"));
     program->mapLiteralId2Literal->addLiteral(new Literal(program->bottom, "F"));
     program->closeBackend();
@@ -467,7 +456,7 @@ bool Program::byDescendingWeight(const Literal* a, const Literal* b) const noexc
 };
 
 void Program::backendAddRule(const Rule* rule) noexcept{
-    const bool wasOpen = bk != nullptr;          // freshLiteral calls it with the backend open
+    const bool wasOpen = bk != nullptr;
     openBackend();
         handleError(clingo_backend_rule(bk, rule->choice, rule->head.data(), rule->head.size(), rule->body.data(), rule->body.size()));
     if(!wasOpen) closeBackend();
@@ -485,12 +474,11 @@ void Program::setPolaritiesLocalSearch(const Assignment* ass, Vector<const Liter
     #endif
 }
 
-// one priority for every call: the last statement wins
 void Program::setPolarityLocalSearch(const clingo_literal_t l, bool polarity) noexcept{
     const bool wasOpen = bk != nullptr;
     openBackend();
     const clingo_atom_t atom = std::abs(l);
-    polarity = (l > 0) == polarity;                         // the atom's sign that gives l the value `polarity`
+    polarity = (l > 0) == polarity;
     handleError(clingo_backend_heuristic(bk, atom, clingo_heuristic_type_sign, polarity ? 1 : -1, priorityPolarity, NULL, 0));
     if(!wasOpen) closeBackend();
 }
@@ -503,4 +491,4 @@ void Program::unpinLocalSearch(const clingo_literal_t l) noexcept{
     handleError(clingo_control_assign_external(ctl, mapTarget2External->get(l), clingo_truth_value_false));
 }
 
-} // namespace fiore
+}

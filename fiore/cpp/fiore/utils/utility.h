@@ -92,6 +92,6 @@ inline double getWallTime() noexcept{ return elapsedTime(wallTime);}
 
 void cleanup() noexcept;
 
-} // namespace fiore
+}
 
 #include "utility.tpp"

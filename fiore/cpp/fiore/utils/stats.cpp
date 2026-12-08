@@ -43,7 +43,6 @@ namespace {
         out<<'"';
     }
 
-    // JSON has no NaN or infinity: they are written as null
     void writeJsonValue(std::ostream& out, const double v){
         if(std::isfinite(v)) out<<std::setprecision(17)<<v;
         else out<<"null";
@@ -66,8 +65,6 @@ namespace {
         return keys;
     }
 
-    // indent >= 0: one entry per line, indented by `indent` levels (2 spaces each); indent < 0: one line
-    // keys are sorted: unordered_map iteration order changes between runs, sorted output can be diffed
     template<typename V>
     void writeJsonObject(std::ostream& out, const std::unordered_map<std::string, V>& m, const int indent = -1){
         const std::vector<std::string> keys = sortedKeys(m);
@@ -87,7 +84,6 @@ namespace {
         out<<(pretty ? "\n" + outer : "")<<'}';
     }
 
-    // one summary as a JSON object; `value` is the stat itself (the sum for increased stats)
     void writeJsonSummary(std::ostream& out, const StatValue& value, const StatSummary& s, const int indent){
         const bool pretty = indent >= 0;
         const std::string inner = pretty ? std::string(2 * (indent + 1), ' ') : "";
@@ -105,7 +101,6 @@ namespace {
         out<<(pretty ? "\n" + outer : "")<<'}';
     }
 
-    // generic stats: increased stats as a summary object, set stats as a plain value
     void writeJsonGeneric(std::ostream& out, const std::unordered_map<std::string, StatValue>& values,
                           const std::unordered_map<std::string, StatSummary>& summaries, const int indent){
         const std::vector<std::string> keys = sortedKeys(values);
@@ -216,4 +211,4 @@ inline Statistics* Statistics::instance = nullptr;
 
 std::ostream& operator<<(std::ostream& out, const Statistics& stats){ return out<<stats.toString(); }
 
-} // namespace fiore
+}

@@ -22,11 +22,9 @@ class Runner:
     def run(self, inputs: List[str], wasp: str, reason: str = "nomin", lazy: str = "false", strategy: str = "sat-unsat",
             progression: str = "1", verbose: str = "each-model") -> ClingoResult:
         set_print_mode(verbose)
-        set_interrupt_printer(print_last)       # an interrupted run ends with the same last line
+        set_interrupt_printer(print_last)
         steps = Progression(progression)
         with tempfile.TemporaryDirectory(prefix="amowasp_") as tmp:
-            # an interruption (SIGINT, SIGTERM: fiore.model.assignment.on_interrupt, installed by main) exits at once:
-            # the temporary directory is removed by its cleanup
             remove_tmp = lambda: shutil.rmtree(tmp, ignore_errors=True)
             add_interrupt_cleanup(remove_tmp)
             try:
@@ -35,7 +33,7 @@ class Runner:
                 backend = AmosumWaspBackend(solver)
                 if strategy == "sat-unsat" or backend.amomaximize() is None: best, result = sat_unsat(backend, steps)
                 elif strategy == "unsat-sat": best, result = unsat_sat(backend, steps)
-                else: best, result = binary_search(backend)     # --progression not used
+                else: best, result = binary_search(backend)
             finally:
                 remove_interrupt_cleanup(remove_tmp)
         print_last(best, result)

@@ -1,7 +1,3 @@
-// C++ program to implement a basic logging system.
-
-
-
 #include <vector>
 #include <string>
 #include <ctime>
@@ -37,20 +33,16 @@ std::unordered_set<std::string> getLogLevelNames() {
 Logger::Logger(const std::string& baseFilename, bool lazy, LogLevel level)
         : firstLog(true), lazy(lazy), level(level)
     {
-        // Get current timestamp
     
         time_t now = time(0);
         tm* timeinfo = localtime(&now);
         char timestamp[20];
         strftime(timestamp, sizeof(timestamp), "%Y-%m-%d", timeinfo);
 
-        // Construct the full filename with date
         std::string filename = baseFilename;
         
-        // the timestamp option exists only when the application uses ArgParse
         if(ArgParse::isInitialized() && ArgParse::getInstance()->cmd.isDefined("--"+CONSTANTS::TimestampToLogFileKey)) filename += std::string("_") + std::string(timestamp) + std::string(".log");
 
-        // Open the log file in append mode
         #ifdef APPEND_MODE_LOG
         logFile.open(filename, std::ios::app);
         #else 
@@ -68,7 +60,6 @@ Logger::Logger(const std::string& baseFilename, bool lazy, LogLevel level)
 }
 
 void Logger::init(const std::string& baseFilename, bool lazy, LogLevel level){
-    // printf("config.test(DEBUG): %d", config.test(DEBUG));
     if(instance == nullptr){
         instance = new Logger(baseFilename, lazy, level);
     }
@@ -83,7 +74,6 @@ void Logger::cleanup(){
     if(instance) delete instance;
 }
 
-// Destructor: Closes the log file
 Logger::~Logger() { 
     if(lazy){
         for(auto& message : messages){
@@ -97,10 +87,8 @@ Logger::~Logger() {
     logFile.close(); 
 }
 
-// Logs a message with a given log level
 void Logger::__log__(LogLevel level, const std::string& message)
 {
-    // Get current timestamp
     time_t now = time(0);
     tm* timeinfo = localtime(&now);
     char timestamp[20];
@@ -109,7 +97,6 @@ void Logger::__log__(LogLevel level, const std::string& message)
 
     const double& elasped = getWallTime();
     std::string elaspedStr = std::string(" ") + std::to_string(elasped) + std::string("s ");
-    // Create log entry
     std::ostringstream logEntry;
     logEntry << '[' << std::string(timestamp)<< elaspedStr << std::string("] ")
              << Logger::levelToString(level) << std::string(": ") << message
@@ -131,4 +118,4 @@ void Logger::__log__(LogLevel level, const std::string& message)
 
 inline Logger* Logger::instance = nullptr;
 
-} // namespace fiore
+}

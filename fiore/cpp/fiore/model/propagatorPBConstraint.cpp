@@ -26,7 +26,6 @@ void PropagatorPBConstraint::initFirstTime(clingo_propagate_init* _init) noexcep
         weightSolvingLiterals->set(solvingLiteral->id, weightSolvingLiteral);
     }
 
-    // Setting weight facts
     const SolvingLiteral* solvingLiteralFact = (SolvingLiteral*) this->solver->initializer->mapSoftSlitId2SoftSlit->get(fiore::CONSTANTS::TOP);
     const std::unordered_set<const Literal*>& facts = solvingLiteralFact->programLiterals;
     int64_t weightFacts = sum(*pbConstraint->weightFunction, facts); 
@@ -71,7 +70,6 @@ bool PropagatorPBConstraint::_addClausesPropagatedLitIds(const void *control, co
 
 void PropagatorPBConstraint::initPropagation(clingo_propagate_init_t *init) noexcept{
     if(isVolatileClauseType()){
-        // the clauses are kept for checkImplementation: an init clause would stay after this solve call
         pendingInitClauses.assign(implementations.size(), {});
         bool pending = false;
         for(size_t ni = 0; ni < implementations.size(); ++ni){
@@ -91,7 +89,6 @@ void PropagatorPBConstraint::initPropagation(clingo_propagate_init_t *init) noex
     }
 }
 
-// volatile clause type: adds the clauses of initPropagation of this solve call (once per thread)
 bool checkImplementation(clingo_propagate_control_t *control, ClingoPropagator* propagator){
     PropagatorPBConstraint* pbProp = static_cast<PropagatorPBConstraint*>(propagator);
     const size_t td = clingo_propagate_control_thread_id(control);
@@ -99,7 +96,7 @@ bool checkImplementation(clingo_propagate_control_t *control, ClingoPropagator* 
     std::vector<std::vector<clingo_literal_t>> clauses = std::move(pbProp->pendingInitClauses[td]);
     pbProp->pendingInitClauses[td].clear();
     for(const std::vector<clingo_literal_t>& clause: clauses){
-        if(pbProp->addClause(control, clause)) return true;     // conflict: this solve call is UNSAT
+        if(pbProp->addClause(control, clause)) return true;
     }
     return true;
 }
@@ -114,7 +111,6 @@ bool initImplementation(clingo_propagate_init_t *init, ClingoPropagator* propaga
         LOG(LogLevel::INFO_1, "Called ",pbProp->name," - initPropagator");
     #endif
 
-    // check is registered for every PB propagator: called only when initPropagation asks for it
     clingo_propagate_init_set_check_mode(init, clingo_propagator_check_mode_none);
     if(pbProp->clearIfNotEnabledInInit(init))  return true;
 
@@ -196,4 +192,4 @@ void undoImplementation(clingo_propagate_control_t const *control, clingo_litera
     #endif
 }
 
-} // namespace fiore
+}

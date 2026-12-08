@@ -6,7 +6,6 @@ from typing import List
 LOG_LEVELS = ["ALWAYS", "UNKNOWN", "DEBUG_3", "DEBUG_2", "DEBUG_1", "DEBUG", "CRITICAL", "ERROR",
               "CLINGO_ERROR", "CLINGO_WARNING", "WARNING", "INFO_2", "INFO_1", "INFO"]
 
-# amoclingo-core's options with a value: (name, argparse arguments); forwarded as --name value only when given
 AMOCLINGO_OPTIONS = [
     ("reason", dict(choices=["nomin", "ijcai", "min", "minfly", "cmin"],
                     help="Reasons of the >= derivations [nomin]")),
@@ -31,7 +30,6 @@ def lazy_value(value: str) -> str:
 
 
 def parse_arguments(argv=None) -> argparse.Namespace:
-    # allow_abbrev=False: no prefixes of options (otherwise -l, the --lazy of -lg py, would be taken as -lg)
     parser = argparse.ArgumentParser(prog="amoclingo", description="Clingo with #amosum, #eosum and #amomaximize", allow_abbrev=False)
     parser.add_argument("inputs", nargs="*", metavar="asp-input", help="ASP files (encoding, instance, ...)")
     parser.add_argument("-lg", "--lang", choices=["cpp", "py"], default="cpp",

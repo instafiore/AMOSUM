@@ -30,7 +30,7 @@ def accept_model(found: AmosumClingoAssignment, best: Optional[AmosumClingoAssig
     """a model of backend.solve(): the new best answer set, printed as not yet optimal"""
     found.result = ClingoResult.satisfiable().set_unknown_optimum()
     if get_print_mode() == "last-model":
-        ClingoAssignment.best_known = found     # not printed, but an interruption still prints it
+        ClingoAssignment.best_known = found
     else:
         found.print_assignment()
     return found

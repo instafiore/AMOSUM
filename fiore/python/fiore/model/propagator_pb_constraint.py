@@ -22,11 +22,9 @@ class PropagatorPBConstraint(ClingoPropagator):
         self.first_time = True
         self.pending_init_clauses: List[List[List[int]]] = []
 
-    # --- to implement ---
     def init_first_time(self, init: clingo.PropagateInit) -> None:
         raise NotImplementedError
 
-    # --- clingo callbacks ---
     def init(self, init: clingo.PropagateInit) -> None:
         init.check_mode = clingo.PropagatorCheckMode.Off
         if self.first_time:
@@ -47,7 +45,6 @@ class PropagatorPBConstraint(ClingoPropagator):
             init.check_mode = clingo.PropagatorCheckMode.Fixpoint
 
     def propagate(self, control: clingo.PropagateControl, changes: Sequence[int]) -> None:
-        # TOP (true from the start, watched by init_first_time): the first propagation at level 0
         force = TOP in changes
         if force:
             changes = [c for c in changes if c != TOP]
@@ -67,7 +64,6 @@ class PropagatorPBConstraint(ClingoPropagator):
             if self.add_clause(control, clause, volatile=True):
                 return
 
-    # --- clauses ---
     @staticmethod
     def clause_of(implementation, d: int) -> List[int]:
         return ([d] if d != BOTTOM else []) + list(implementation.get_reason_for_literal(d))

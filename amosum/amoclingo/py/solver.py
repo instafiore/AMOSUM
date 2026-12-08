@@ -67,6 +67,5 @@ class AmosumClingoBackend:
         self.amomaximize().bound = bound
 
     def use_volatile_clauses(self) -> None:
-        # only the #amomaximize propagator: the other constraints' bounds never change, their clauses stay learnt
         if self.solver.maximizer is not None:
             self.solver.maximizer.update_clause_type(True)

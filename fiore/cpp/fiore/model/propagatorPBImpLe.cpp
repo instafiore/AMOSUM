@@ -46,12 +46,11 @@ std::vector<clingo_literal_t>& PropagatorPBConstraintImplementationLe::propagate
         maxUndefined = i;
     }
 
-    // same scan as before, starting from the first undefined literal
     for(; i >= 0; --i){
         const clingo_literal_t& slitId = abs->ownedSolvingLiterals[i]->id;
         if(!clingo::isUndef(assignment, slitId)) continue;
         if(possibleSum(slitId) > ub) S.push_back(not_(slitId));
-        else break;   // sorted by weight: no lighter literal can exceed ub either
+        else break;
     }
 
     #ifdef __debug__
@@ -78,23 +77,11 @@ void PropagatorPBConstraintImplementationLe::onLiteralsUndefined(clingo_propagat
     #endif
 
     #ifdef __debug__
-        // const clingo_assignment_t* assigment = clingo_propagate_control_assignment(control);
-        // std::vector<const SolvingLiteral*> trueLits = trueLitearls(assigment, this->abs->solvingLiterals);
-        // std::vector<const SolvingLiteral*> falseLits = falseLitearls(assigment, this->abs->solvingLiterals);
-        // std::vector<const SolvingLiteral*> undefLits = undefinedLitearls(assigment, this->abs->solvingLiterals);
-        // LOG(LogLevel::DEBUG, "True literals: ",trueLits, "- PropagatorPBConstraintImplementationLe::onLiteralsUndefined");
-        // LOG(LogLevel::DEBUG, "False literals: ",falseLits, "- PropagatorPBConstraintImplementationLe::onLiteralsUndefined");
-        // LOG(LogLevel::DEBUG, "Undefined literals: ",undefLits, "- PropagatorPBConstraintImplementationLe::onLiteralsUndefined");
     #endif
 
     int64_t decreaseCost = 0;
 
-    // std::__1::vector<int> copy = currentFalseSolvingLiteralIds;
     for(size_t i = 0; i < size; ++i){
-        // bool problem = currentFalseSolvingLiteralIds.size() == 0;
-        // if(problem){
-        //     log(LogLevel::DEBUG, "currentFalseSolvingLiteralIds: ",copy);
-        // }
         currentFalseSolvingLiteralIds.pop_back();
         clingo_literal_t removedLiteralId = solvingLiteralIds[i];
         decreaseCost += abs->weightSolvingLiterals->at(removedLiteralId);
@@ -106,4 +93,4 @@ void PropagatorPBConstraintImplementationLe::onLiteralsUndefined(clingo_propagat
     }
 }
 
-} // namespace fiore
+}

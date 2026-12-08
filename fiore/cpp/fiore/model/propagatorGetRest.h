@@ -23,4 +23,4 @@ private:
     Vector<const Literal*>* targets;
 };
 
-} // namespace fiore
+}

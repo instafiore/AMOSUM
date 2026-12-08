@@ -19,8 +19,8 @@ def wall_time() -> float:
 
 
 class ClingoAssignment:
-    _printed = 0            # answer sets printed so far (AnswersetsPool::getNextIdAnswersetPrinted)
-    best_known: Optional["ClingoAssignment"] = None     # the last one printed (AnswersetsPool::getBestKnownAnswerSet)
+    _printed = 0
+    best_known: Optional["ClingoAssignment"] = None
 
     def __init__(self, shown: List[str], solve_time: float = 0.0, avoid_to_show: Optional[re.Pattern] = None):
         self.shown = [a for a in shown if avoid_to_show is None or not avoid_to_show.fullmatch(a)]
@@ -53,12 +53,7 @@ def print_final(best: Optional[ClingoAssignment], result: ClingoResult, prefix: 
         print("UNSATISFIABLE" if result.is_unsat() else "UNKNOWN", flush=True)
 
 
-# ---------------------------------------------------------------------------------------------------------------------
-# interruption (SIGINT, SIGTERM): as amoclingo-core
-
 _cleanups: List[Callable[[], None]] = []
-# the last line of an interrupted run, given the best answer set and its result (not proven optimal): as the normal
-# end of the run, so that it is the same line amoclingo-core prints (its runner prints it after the stop)
 _final_printer: Callable[[ClingoAssignment, ClingoResult], None] = print_final
 
 
@@ -78,13 +73,13 @@ def on_interrupt(signum, frame) -> None:
         best = ClingoAssignment.best_known
         if best is not None:
             result = ClingoResult.satisfiable().set_unknown_optimum()
-            _final_printer(best, result)            # sets best.result
+            _final_printer(best, result)
             code = result.exit_code()
         else:
             print(f"Wall Time: {wall_time():f}s No solution found", flush=True)
             code = UNKNOWN_CODE
     except Exception:
-        pass                # e.g. the signal arrived while stdout was being written
+        pass
     for cleanup in _cleanups:
         try:
             cleanup()
@@ -94,7 +89,7 @@ def on_interrupt(signum, frame) -> None:
         sys.stdout.flush()
     except Exception:
         pass
-    os._exit(code)          # no Python cleanup: clingo may be in the middle of a solve call
+    os._exit(code)
 
 
 def handle_interrupts(*cleanups: Callable[[], None]) -> None:

@@ -1,8 +1,6 @@
 #include "utilityCommon.h"
-// #include "logger.h"
 #include "utility.h"
 #include "argparse.h"
-// Functions
 
 
 
@@ -20,19 +18,14 @@ std::ostream& operator<<(std::ostream& out, const Literal& literal){ return out<
 std::ostream& operator<<(std::ostream& out, const TruthValue& truthValue){return out<<truthValue.toString();}
 std::ostream& operator<<(std::ostream& out, const PrintableRegex& p){ return out<<p.input; }
 std::ostream& operator<<(std::ostream& out, const MapLiteralId2Literal& map){ return out<<map.toString();}
-// template std::ostream& operator<< <Literal*, Hasher>(std::ostream&, const PerfectVector<Literal*,Hasher>&);
 
-} // namespace fiore
+}
 
 size_t std::hash<fiore::Mapping2Integer>::operator()(const fiore::Mapping2Integer& obj) const noexcept {
     return std::hash<int32_t>{}(obj.integer());
 }
 
 namespace fiore {
-
-// size_t std::hash<Mapping2Integer*>::operator()(const Mapping2Integer* obj) const noexcept {
-//     return std::hash<Mapping2Integer>{}(*obj);
-// }
 
 void setExitCode(int exitCode, bool exitOnError, std::string message) noexcept {
     assert(CONSTANTS::EXIT_CODE == CONSTANTS::NOERROR_CODE || CONSTANTS::EXIT_CODE == exitCode);
@@ -78,4 +71,4 @@ inline std::string MapLiteralId2Literal::toString() const{
     std::ostringstream oss; oss<<map; return oss.str();
 }
 
-} // namespace fiore
+}

@@ -12,8 +12,8 @@ class AspFactory():
     EOSUM_FUNCTION = "#esum"
 
     def create_classical_literal(predicate: str, *args: List[Tree | Token]):
-        data = Token("RULE","classical_literal") # data
-        children = [Token("ID",predicate)] # predicate
+        data = Token("RULE","classical_literal")
+        children = [Token("ID",predicate)]
         
         if len(args) > 0:
             children += [Token("PAREN_OPEN", "(")]
@@ -24,7 +24,7 @@ class AspFactory():
         return atom
     
     def create_tuple_terms(*terms: List[Tree | Token]):
-        data = Token("RULE","terms") # data
+        data = Token("RULE","terms")
         children = [] 
         
         if len(terms) > 0:
@@ -72,12 +72,8 @@ class AspFactory():
         
         prop_type, predicate_name = AspFactory.get_pred_name_prop_type(binop=binop, aggregate_function=aggregate_function)
         
-        # term_aggregate_id
         head = AspFactory.create_classical_literal(predicate_name, bound, aggregate_id)
         bound_rule =  AspFactory.create_rule(head=head, body=body)
-
-        # amosum_literal = AspFactory.create_classical_literal(AspFactory.AMOSUM, aggregate_id, AspFactory.create_token("STRING", prop_type))
-        # amosum_rule = AspFactory.create_rule(amosum_literal, body)
 
         return {"bound_rule": bound_rule}
     

@@ -88,7 +88,8 @@ options, output and exit codes (10 SAT, 20 UNSAT, 30 optimum). An equal tuple in
 
 ## Benchmarks
 
-`benchmarks/` holds the encodings of the six benchmarks of the paper, one folder each:
+`benchmarks/` holds the encodings of the six benchmarks of the paper, one folder each, with three illustrative
+instances; the last column is the number of instances used in the paper:
 
 | Folder | Benchmark | Instances |
 |---|---|---|
@@ -99,13 +100,14 @@ options, output and exit codes (10 SAT, 20 UNSAT, 30 optimum). An equal tuple in
 | `GraphColouringOpt` | Weighted Graph Coloring (WGC) | 300 |
 | `WOD` | Weighted Operator Dispatch (WOD) | 100 |
 
-Each folder has three encodings:
+Each folder has:
 
 - `encoding-amosum-amo.asp`: the problem with `#amomaximize`, for `amoclingo`;
 - `encoding-plain-amo.asp`: the same problem with `#maximize` and plain AMO constraints, for `clingo`;
-- `encoding-checker.asp`: a checker of the answer sets.
+- `encoding-checker.asp`: a checker of the answer sets;
+- `instances/`: three of the instances of the paper.
 
-The instances are not included in the repository.
+The full benchmark set will be made available upon acceptance.
 
 ## Configurations
 
@@ -121,14 +123,14 @@ The algorithms of the paper are selected by `--opt-strategy` and `--progression`
 For example, `su`-`n` on a TSP instance:
 
 ```bash
-amoclingo benchmarks/TspOpt/encoding-amosum-amo.asp <instance> --reason ijcai --lazy false \
-    --opt-strategy sat-unsat --progression n
+amoclingo benchmarks/TspOpt/encoding-amosum-amo.asp benchmarks/TspOpt/instances/001-20-tsp.asp \
+    --reason ijcai --lazy false --opt-strategy sat-unsat --progression n
 ```
 
 and the baseline, clingo 5.8.0 with its default options:
 
 ```bash
-clingo benchmarks/TspOpt/encoding-plain-amo.asp <instance>
+clingo benchmarks/TspOpt/encoding-plain-amo.asp benchmarks/TspOpt/instances/001-20-tsp.asp
 ```
 
 Each run had a time limit of 20 minutes and a memory limit of 8 GB.

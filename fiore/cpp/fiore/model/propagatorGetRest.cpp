@@ -35,4 +35,4 @@ bool initImpPropagatorGetSoftFacts(clingo_propagate_init_t *_init, ClingoPropaga
     return true;
 }
 
-} // namespace fiore
+}

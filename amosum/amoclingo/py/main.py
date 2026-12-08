@@ -8,7 +8,6 @@ from amosum.amoclingo.py.runner import Runner
 
 
 def main(known: argparse.Namespace) -> int:
-    # SIGINT/SIGTERM: the best answer set known, then exit (as amoclingo-core's signalHandler)
     handle_interrupts()
     print("amoclingo version 3.0 (python)", flush=True)
     result = Runner().run(known.inputs, reason=known.reason or "nomin", lazy=known.lazy or "false",

@@ -22,14 +22,9 @@ void AmoclingoPropagator::initFirstTime(clingo_propagate_init* _init) noexcept{
         return plit > 0 ? slit : fiore::not_(slit);
     };
 
-    // 1-3. the groups over solver literals; their weights (TOP: the facts) are this propagator's weight function,
-    //      read by the implementations (weightOf, constant): before createImplementation
     solvingGroups = buildSolvingGroups(*constraint, solverLiteral, weightSolvingLiterals);
     maxSolvingLiteralId = solvingGroups.N - 1;
 
-    // 4. watched literals (initImplementation watches each one, and its negation if watchOppositePolarityLiterals):
-    //    one per atom when both polarities are watched, one per literal otherwise (s and -s may both be members);
-    //    a moved literal is watched even when its owner group was dropped
     ownedSolvingLiterals.clear();
     std::unordered_set<clingo_literal_t> watchedKeys;
     for(const AmosumSolvingGroup& g: solvingGroups.groups){
@@ -42,11 +37,8 @@ void AmoclingoPropagator::initFirstTime(clingo_propagate_init* _init) noexcept{
             }
         }
     }
-    // the implementations exist whenever watches are added (initImplementation adds them after this function, even
-    // after the returns below)
     for(size_t ni = 0; ni < solver->initializer->nt; ++ni) implementations.emplace_back(createImplementation());
 
-    // 5. the __group__ atoms only carry the description of the constraint: false, as in the old simplifyAtLevelZero
     for(const clingo_literal_t plit: constraint->groupsAtoms){
         if(addClause(_init, {fiore::not_(solverLiteral(plit))})) return;
     }

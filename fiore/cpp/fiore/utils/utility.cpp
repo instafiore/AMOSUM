@@ -48,9 +48,8 @@ void cleanup() noexcept{
         Logger::cleanup();
     #endif
     #ifndef NSTATS
-        // stats->printOnSTDOUT();
         stats->printOnFile();
     #endif
 }
 
-} // namespace fiore
+}

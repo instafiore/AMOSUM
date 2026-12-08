@@ -7,7 +7,6 @@ namespace fiore {
 
 void CoreLowerBound::addTarget(const clingo_literal_t target, const int64_t weight) noexcept{ residual[target] = weight; }
 
-// target true in every solution (e.g. forced by the facts): pay its whole weight once
 bool CoreLowerBound::addForced(const clingo_literal_t target) noexcept{
     auto it = residual.find(target);
     if(it == residual.end() || it->second <= 0) return false;
@@ -30,4 +29,4 @@ bool CoreLowerBound::addCore(const Core& core) noexcept{
     return true;
 }
 
-} // namespace fiore
+}

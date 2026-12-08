@@ -36,8 +36,8 @@ fiore::clingo::ClingoResult Runner::run(){
     fiore::clingo::ClingoResult result;
     if(algorithm == AMOSUM_ARGS::algorithmSatUnsat || !hasAmomaximize) result = satUnsat(backend, *progression);
     else if(algorithm == AMOSUM_ARGS::algorithmUnsatSat) result = unsatSat(backend, *progression);
-    else if(algorithm == AMOSUM_ARGS::algorithmBinary) result = binarySearch(backend);     // --progression not used
-    else if(algorithm == AMOSUM_ARGS::algorithmUsc) result = usc(backend);     // --progression not used
+    else if(algorithm == AMOSUM_ARGS::algorithmBinary) result = binarySearch(backend);
+    else if(algorithm == AMOSUM_ARGS::algorithmUsc) result = usc(backend);
     else fiore::setExitCode(fiore::CONSTANTS::ERROR_CODE, true, "Unknown algorithm: " + algorithm);
 
     std::ostringstream out;
@@ -52,10 +52,9 @@ fiore::clingo::ClingoResult Runner::run(){
             if(hasAmomaximize && (mode == AmosumPrintMode::LastModel || mode == AmosumPrintMode::ProgressionLastModel))
                 answerOutString = "Amomaximize Cost: " + std::to_string(answerSet->amosumCost) + " " + answerOutString;
         }
-        pool->deleteAnswerset(answerSet);       // before the solver: it points to the solver's program
+        pool->deleteAnswerset(answerSet);
     }
     else if(result.isUnsat()) answerOutString = "UNSATISFIABLE";
-    // stopped by SIGINT / SIGTERM before any model: the same line as the Python version
     else if(fiore::clingo::stopRequested) answerOutString = "Wall Time: " + std::to_string(fiore::getWallTime()) + "s No solution found";
     else answerOutString = "UNKNOWN";
 

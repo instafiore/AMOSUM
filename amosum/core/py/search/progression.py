@@ -44,7 +44,6 @@ class _Parser:
             return True
         return False
 
-    # a node: ('0', value) | ('n',) | ('u', child) | (op, left, right)
     def expr(self):
         node = self.term()
         while True:
@@ -112,8 +111,7 @@ def _uses_step(node) -> bool:
 class Progression:
     def __init__(self, expression: str):
         self.expression = expression
-        self.root = _Parser(expression).parse()           # ValueError on a malformed expression
-        # 1 at every step: the bound of sat-unsat never goes back, so its clauses can stay learnt
+        self.root = _Parser(expression).parse()
         self.linear = not _uses_step(self.root) and self.at(0) == 1
 
     def at(self, n: int) -> int:

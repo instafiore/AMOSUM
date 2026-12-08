@@ -23,7 +23,6 @@ void ClingoSolver::init(const std::vector<std::string>&  AspInputs) noexcept {
     #ifdef __debug__
         LOG(LogLevel::DEBUG, "Created program:", program);
     #endif
-    // propagators are registered on program->ctl: only after grounding
     this->enableRestDetection();
     for(const Literal* t: *program->softLiterals) coreLowerBound.addTarget(t->id, program->weightFunction->at(t->id));
     if(ArgParse::getInstance()->get(CONSTANTS::enableAlreadyDerivedFromAssumptionDetectionKey) == CONSTANTS::TRUE_STR) this->enableGetDerivedFromAssDetection();
@@ -39,13 +38,13 @@ ClingoSolver::~ClingoSolver(){
 }
 
 void ClingoSolver::setTORC(const Assignment* a) noexcept { 
-    this->setPolarity0(); // Target Optimistic 
-    this->setRest(a); // Rest Conservative
+    this->setPolarity0();
+    this->setRest(a);
 }
 
 void ClingoSolver::setRest(const Assignment* a) noexcept { 
     if(getterRestLiterals->rest == nullptr) return;
-    this->program->setPolaritiesLocalSearch(a, getterRestLiterals->rest); // Rest Conservative
+    this->program->setPolaritiesLocalSearch(a, getterRestLiterals->rest);
 }
 
 
@@ -76,36 +75,21 @@ bool solveCallback(clingo_solve_event_type_t type, void *event, void *data, bool
     
     ClingoSolver* solver = (ClingoSolver*)data;
 
-    // clingo_solve_event_type_model = 0,      //!< Issued if a model is found.
-    // clingo_solve_event_type_unsat = 1,      //!< Issued if an optimization problem is found unsatisfiable.
-    // clingo_solve_event_type_statistics = 2, //!< Issued when the statistics can be updated.
-    // clingo_solve_event_type_finish = 3,
-    
     if (type == clingo_solve_event_type_model) {
-        // event is a pointer to a clingo_model_t const *
         clingo_model_t const *model = (clingo_model_t const *)event;
 
         if (model != NULL) {
-            // const size_t n = solver->answerSets.size();
             #ifdef __debug__
                 LOG(LogLevel::DEBUG, "solveCallback: SAT");
             #endif
             solver->answerset = solver->createAssignment(model);
             AnswersetsPool::getInstance()->addAnswerset(solver->answerset);
-            // solver->answerSets.emplace_back(answeset);
-            // Program* program, const size_t number, clingo_model_t* model
         }
     }
     else if (type == clingo_solve_event_type_unsat) {
-        // Ignore
     }
     else if (type == clingo_solve_event_type_statistics) {
-        // clingo_statistics_t const **stats = (clingo_statistics_t const **)event;
-        // clingo_statistics_t const *step     = stats[0];
-        // clingo_statistics_t const *accum    = stats[1];
 
-        // // step = statistics for this step,
-        // // accum = accumulated statistics
     }
 
     #ifdef __debug__
@@ -167,7 +151,7 @@ std::pair<ClingoAssignment*, const clingo::ClingoResult> ClingoSolver::solve(con
             for(size_t i=0; i<coreSize; ++i){ 
                 const clingo_literal_t& assumption = corePointer[i];
                 blamedAssumptions.add(assumption);
-                if(collectUnsatCores && program->isSoft(assumption)) core->add(assumption);   // pins and other non-targets out of the lower bound
+                if(collectUnsatCores && program->isSoft(assumption)) core->add(assumption);
             }
             if(collectUnsatCores){
                 unsatCores.push_back(core);
@@ -213,17 +197,9 @@ std::pair<ClingoAssignment*, const clingo::ClingoResult> ClingoSolver::solve(con
                 oss<< "Statistics Solver: "<<stats;
                 stringStatisticsSolver = oss.str();
             #endif
-            // LOG(LogLevel::INFO_2,"Finished! core: ",getCore()," totalTimeSolveReal: ",tmpTotal," totalTimeSolve: ",totalTimeSolve," Solving Time real: ",elaspedTimeSolve," Solving time: ", elapsed, "s", " countSolve: ",countSolve, " Result: ", this->res, costString, " assumptions size: ", assumptionsCurrentCall.size(), " ",stringStatisticsSolver," - ClingoSolver::solve");
             LOG(LogLevel::DEBUG_3,"Finished! totalTimeSolveReal: ",tmpTotal," totalTimeSolve: ",totalTimeSolve," Solving Time real: ",elaspedTimeSolve," Solving time: ", elapsed, "s", " countSolve: ",countSolve, " Result: ", this->res, costString, " assumptions size: ", assumptionsCurrentCall.size(), " ",stringStatisticsSolver," - ClingoSolver::solve");
-            // LOG(LogLevel::DEBUG,"Answer Set: ",this->lastCallAnswerSetToString());
         }
         this->restartWallTimePropagators();
-        // const clingo_statistics_t *statsClingo;
-        // handleError(clingo_control_statistics(this->program->ctl, &statsClingo));
-        // uint64_t key;
-        // handleError(clingo_statistics_root(statsClingo, &key));
-        // printClingoStatistics(statsClingo, key);
-        // exit(0);
     #endif
 
     return pairAssignmentRes;
@@ -403,4 +379,4 @@ void ClingoSolver::addForcedToLowerBound(const clingo_literal_t& l) noexcept{
     }
 }
 
-} // namespace fiore
+}

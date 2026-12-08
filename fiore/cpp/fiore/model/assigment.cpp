@@ -60,7 +60,6 @@ const Assignment* Assignment::randomAssignmentForSoft(const Program* program, do
 bool isSoftLiteralOf(const Program* program, clingo_literal_t literalId) noexcept{ return program->isSoft(literalId); }
 
 void ClingoAssignment::init(const clingo_model_t* model){
-    // the shown atoms, as symbols: no text here
     ensuredRestLiterals = false;  
     size_t n;
     handleError(clingo_model_symbols_size(model, clingo_show_type_shown, &n));
@@ -70,14 +69,14 @@ void ClingoAssignment::init(const clingo_model_t* model){
     for(const Literal* literal: *program->softLiterals){
         bool isTrue;
         handleError(clingo_model_is_true(model, literal->id, &isTrue));
-        this->set(literal->id, isTrue);         // false ones too: a negative soft literal (not a) is read from its atom
+        this->set(literal->id, isTrue);
         if(isTrue){
             trueSoftLiterals.push_back(literal);
             costProgram += program->weight(literal->id);
         }
     }
 
-    if(program->readRestLiterals){              // TORC: the rest atoms from the model (unwritten atoms read false)
+    if(program->readRestLiterals){
         for(const Literal* literal: *program->restLiterals){
             bool isTrue;
             handleError(clingo_model_is_true(model, literal->id, &isTrue));
@@ -87,18 +86,16 @@ void ClingoAssignment::init(const clingo_model_t* model){
     }
 }
 
-// the shown atoms true, without the text
 void ClingoAssignment::ensureRestLiterals() const noexcept{
     if(ensuredRestLiterals) return;
     ensuredRestLiterals = true;
-    ClingoAssignment* self = const_cast<ClingoAssignment*>(this);   // lazy: only the cached interpretation changes
+    ClingoAssignment* self = const_cast<ClingoAssignment*>(this);
     for(const clingo_symbol_t symbol: trueSymbols){
         const Literal* literal = program->literalBySymbol(symbol);
         if(literal != nullptr) self->set(literal->id, true);
     }
 }
 
-// { 'a', 'b'} from the symbols, with the names computed at grounding; the shown atoms are set true on the way
 void ClingoAssignment::ensureOutputString() noexcept{
     if(ensuredOutputString) return;
     ensuredOutputString = true;
@@ -107,10 +104,9 @@ void ClingoAssignment::ensureOutputString() noexcept{
     bool first = true;
     for(const clingo_symbol_t symbol: trueSymbols){
         const Literal* literal = program->literalBySymbol(symbol);
-        // a shown term that is not an atom (#show t : body.): text only
         const std::string name = literal != nullptr ? literal->name : clingo::from_symbol_to_string(symbol);
         if(literal != nullptr && setRest) this->set(literal->id, true);
-        if(avoidToShowRegex != nullptr && std::regex_match(name, *avoidToShowRegex)) continue;   // nullptr: all shown
+        if(avoidToShowRegex != nullptr && std::regex_match(name, *avoidToShowRegex)) continue;
         out += (first ? "'" : ", '") + name + "'";
         first = false;
     }
@@ -149,7 +145,6 @@ std::string Assignment::toOutputString(Vector<const Literal*> *toShow, const fio
     if(time != 0) out<<"Time "<<time<<" ";
     if(number == CONSTANTS::NONE32) number = AnswersetsPool::getInstance()->getNextIdAnswersetPrinted();
     if(!this->isSolutionUnkown()){
-        // the cost only with a #minimize
         if(program->isOptimizationProblem) out<<"Cost: "<<this->cost()<<" ";
         out<<prefix<<"AnswerSet "<<number<<"° : "<<outputString;
     }
@@ -170,7 +165,6 @@ std::string Assignment::toCostOutputString(Vector<const Literal*> *toShow) noexc
     }else assert(false);
     if(time != 0) out<<"Time "<<time<<" ";
     if(number == CONSTANTS::NONE32) number = AnswersetsPool::getInstance()->getNextIdAnswersetPrinted();
-    // out<<"Cost: "<<this->cost()<<" "<<prefix<<"AnswerSet "<<number<<"° : "<<this->toInterpretationString(false, true, toShow);
     out<<prefix<<"Cost AnswerSet "<<number<<"° : "<<this->cost();
     return out.str();
 };
@@ -202,7 +196,6 @@ void Assignment::foundNewAnswerset(std::string prefix, const std::string& verbos
     #ifndef NSTATS
         Statistics::getInstance()->addSeriesPoint("upperBound", c);
     #endif
-    // std::string verbose = ArgParse::getInstance()->get(CONSTANTS::verboseKey);
     if(verbose == CONSTANTS::verboseLevel1) this->printCostAssignment(prefix);
     else if(verbose == CONSTANTS::verboseLevel2) this->printAssignment(prefix);
     this->setAsBestKnown();
@@ -212,7 +205,6 @@ void Assignment::printAssignment(std::string prefix) noexcept{
     const double& elasped = getWallTime();
     std::string elaspedStr = "Wall Time: " +std::to_string(elasped) + "s ";
     std::ostringstream out;
-    // out<<prefix<<elaspedStr<<this->toInterpretationString(true, false);
     out<<prefix<<elaspedStr<<this->toOutputString();
     std::string outString = out.str();
     std::cout<<outString<<std::endl;
@@ -252,7 +244,6 @@ void Assignment::printCostAssignment(std::string prefix) noexcept{
     const double& elasped = getWallTime();
     std::string elaspedStr = "Wall Time: " +std::to_string(elasped) + "s ";
     std::ostringstream out;
-    // out<<prefix<<elaspedStr<<this->toInterpretationString(true, false);
     out<<prefix<<elaspedStr<<this->toCostOutputString();
     std::cout<<out.str()<<std::endl;
     #ifdef __debug__
@@ -272,8 +263,6 @@ void Assignment::setAsBestKnown() noexcept{  AnswersetsPool::getInstance()->setB
 
 
 inline AnswersetsPool* AnswersetsPool::instance = nullptr;
-// inline size_t AnswersetsPool::autoIncId = 0;
-// inline size_t AnswersetsPool::autoIncIdPrinted = 1;
 AnswersetsPool* AnswersetsPool::getInstance() noexcept{ if(instance == nullptr) instance = new AnswersetsPool(); return instance; }
 
-} // namespace fiore
+}

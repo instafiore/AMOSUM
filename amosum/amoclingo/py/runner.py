@@ -21,15 +21,14 @@ class Runner:
     def run(self, inputs: List[str], reason: str = "nomin", lazy: str = "false", strategy: str = "sat-unsat",
             progression: str = "1", verbose: str = "each-model") -> ClingoResult:
         set_print_mode(verbose)
-        set_interrupt_printer(print_last)       # an interrupted run ends with the same last line
+        set_interrupt_printer(print_last)
         steps = Progression(progression)
         solver = AmosumClingoSolver(reason, lazy)
         with tempfile.TemporaryDirectory(prefix="amoclingo_py_") as tmp:
             solver.init(rewrite_all(inputs, tmp))
         backend = AmosumClingoBackend(solver)
-        # an interruption (SIGINT, SIGTERM) is handled by fiore.model.assignment.on_interrupt, installed by main
         if strategy == "sat-unsat" or backend.amomaximize() is None: best, result = sat_unsat(backend, steps)
         elif strategy == "unsat-sat": best, result = unsat_sat(backend, steps)
-        else: best, result = binary_search(backend)         # --progression not used
+        else: best, result = binary_search(backend)
         print_last(best, result)
         return result

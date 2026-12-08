@@ -6,14 +6,13 @@
 #include "fiore/utils/argparse.h"
 #include <iostream>
 
-// Anonymus namespace
 namespace {
     struct GroupElement{
         const fiore::Literal* literal;
         int64_t weight;
         std::string groupId;
-        std::string tuple;          // second argument of __element__(ID, T, G); "" for the aux element
-        bool aux;                   // the "-" element
+        std::string tuple;
+        bool aux;
     };
 
     struct AggregateData{
@@ -35,24 +34,19 @@ namespace {
 
     struct NormalizeResult{
         std::vector<ProgramGroup> groups;
-        fiore::UMNWeightFunction* w;            // member -> its weight (owned by AmosumProgram::pbWeightFunctions)
+        fiore::UMNWeightFunction* w;
     };
 
-    // a group while normalizing: members with their weight
     struct WeightedGroup{
         std::string id;
         std::vector<std::pair<const fiore::Literal*, int64_t>> members;
         bool aux = false;
     };
 
-    // program level normalization of an aggregate: a tuple in several groups counts once, equal weights in a group are one
-    // atom. A program literal is a member of one group only: each element has its own __element__(ID, T, G) atom (the
-    // parser), the OR atoms are fresh; equal solver literals in several groups are merged by buildSolvingGroups
     NormalizeResult normalize(AmosumProgram* p, const std::string& aggregateId, const bool eo, const std::vector<GroupElement>& elements){
-        std::map<std::string, WeightedGroup> byId;                     // deterministic order
+        std::map<std::string, WeightedGroup> byId;
         std::map<std::string, std::vector<const GroupElement*>> byTuple;
 
-        // 1. the elements by group
         for(const GroupElement& e: elements){
             WeightedGroup& g = byId[e.groupId];
             g.id = e.groupId;
@@ -61,9 +55,6 @@ namespace {
             if(!e.tuple.empty()) byTuple[e.tuple].push_back(&e);
         }
 
-        // 2. a tuple in several groups: x = OR of its element atoms, weight w in a group of its own; the element atoms stay in
-        //    their groups with weight 0 (the tuple is counted once, by x); EO: ¬x in x's group too, so that it is exactly-one
-        //    (le_eo: its minimum is 0 while x is not true; ge_eo: the lazy threshold sees that the group can change by w)
         std::vector<WeightedGroup> extra;
         for(const auto& [tuple, es]: byTuple){
             if(es.size() < 2) continue;
@@ -80,7 +71,6 @@ namespace {
             p->maxLiteralId = std::max(p->maxLiteralId, static_cast<uint32_t>(std::abs(x->id)));
         }
 
-        // 3. equal weights in a group: y = OR of those members, with that weight (at most one true: w·[m1] + w·[m2] = w·[y])
         for(auto& [id, g]: byId){
             std::map<int64_t, std::vector<const fiore::Literal*>> byWeight;
             for(const auto& [l, w]: g.members) byWeight[w].push_back(l);
@@ -92,12 +82,11 @@ namespace {
             g.members = std::move(members);
         }
 
-        // the weights: after the OR atoms, so that N exceeds every atom (NHash keeps -id at id + N)
         fiore::UMNWeightFunction* w = new fiore::UMNWeightFunction(p->maxLiteralId + 1);
         std::vector<ProgramGroup> groups;
         auto add = [&](WeightedGroup& g){
             ProgramGroup pg{g.id, {}, g.aux};
-            for(const auto& [l, weight]: g.members){ pg.members.push_back(l); w->set(l->id, weight); }   // members are unique: set
+            for(const auto& [l, weight]: g.members){ pg.members.push_back(l); w->set(l->id, weight); }
             groups.push_back(std::move(pg));
         };
         for(auto& [id, g]: byId) add(g);
@@ -120,7 +109,6 @@ AmosumPrintMode amosumPrintMode() noexcept{
 fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::string>& ASPInputs){
     AmosumProgram* p = static_cast<AmosumProgram*>(fiore::Program::ProgramGrounder::ground(ASPInputs));
     p->amomaximizeConstraint = nullptr;
-    // aggregate id -> data, ordered by id so that the constraints are created in a deterministic order
     std::map<std::string, AggregateData> aggregates;
 
     for(const fiore::Literal* plit: *p->restLiterals.get()){
@@ -138,7 +126,6 @@ fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::str
         const std::string predicate(name);
 
         if(predicate == SETTINGS::PREDICATE_GROUP && n == 5){
-            // __group__(L, "+"|"-", W, G, ID)
             AggregateData& a = aggregates[from_symbol_to_string(args[4])];
             const fiore::Literal* lit = p->literalByName(from_symbol_to_string(args[0]));
             if(lit == nullptr) continue;
@@ -147,8 +134,6 @@ fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::str
             
             int w;
             handle_error(clingo_symbol_number(args[2], &w));
-            // the tuple of the element atom __element__(ID, T, G); "" for the aux element (__aux__): no ground term prints
-            // as the empty string (even the empty tuple is "()"), so "" can't be a real tuple
             std::string tuple = "";
             char const* elementName;
             handle_error(clingo_symbol_name(args[0], &elementName));
@@ -156,11 +141,10 @@ fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::str
             size_t elementN;
             handle_error(clingo_symbol_arguments(args[0], &elementArgs, &elementN));
             if(std::string(elementName) == "__element__" && elementN == 3) tuple = from_symbol_to_string(elementArgs[1]);
-            a.elements.push_back({lit, w, from_symbol_to_string(args[3]), tuple, !plus});   // aux = !plus
+            a.elements.push_back({lit, w, from_symbol_to_string(args[3]), tuple, !plus});
             a.groupsAtoms.push_back(plit->id);
         }
         else if((predicate == SETTINGS::PREDICATE_LB || predicate == SETTINGS::PREDICATE_UB) && n == 2){
-            // __lb__(B, ID) / __ub__(B, ID)
             AggregateData& a = aggregates[from_symbol_to_string(args[1])];
             int b;
             handle_error(clingo_symbol_number(args[0], &b));
@@ -168,7 +152,6 @@ fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::str
             a.ge = predicate == SETTINGS::PREDICATE_LB;
         }
         else if(predicate == SETTINGS::PREDICATE_AUX && n == 2){
-            // __aux__(ID, TYPE)
             aggregates[from_symbol_to_string(args[0])].type = from_symbol_to_string(args[1]);
         }
     }
@@ -178,8 +161,6 @@ fiore::Program* AmosumProgram::AmosumGrounder::ground(const std::vector<std::str
 
         const bool eo = a.type == "ge_eo" || a.type == "le_eo";
         NormalizeResult normalizeResult = normalize(p, id, eo, a.elements);
-        // the weights of the members are PBConstraint's weight function; its literals stay empty: preprocessCost would
-        // rewrite the weights of l / ¬l pairs, which are in the same group for EO (see AmosumConstraint)
         fiore::Vector<const fiore::Literal*>* v = new fiore::Vector<const fiore::Literal*>();
         fiore::UMNWeightFunction* w = normalizeResult.w;
         p->pbWeightFunctions.emplace_back(w);
@@ -210,8 +191,6 @@ void AmosumClingoAssignment::initAmosum(const clingo_model_t* model) {
     const AmosumConstraint* amomaximize = p->amomaximizeConstraint;
     if(amomaximize == nullptr) return;
 
-    // at most one true member per group, and a literal is a member of one group only: the weight of the first true member
-    // is the group's value
     for(const ProgramGroup& g: amomaximize->groups){
         for(const fiore::Literal* literal: g.members){
             bool isTrue;
@@ -226,7 +205,7 @@ void AmosumClingoAssignment::printAssignment(std::string prefix) noexcept{
     if(p->amomaximizeConstraint == nullptr){ fiore::ClingoAssignment::printAssignment(prefix); return; }
     prefix += "Amomaximize Cost: " + std::to_string(this->amosumCost) + " ";
     const AmosumPrintMode mode = amosumPrintMode();
-    if(mode == AmosumPrintMode::CostOnly || mode == AmosumPrintMode::ProgressionLastModel){     // no atoms
+    if(mode == AmosumPrintMode::CostOnly || mode == AmosumPrintMode::ProgressionLastModel){
         std::cout << prefix << "Wall Time: " << std::to_string(fiore::getWallTime()) << "s" << std::endl;
         return;
     }

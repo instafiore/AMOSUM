@@ -28,7 +28,7 @@ std::string from_symbol_to_string(clingo_symbol_t symbol) noexcept {
     handleError(clingo_symbol_to_string_size(symbol, &symbol_size));
     std::string symbol_str(symbol_size, '\0');
     handleError(clingo_symbol_to_string(symbol, symbol_str.data(), symbol_size));
-    symbol_str.resize(symbol_size > 0 ? symbol_size - 1 : 0); // drop the terminating '\0'
+    symbol_str.resize(symbol_size > 0 ? symbol_size - 1 : 0);
     return symbol_str ;
 }
 
@@ -69,20 +69,16 @@ bool printConfigurationClingo(const clingo_configuration_t *conf, clingo_id_t ke
     bool ret = true;
     clingo_configuration_type_bitset_t type;
 
-    // 1. Get the type of the current node
     if (!clingo_configuration_type(conf, key, &type)) { goto error; }
 
-    // 2. Check if it is a Value (Leaf)
     if (type & clingo_configuration_type_value) {
         
-        // Configuration values are always returned as strings
                 size_t size;
         if (!clingo_configuration_value_get_size(conf, key, &size)) { goto error; }
         std::string value(size, '\0');
         if (!clingo_configuration_value_get(conf, key, value.data(), size)) { goto error; }
-        value.resize(size > 0 ? size - 1 : 0); // drop the terminating '\0'
+        value.resize(size > 0 ? size - 1 : 0);
         
-        // Value might be NULL if the option has no default/current value
         if (size > 1) {
             LOG(LogLevel::INFO_1, indent(depth), "value ", value);
         } else {
@@ -90,24 +86,20 @@ bool printConfigurationClingo(const clingo_configuration_t *conf, clingo_id_t ke
         }
     }
 
-    // 3. Check if it is an Array
     else if (type & clingo_configuration_type_array) {
         size_t size;
         if (!clingo_configuration_array_size(conf, key, &size)) { goto error; }
         
         for (size_t i = 0; i < size; ++i) {
             clingo_id_t subkey;
-            // Get the subkey for the item at index i
             if (!clingo_configuration_array_at(conf, key, i, &subkey)) { goto error; }
 
             LOG(LogLevel::INFO_1, indent(depth), "array ", i);
 
-            // Recursively print subentry
             if (!printConfigurationClingo(conf, subkey, depth + 1)) { goto error; }
         }
     }
 
-    // 4. Check if it is a Map
     else if (type & clingo_configuration_type_map) {
         size_t size;
         if (!clingo_configuration_map_size(conf, key, &size)) { goto error; }
@@ -116,14 +108,11 @@ bool printConfigurationClingo(const clingo_configuration_t *conf, clingo_id_t ke
             char const *name;
             clingo_id_t subkey;
 
-            // Get the name of the key at index i
             if (!clingo_configuration_map_subkey_name(conf, key, i, &name)) { goto error; }
-            // Get the actual subkey ID using that name
             if (!clingo_configuration_map_at(conf, key, name, &subkey)) { goto error; }
 
             LOG(LogLevel::INFO_1, indent(depth), "map ", name);
 
-            // Recursively print subentry
             if (!printConfigurationClingo(conf, subkey, depth + 1)) { goto error; }
         }
     }
@@ -161,17 +150,14 @@ bool printClingoStatisticClingo(const clingo_statistics_t *stats, uint64_t key, 
           if (!clingo_statistics_array_at(stats, key, i, &subkey)) { goto error; }
         LOG(LogLevel::INFO_1,indent(depth), "array ", i);
    
-          // recursively print subentry
           if (!printClingoStatisticClingo(stats, subkey, depth+1)) { goto error; }
         }
         break;
       }
    
-      // print maps
       case clingo_statistics_type_map: {
         size_t size;
    
-        // loop over map elements
         handleError(clingo_statistics_map_size(stats, key, &size));
         for (size_t i = 0; i < size; ++i) {
           char const *name;
@@ -233,26 +219,21 @@ void setVSIDSHeuristic(clingo_control_t* control){
     clingo_id_t root;
     clingo_configuration_root(conf, &root);
 
-    /* solver */
     clingo_id_t solver;
     clingo_configuration_map_at(conf, root, "solver", &solver);
 
-    /* solver is an array → take index 0 */
     clingo_id_t solver0;
     clingo_configuration_array_at(conf, solver, 0, &solver0);
 
-    /* heuristic inside solver[0] */
     clingo_id_t heuristic;
     clingo_configuration_map_at(conf, solver0, "heuristic", &heuristic);
 
-    /* set VSIDS */
     clingo_configuration_value_set(conf, heuristic, "vsids,92");
 
 }
 
 std::unordered_set<std::string> statKeys(const clingo_statistics_t *stats, uint64_t key){
     size_t size;
-    // loop over map elements
     handleError(clingo_statistics_map_size(stats, key, &size));
     std::unordered_set<std::string> keys;
     for (size_t i = 0; i < size; ++i) {
@@ -274,7 +255,6 @@ std::unordered_set<std::string> statKeys(const clingo_statistics_t *stats, uint6
 
 std::unordered_set<std::string> configurationKeys(const clingo_configuration_t *conf, clingo_id_t key){
     size_t size;
-    // loop over map elements
     handleError(clingo_configuration_map_size(conf, key, &size));
     std::unordered_set<std::string> keys;
     for (size_t i = 0; i < size; ++i) {
@@ -302,10 +282,6 @@ void setValueConfigurationClingo(clingo_configuration_t *conf, std::string path,
     clingo_id_t key;
 
     clingo_configuration_root(conf, &key);
-
-    // printConfigurationClingo(conf, key);
-    // exit(0);
-
 
     for(size_t i = 0; i < tokens.size(); ++i){
         std::string &token = tokens[i];
@@ -341,4 +317,4 @@ void setValueConfigurationClingo(clingo_configuration_t *conf, std::string path,
 
 }
 
-} // namespace fiore::clingo
+}

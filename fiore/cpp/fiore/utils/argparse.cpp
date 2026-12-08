@@ -16,8 +16,6 @@ void ArgParse::addArgument(const Argument& a){
     arguments.push_back(a);
 }
 
-// Classes
-
 ArgParse::ArgParse(int argc, char ** argv, const std::vector<Argument>& extraArguments): cmd(argc, argv, Args::CmdLine::HandlePositionalArguments){
     cmd.addHelp(true, argv[ 0 ], "").setPositionalDescription(CONSTANTS::aspInputsKey);
     this->addArgument(Argument::Builder(CONSTANTS::TimestampToLogFileKey).withDesc("To set timestamp to log").withLongDesc("Whether to set or not the time stamp to log file").withDefaultValue(CONSTANTS::TRUE_STR).withValidValues({CONSTANTS::TRUE_STR, CONSTANTS::FALSE_STR}).build());
@@ -30,7 +28,6 @@ ArgParse::ArgParse(int argc, char ** argv, const std::vector<Argument>& extraArg
         .withDefaultValue(CONSTANTS::verboseDef)
         .withValidValues({CONSTANTS::verboseEachModel, CONSTANTS::verboseLastModel, CONSTANTS::verboseCostOnly, CONSTANTS::verboseProgressionLastModel}).build());
     for(const Argument& a: extraArguments) this->addArgument(a);
-    // parsing arguments
     build();
 }
 
@@ -64,5 +61,5 @@ void ArgParse::checkArguments(){
 }  
 
 
-} // namespace fiore
+}
 

@@ -32,16 +32,11 @@ using namespace Args;
 using fiore::operator<<;
 
 
-// SIGINT / SIGTERM: only async-signal-safe operations (see fiore/clingo/stop.h). The run stops at the solve call in
-// progress and prints its best answer set in normal code (Runner::run), then main writes the statistics and exits.
 void signalHandler(int signum) {
     static timespec first = {0, 0};
     timespec now;
     clock_gettime(CLOCK_MONOTONIC, &now);
     if(fiore::clingo::stopRequested){
-        // `timeout` signals the process and its process group, and the amoclingo wrapper forwards it too: the same
-        // signal arrives two or three times at once -> ignored. One >= 2 s after the first means the run did not
-        // stop -> quit now, with the "killed by signal" code
         const long long elapsedNs = (now.tv_sec - first.tv_sec) * 1000000000LL + (now.tv_nsec - first.tv_nsec);
         if(elapsedNs >= 2000000000LL) _exit(128 + signum);
         return;
@@ -121,12 +116,10 @@ int main(int argc, char ** argv) {
         outStream() << x.desc() << std::endl;
         fiore::setExitCode(fiore::CONSTANTS::ERROR_CODE, true);
     }catch (const std::exception & e) {
-        // Standard library exceptions (std::runtime_error, std::bad_alloc, etc.)
         outStream() << "Unhandled std::exception: " << e.what() << std::endl;
         fiore::setExitCode(fiore::CONSTANTS::ERROR_CODE, true);
 
     } catch (...) {
-        // Catch everything else (non-std exceptions, unknown)
         outStream() << "Unknown error occurred!" << std::endl;
         fiore::setExitCode(fiore::CONSTANTS::ERROR_CODE, true);
     }

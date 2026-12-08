@@ -22,11 +22,8 @@ struct PropagatorPBConstraint: public ClingoPropagator{
         this->init = &initImplementation;
         this->propagate = &propagateImplementation;
         this->undo = &undoImplementation;
-        // only for the init conflicts of a volatile clause type (see initPropagation): the check mode is none otherwise
         this->check = &checkImplementation;
     }
-    
-    // inline const UMNVector<const Literal*>& programLiterals() override { return plits.get() != nullptr ? *plits.get() : *solver->program->literals.get(); }
     
     friend bool initImplementation(clingo_propagate_init_t *init, ClingoPropagator* prop);
     friend bool propagateImplementation(clingo_propagate_control_t *control, clingo_literal_t const *changes, size_t size, ClingoPropagator* propagator);
@@ -46,15 +43,12 @@ struct PropagatorPBConstraint: public ClingoPropagator{
     std::unique_ptr<PerfectWeightFunction> weightSolvingLiterals;
 
     std::vector<PropagatorPBConstraintImplementation*> implementations;
-    // friend ClingoSolver;
 protected:
     virtual PropagatorPBConstraintImplementation* createImplementation() noexcept;
     virtual void initFirstTime(clingo_propagate_init* _init) noexcept override;
     size_t maxSolvingLiteralId;
 
     bool _addClausesPropagatedLitIds(const void *control, const std::vector<clingo_literal_t>& propagatedLiteralIds, const bool isInitControl, const size_t td, const clingo_clause_type_t clauseType = CONSTANTS::NONE32) noexcept;
-    // volatile clause type: the clauses of initPropagation, one list per thread, added by checkImplementation at the first
-    // fixpoint of the solve call (clauses added at init are permanent, while these hold only for the current bound)
     std::vector<std::vector<std::vector<clingo_literal_t>>> pendingInitClauses;
 
 
@@ -63,4 +57,4 @@ protected:
 
 inline std::ostream& operator<<(std::ostream& out, const PropagatorPBConstraint& pb){ return out<<pb.toString();}
 
-} // namespace fiore
+}

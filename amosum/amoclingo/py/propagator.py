@@ -22,12 +22,11 @@ class AmoclingoPropagator(PropagatorPBConstraint):
         def solver_literal(member):
             literal = self.program.literal(member.name)
             if literal is None:
-                return FALSE                    # the atom is not in the ground program: never true
+                return FALSE
             s = init.solver_literal(literal.id)
             s = s if member.positive else -s
             return TRUE if s == TOP else (FALSE if s == -TOP else s)
 
-        # 1-3. the groups over solver literals (core); 4. the watches, both polarities
         self.solving_groups = build_solving_groups(self.constraint, solver_literal)
         bound = lambda: self.constraint.bound
         self.implementations = [AmosumPropagator(self.solving_groups, self.constraint.ge, self.constraint.eo, self.options, bound)
@@ -35,4 +34,3 @@ class AmoclingoPropagator(PropagatorPBConstraint):
         for l in self.solving_groups.watched:
             init.add_watch(l)
         init.add_watch(TOP)
-        # 5. the __group__ atoms are false: rules added by core/py/program.py (":- __group__(...)")

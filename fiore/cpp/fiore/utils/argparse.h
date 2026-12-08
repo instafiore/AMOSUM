@@ -20,17 +20,11 @@ namespace fiore
 
 struct Argument{
     const std::string name;
-    //! Is this argument with value?
     const bool isWithValue;
-    //! Is this argument required?
     const bool isRequired;
-    //! Description of the argument.
     const std::string desc;
-    //! Long description.
     const std::string longDesc;
-    //! Default value.
     const std::string defaultValue;
-    //! Value specifier.
     const std::string valueSpecifier;
 
     const std::unordered_set<std::string> validValues;
@@ -43,17 +37,11 @@ struct Argument{
     
     private:
         std::string nameBuilder;
-        //! Is this argument with value?
         bool isWithValueBuilder;
-        //! Is this argument required?
         bool isRequiredBuilder;
-        //! Description of the argument.
         std::string descBuilder;
-        //! Long description.
         std::string longDescBuilder;
-        //! Default value.
         std::string defaultValueBuilder;
-        //! Value specifier.
         std::string valueSpecifierBuilder;
         std::unordered_set<std::string> validValuesBuilder;
         PrintableRegex regexBuilder;
@@ -70,7 +58,6 @@ struct Argument{
         inline Builder& withDesc(std::string desc)  noexcept{  descBuilder=desc; return *this; }
         inline Builder& withLongDesc(std::string desc)  noexcept{  longDescBuilder=desc; return *this; }
         inline Builder& withDefaultValue(std::string defaultV)  noexcept{  defaultValueBuilder=defaultV; return *this; }
-        // inline Builder& WithValueSpecifier(PrintableRegex* regex)  noexcept{  regexBuilder = regex; return *this; }
         inline Builder& withValidValues(std::unordered_set<std::string>&& validValues)  noexcept{  validValuesBuilder = validValues; valueSpecifierBuilder = join(",", validValues); return *this; }
         inline Builder& withRegex(PrintableRegex regex)  noexcept{  regexBuilder = regex; return *this; }
         
@@ -87,7 +74,6 @@ struct Argument{
 struct ArgParse{
 
     Args::CmdLine cmd;
-    // extraArguments: the application's own options, registered before parsing
     inline static void init(int argc, char ** argv, const std::vector<Argument>& extraArguments = {}){ instance = new ArgParse(argc, argv, extraArguments); }
     inline static bool isInitialized() noexcept { return instance != nullptr; }
     inline static ArgParse* getInstance(){ if(instance==nullptr) throw Args::BaseException("Before using getInstance for ArgParse you should call init(...)"); return instance; }
@@ -116,6 +102,6 @@ protected:
 };
 inline ArgParse* ArgParse::instance = nullptr;
     
-} // namespace fiore
+}
 
 

@@ -24,4 +24,4 @@ const std::vector<clingo_literal_t>& PropagatorPBConstraintImplementation::onLit
     return progagatePhaseActivation ? this->propagatePhase(control) : S;
 }
 
-} // namespace fiore
+}

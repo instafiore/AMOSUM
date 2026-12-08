@@ -9,7 +9,7 @@ class ClingoPropagator:
 
     def __init__(self, name: str = "", volatile: bool = False):
         self.name = name
-        self.volatile = volatile        # clingo_clause_type_volatile: the clauses are deleted after the solve call
+        self.volatile = volatile
 
     def update_clause_type(self, volatile: bool) -> None:
         """volatile clauses are deleted after the current solve call: for a bound that can also decrease between calls"""

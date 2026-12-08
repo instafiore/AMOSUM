@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-// #include "args-parser/args-parser/all.hpp"
 #include <chrono>
 #include <unordered_map>
 #include <unordered_set>
@@ -24,7 +23,6 @@ double random01(const size_t& seed);
 template <typename T>
 size_t choose(const std::vector<T>& v, std::mt19937& rng) noexcept;
 size_t uniform(const size_t  start, const size_t end, std::mt19937& rng) noexcept;
-//! Base exception of the library.
 class Exception : public std::logic_error
 {
 public:
@@ -38,16 +36,14 @@ public:
     {
     }
 
-    //! \return What as std::wstring.
     const std::string &desc() const noexcept
     {
         return m_what;
     }
 
 private:
-    //! What happened?
     std::string m_what;
-}; // class Exception
+};
 
 
 
@@ -167,9 +163,6 @@ inline std::string negateLiteralName(std::string literalName) noexcept {
 template<typename V>
 void sliceVecInPlace(std::vector<V>& data,  size_t i = 0, size_t j = 0){ data = sliceVec(data, i, j);}
 
-// void sliceVecInPlace(std::vector<std::pair<size_t, int>>& data,  size_t i = 0, size_t j = 0);
-
-
 inline std::string createLiteralString(int32_t literalId)noexcept{ return std::string(literalId < 0 ? "not " : "") + "a" + std::to_string(abs(literalId)); }
 using Clock = std::chrono::steady_clock;
 inline Clock::time_point startTimer()noexcept{ return Clock::now(); }
@@ -180,7 +173,6 @@ inline double elapsedTime(const Clock::time_point& start)noexcept{
 }
 
 
-// Enum
 enum Event{AddedPBConstraint};
 
 
@@ -198,7 +190,7 @@ struct Publisher{
 
 struct Mapping2Integer;
 
-} // namespace fiore
+}
 
 namespace std {
     template<>
@@ -262,13 +254,6 @@ inline void extendVector(std::vector<V>& toExtend, const std::vector<V>& input, 
     if (j >= n ) j = n;
     for (; i < j; i++) toExtend.push_back(input[i]);
 }
-
-// template< typename V>
-// inline void insertIntoVector(std::vector<V>& toModify, const std::vector<V>& toInsert, size_t i = 0, size_t j = CONSTANTS::INFPlus)noexcept{
-//     const size_t& n = toInsert.size();
-//     if (j >= n ) j = n;
-//     for (; i < j; i++) toModify.push_back(toInsert[i]);
-// }
 
 template <typename V>
 inline std::string vector2String(const std::vector<V>& vec, std::string name)noexcept{
@@ -334,7 +319,6 @@ struct Invertable{ virtual V operator!() const noexcept = 0 ; virtual ~Invertabl
 struct InvertableInplace{ virtual void flip() noexcept = 0 ; virtual ~InvertableInplace() = default;};
 struct IsUndefCheck{ virtual bool isUndef() const noexcept = 0 ; virtual ~IsUndefCheck() = default;};
 
-// template<char Default = 2>
 struct TruthValue: public Invertable<TruthValue>, public InvertableInplace, public IsUndefCheck{
 
     static constexpr char F = 0 ;
@@ -483,8 +467,6 @@ public:
     }
 
 
-    // std::string toString() override{ return "not implemented"; }
-
 };
 
 struct HasherHandlingNegatives { 
@@ -503,10 +485,6 @@ template<typename K, typename V, typename D, typename VMapper = V, typename DMap
 struct NHash: public Hash<K, V, D, HasherHandlingNegatives, VMapper, DMapper>{
 
     NHash(const size_t& N, V defaultValue = V()) noexcept: Hash<K, V, D, HasherHandlingNegatives, VMapper, DMapper>(N*2, std::move(defaultValue)), originalSize(N){
-        // it is a (N * 2) vector where:
-        //      values[:N-1]    are the values for the positive literals
-        //      values[N:]      are the values for the negative literals
-        // data = std::vector<T>(N*2, defaultValue);
         this->hasher.originalSize = originalSize;
     }    
     
@@ -548,13 +526,12 @@ struct PerfectNHash: public NHash<K, V, std::vector<V>, VMapper, DMapper>{
 
 struct MapLiteralId2Literal: public MapLiteralId2LiteralInterface{
     mutable std::unordered_map<int32_t, const Literal*> map;
-    mutable std::unordered_map<int32_t, const Literal*> mapFreshatoms;     // atoms added after grounding (fresh, external)
+    mutable std::unordered_map<int32_t, const Literal*> mapFreshatoms;
     MapLiteralId2Literal(const size_t& N = 0) noexcept{}
     MapLiteralId2Literal(const MapLiteralId2Literal&) = delete;
     MapLiteralId2Literal& operator=(const MapLiteralId2Literal&) = delete;
 
     inline const Literal* const& literal(const int32_t& literalId, bool fresh = false) const override{
-        // a fresh atom asked without the flag (amosum's __tuple__/__same__) keeps its pointer
         if(!fresh && (mapFreshatoms.count(literalId) > 0 || mapFreshatoms.count(not_(literalId)) > 0)) fresh = true;
         auto& m = !fresh ? map : mapFreshatoms;
         auto it =  m.find(literalId);
@@ -569,7 +546,6 @@ struct MapLiteralId2Literal: public MapLiteralId2LiteralInterface{
             return m[literalId];
         }
 
-        // the program-level TOP/BOTTOM sentinels are registered as named literals by ground()
         name = createLiteralString(literalId);
         const Literal* newLiteral = new Literal(literalId, name);
         m[literalId] = newLiteral;
@@ -644,7 +620,6 @@ struct Interpretation: public SymmetricFunction<int32_t, TruthValue, D, const Li
     }
 
     void set(const int32_t& literalId,  const char value){
-        // ! Attention: char has to be a value in intervall [0,2]
         int32_t id = std::abs(literalId);
         D& d = this->_data;
         if(value == TruthValue::U){
@@ -806,8 +781,6 @@ protected:
 public:
     IterableSet(const size_t N): Vector<V>(0), N(N), checker(N), indexer(N)  {}
     IterableSet(const std::vector<V>& elements, bool (*key)(V a, V b) = nullptr)noexcept;
-    // PerfectVector(const PerfectVector<std::unique_ptr<T>& elements, bool (*key)(T a, T b) = nullptr)noexcept;
-    // PerfectVector& operator=() noexcept;
 
     inline bool contains(const V& elem) const noexcept override { return checker.contains(elem); }
     void add(const V& elem)noexcept override;
@@ -849,22 +822,6 @@ struct UMNIterableSet: public IterableSet<V, UMNSet<V> , UMNHash<V,size_t>>{
     UMNIterableSet(const std::vector<V>& elements, bool (*key)(V a, V b) = nullptr)noexcept: IterableSet<V, UMNSet<V> , UMNHash<V,size_t>>(elements, key){}
 };
 
-// TODO OrderedIterableSet version (currently I do not need it!)
-// void removeOrdered(const V& elem){
-//     // ! It does not maintain order
-//     if(contains(elem)){
-//         const size_t &index = indexer.get(elem);
-//         size_t n = data.size();
-//         for(size_t i = index; i < n-1; ++i){
-//             const V& elem =  data[i+1];
-//             data[i] = elem;
-//             indexer.set(elem, i);
-//         }
-//         checker.remove(elem);
-//     }
-// }
-
-
 template <typename T1, typename T2>
 std::ostream& operator<<(std::ostream& out, const std::pair<T1, T2>& pair) noexcept;
 std::ostream& operator<<(std::ostream& out, const char* value);
@@ -872,6 +829,6 @@ std::ostream& operator<<(std::ostream& out, const Literal& literal);
 std::ostream& operator<<(std::ostream& out, const TruthValue& truthValue);
 std::ostream& operator<<(std::ostream& out, const PrintableRegex& p);
 
-} // namespace fiore
+}
 
 #include "utilityCommon.tpp"

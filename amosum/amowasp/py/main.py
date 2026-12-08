@@ -15,7 +15,6 @@ def main(known: argparse.Namespace) -> int:
     if not wasp:
         print("WASP not found: set WASP_EXE or put wasp on the PATH", file=sys.stderr)
         return 1
-    # SIGINT/SIGTERM: the best answer set known, then exit (as amoclingo-core's signalHandler); WASP is killed too
     handle_interrupts(stop_wasp)
     print("amowasp version 3.0", flush=True)
     result = Runner().run(known.inputs, wasp, reason=known.reason, lazy=known.lazy, strategy=known.opt_strategy,

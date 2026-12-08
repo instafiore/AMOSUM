@@ -6,7 +6,6 @@
 
 
 
-// clingo errors: with __debug__ the error is logged with its location (see handle_error)
 #ifdef __debug__
     #define handleError(success)\
     ::fiore::clingo::handle_error(success, __FILE__, __LINE__)
@@ -36,7 +35,7 @@ struct ClingoResult{
     size_t value;
     bool solvedAtLevel0;
     inline short exitCode() const noexcept {
-        if (this->isSolutionUnkown()) return CONSTANTS::UNKOWN_CODE;      // "No solution found": no answer set known
+        if (this->isSolutionUnkown()) return CONSTANTS::UNKOWN_CODE;
         if (this->isUnsat()) return CONSTANTS::UNSAT_CODE;
         if (this->isOptimum()) return CONSTANTS::OPTIMUM_CODE;
         if (this->isOptimumUnkownSat()) return CONSTANTS::OPTIMUM_UNKOWN_CODE;
@@ -69,7 +68,6 @@ struct ClingoResult{
     inline bool isOptimum() const noexcept{ return this->value & clingo_solve_value_optimum; }
     inline bool isOptimumUnkown() const noexcept{ return this->value & clingo_solve_value_unkown_optimum; }
     inline bool isOptimumUnkownSat() const noexcept{ return this->isOptimumUnkown() && this->isSat(); }
-    // no answer: not solved yet, or interrupted (SIGINT / SIGTERM) before a model or a proof
     inline bool isUnkown() const noexcept{ return this->value == clingo_solve_value_unkown || (isInterrupted() && !isSat() && !isUnsat()); }
     inline bool isInterrupted() const noexcept{ return this->value & clingo_solve_value_interrupted; }
     inline bool isUnsat() const noexcept{ return this->value & clingo_solve_value_unsatisfiable; }
@@ -135,4 +133,4 @@ void setValueConfigurationClingo(clingo_configuration_t *conf, std::string path,
 bool printClingoStatisticClingo(const clingo_statistics_t *stats, uint64_t key, int depth=0);
 bool printConfigurationClingo(const clingo_configuration_t *conf, clingo_id_t key, int depth=0);
 
-} // namespace fiore::clingo
+}

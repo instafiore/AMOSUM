@@ -2,7 +2,6 @@
 #include "../utils/logger.h"
 #include "../utils/argparse.h"
 #include "solver.h"
-// inline ClingoPropagatorInitializer* ClingoPropagatorInitializer::instance = nullptr;
 
 
 
@@ -61,12 +60,6 @@ void ClingoPropagatorInitializer::init(clingo_propagate_init* _init, ClingoSolve
             clingo_literal_t slitId;
             clingo_propagate_init_solver_literal(_init, plitId, &slitId);   
             clingo_atom_t atomId = std::abs(slitId);
-            // setDefault(mapSlitIdPlitsTmp, slitId, std::make_pair<>(true,std::unordered_set<const Literal*>()));
-            // mapSlitIdPlitsTmp[slitId].first = true;
-            // mapSlitIdPlitsTmp[slitId].second.insert(literal);
-            // setDefault(mapSlitIdPlitsTmp, not_(slitId), std::make_pair<>(false,std::unordered_set<const Literal*>()));
-            // mapSlitIdPlitsTmp[not_(slitId)].second.insert(negatedLiteral);
-            // if(maxSolverLiteralId < atomId) maxSolverLiteralId = atomId;
             if(atomId != 1) programAtomRestNoFact.push_back(literal->id > 0 ? literal : negatedLiteral);
         }
     }
@@ -121,7 +114,6 @@ bool ClingoPropagator::_addClause(const void *control, const std::vector<clingo_
         LOG(LogLevel::DEBUG_1,"Adding Clause [slits]: ", this->solvingLiteralIdsToSolvingLiterals(clause));
     #endif
 
-    // propagation must return immediately, there is a conflict
     if (!result_add_clause){
         #ifdef __debug__
             LOG(LogLevel::DEBUG_1,"Conflict with clause [slits]: ", this->solvingLiteralIdsToSolvingLiterals(clause));
@@ -209,4 +201,4 @@ void ClingoPropagator::initFirstTime(clingo_propagate_init* _init){
     }
 }
 
-} // namespace fiore
+}

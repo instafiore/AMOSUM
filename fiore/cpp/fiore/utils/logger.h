@@ -1,4 +1,3 @@
-// C++ program to implement a basic logging system.
 #pragma once
 #include <vector>
 #include <string>
@@ -22,7 +21,6 @@ namespace fiore {
 #endif
 
 
-// Enum to represent log levels
 enum LogLevel {DEBUG=10, DEBUG_1=11, DEBUG_2=12, DEBUG_3=13, INFO=20, INFO_1=21, INFO_2=22, CLINGO_WARNING = 25, WARNING=30, CLINGO_ERROR = 35, CRITICAL=40, ERROR=50, UNKNOWN = 100, ALWAYS = 1000};
 
 const int NUM_LOG_LEVELS = 11;
@@ -39,13 +37,9 @@ private:
     bool writeToFIle = true ;       
     
     
-    // Constructor: Opens the log file in append mode
     Logger(const std::string& baseFilename, bool lazy, LogLevel level);
 
-    std::ofstream logFile; // File stream for the log file
-
-    // Converts log level to a std::string for output
-
+    std::ofstream logFile;
 
     template<typename... Args>
     void printLog(LogLevel level, const Args&... message){
@@ -61,11 +55,9 @@ private:
         }
     }
 
-    // Logs a message with a given log level
     void __log__(LogLevel level, const std::string& message);
 
 public:
-    // StatsStruct stats ;
     LogLevel level;
     static void init(const std::string& baseFilename, bool lazy = false, LogLevel level = LogLevel::DEBUG);
     static Logger* getInstance();
@@ -161,11 +153,10 @@ public:
 };
 
 
-// #define log(logLevel, ...) Logger::getInstance()->log(logLevel, __VA_ARGS__, " @ ", __FILE__,":",__LINE__)
 #ifdef __debug__
     #define LOG(logLevel, ...) ::fiore::Logger::getInstance()->log(logLevel, __VA_ARGS__, " @ ", __FILE__,":",__LINE__)
 #else 
     #define LOG(logLevel, ...)
 #endif
 
-} // namespace fiore
+}

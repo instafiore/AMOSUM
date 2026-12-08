@@ -12,7 +12,7 @@ class Model:
     """What is kept of a clingo model after its solve call: the shown atoms and what `snapshot` computed from it."""
 
     def __init__(self, shown, extra):
-        self.shown = shown          # list of the shown atoms, as text
+        self.shown = shown
         self.extra = extra
 
 
@@ -33,7 +33,7 @@ class ClingoSolver:
         def on_model(model: clingo.Model):
             shown = [str(s) for s in model.symbols(shown=True)]
             found.append(Model(shown, snapshot(model) if snapshot else None))
-            return False                    # one model
+            return False
 
         result = self.program.ctl.solve(on_model=on_model)
         if result.satisfiable:

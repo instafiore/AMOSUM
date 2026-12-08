@@ -41,4 +41,4 @@ private:
     int64_t lb = 0;
 };
 
-} // namespace fiore
+}

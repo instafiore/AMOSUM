@@ -3,7 +3,6 @@ import re
 from lark import *
 
 
-# DEBUGGING VARIABLE
 DEBUG = False
 
 def debug(*message: str, end ="\n", file = sys.stderr):
@@ -36,7 +35,6 @@ def remove_adjacents_comma(tree: Tree, precedent_comma = False):
 
 def concatenate_nodes(*nodes):
         
-        # nodesList = [n for n in nodes if not n is None and (isinstance(n, Token) or not (n.data == "body" and len(n.children) == 0))]
         nodesList = list(nodes)
         res = []
         for n in nodesList[:len(nodesList)-1]:
@@ -66,19 +64,17 @@ def toString(parsed) -> str:
     def visit_tree_iterative(tree: Tree):
         nonlocal output
         stack = [tree]
-          # Start with the root tree in the stack
         while stack:
             current = stack.pop()
-            # print(f"current: {current}")
             if is_leaf(current):
                 string = str(current)
                 end = "" if string != "." and string != "not" else "\n" if string == "." else " "
                 output += f"{current}{end}"
             else:
-                if isinstance(current, list):  # If the current node is a list of children
-                    stack.extend(reversed(current))  # Add children to the stack in reverse order to maintain left-to-right traversal
+                if isinstance(current, list):
+                    stack.extend(reversed(current))
                 else:
-                    stack.extend(reversed(current.children))  # Add children to the stack in reverse order to maintain left-to-right traversal
+                    stack.extend(reversed(current.children))
 
 
     visit_tree_iterative(tree=parsed)

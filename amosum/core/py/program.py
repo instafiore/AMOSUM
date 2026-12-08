@@ -101,8 +101,6 @@ def _normalize(aggregate_id: str, eo: bool, elements: List[_Element], rules: Lis
             rules.append(f"{name} :- {m.literal_text()}.")
         return Member(name, True, 0)
 
-    # a tuple in several groups: x = OR of its element atoms, weight w in a group of its own; the element atoms stay in
-    # their groups with weight 0; EO: not x in x's group too, so that it is exactly-one
     extra: List[ProgramGroup] = []
     for t in sorted(by_tuple):
         es = by_tuple[t]
@@ -121,7 +119,6 @@ def _normalize(aggregate_id: str, eo: bool, elements: List[_Element], rules: Lis
             group.members.append(Member(x.name, False, 0))
         extra.append(group)
 
-    # equal weights in a group: y = OR of those members, with that weight
     for gid in sorted(by_id):
         g = by_id[gid]
         by_weight: Dict[int, List[Member]] = {}
@@ -178,7 +175,6 @@ def read_aggregates(program, show_members: bool = False) -> Tuple[List[AmosumCon
         eo = a.type in ("ge_eo", "le_eo")
         groups = _normalize(aggregate_id, eo, a.elements, rules)
         constraints.append(AmosumConstraint(aggregate_id, a.type, a.ge, a.bound, groups, a.group_atoms))
-        # the __group__ atoms only describe the aggregate: false (as the C++ propagator does at init)
         rules += [f":- {g}." for g in a.group_atoms]
     if show_members and constraints:
         rules += [f"#show {PREDICATE_ELEMENT}/3.", f"#show {PREDICATE_TUPLE}/2.", f"#show {PREDICATE_SAME}/3.",
@@ -201,7 +197,7 @@ def model_value(constraint: AmosumConstraint, is_true) -> int:
 
 
 PRINT_MODES = ("each-model", "last-model", "cost-only", "progression-last-model")
-_print_mode = "each-model"          # --verbose (amosumPrintMode of program.cpp)
+_print_mode = "each-model"
 
 
 def set_print_mode(mode: str) -> None:
@@ -228,7 +224,7 @@ class AmosumClingoAssignment(ClingoAssignment):
             return super().print_assignment(prefix)
         prefix += f"Amomaximize Cost: {self.amosum_cost} "
         if _print_mode in ("cost-only", "progression-last-model"):
-            print(f"{prefix}Wall Time: {wall_time():f}s", flush=True)      # no atoms
+            print(f"{prefix}Wall Time: {wall_time():f}s", flush=True)
             ClingoAssignment.best_known = self
             return
         super().print_assignment(prefix)
