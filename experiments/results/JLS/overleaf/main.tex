@@ -28,7 +28,6 @@
 \newcommand{\wasp}{\textsc{wasp}\xspace}
 \newcommand{\clingo}{\textsc{clingo}\xspace}
 \newcommand{\muamo}{\mu}
-\newcommand{\rev}[1]{\textcolor{blue}{#1}}
 
 \def\naf{\ensuremath{\raise.17ex\hbox{\ensuremath{\scriptstyle\mathtt{\sim}}}}\xspace}
 % \newtheorem{theorem}{Theorem}[section]
@@ -98,7 +97,7 @@
 %
 \author{Mario Alviano\orcidID{0000-0002-2052-2063} \and
 Carmine Dodaro\orcidID{0000-0002-5617-5286} \and
-Salvatore Fiorentino\orcidID{}
+Salvatore Fiorentino\orcidID{0009-0004-6531-4139}
 }
 %
 \authorrunning{M. Alviano et al.}
@@ -481,7 +480,7 @@ Each query uses the original program $\Pi$ with the current threshold constraint
 
 All optimization examples use $(\Pi_{\mathit{runmax}},\mu_1)$ from Example~\ref{ex:runningmax}, or its equivalent \amomaximize representation introduced below.
 The examples in this section initialize upper bounds with the sum of weights, $9$; those in Section~\ref{sec:amomaximize} use the partition bound $6$ for the same instance.
-For a consistent comparison, each initial feasibility call\rev{, in the algorithms that make one,} returns $M_0$.
+The initial feasibility call of SAT-UNSAT returns $M_0$.
 For bounded calls, we choose $M_2$ at thresholds $1$ or $2$, $M_4$ at thresholds $3$ or $4$, and $M_5$ at threshold $5$; every threshold at least $6$ gives UNSAT.
 These are fixed possible solver outcomes for illustration; a solver may return any stable model meeting the tested threshold.
 
@@ -547,14 +546,14 @@ The first stable model is $M_5$, found at threshold $5$ with objective value $5$
 
 \paragraph{Binary Search.}
 Binary search maintains both a lower bound $L$ and an upper bound $U$ on the optimal objective value~\cite{DBLP:journals/jair/IhalainenBJ24}.
-An initial solver call on $\Pi$ returns a stable model $M^\star$, and the bounds can be initialized as $L:=\objf(M^\star,\mu)$ and $U:=\sum_{i=1}^{n}w_i$.
+There is no initial feasibility call: the algorithm initializes $M^\star:=\bot$, $L:=-1$, and $U:=\sum_{i=1}^{n}w_i$.
 While $L<U$, binary search selects
 \begin{align*}
     b := \left\lceil \frac{L+U}{2} \right\rceil.
 \end{align*}
 If the call to the solver returns a stable model $M$, it replaces $M^\star$ and $L$ is updated to $\objf(M,\mu)$.
 If the call to the solver is UNSAT, $U$ is updated to $b-1$.
-When $L=U$, the stored stable model $M^\star$ is optimal.
+When $L=U$, coherence and nonnegative objective values ensure that $M^\star\neq\bot$, and the stored stable model is optimal.
 Each call at least halves the width of the search interval, yielding a logarithmic worst-case number of bounded solver calls in the initial interval width.
 However, the cost of individual SAT and UNSAT calls depends on the tested threshold, so fewer calls need not imply a shorter solving time.
 
@@ -566,16 +565,17 @@ Consider binary search applied to the same optimization problem, with the follow
 \toprule
 Threshold $b$ & Outcome & Stable model & Objective value\\
 \midrule
--- & SAT & $\{a',b',c',d'\}$ & $0$\\
-$5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
+$4$ & SAT & $\{a,b',c',d\}$ & $4$\\
 $7$ & UNSAT & -- & --\\
+$5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
 $6$ & UNSAT & -- & --\\
 \bottomrule
 \end{tabular}
 \end{center}
-The initial stable model sets $L=0$, and the sum of weights gives $U=9$.
-The first threshold is $\lceil(0+9)/2\rceil=5$, where the solver returns $M_5$ and sets $L=5$.
-The next threshold is $\lceil(5+9)/2\rceil=7$; its UNSAT outcome sets $U=6$.
+Initially, no stable model is known, so $L=-1$, and the sum of weights gives $U=9$.
+The first threshold is $\lceil(-1+9)/2\rceil=4$, where the solver returns $M_4$ and sets $L=4$.
+The next threshold is $\lceil(4+9)/2\rceil=7$; its UNSAT outcome sets $U=6$.
+The query at $\lceil(4+6)/2\rceil=5$ returns $M_5$ and sets $L=5$.
 The final threshold is $\lceil(5+6)/2\rceil=6$, also UNSAT, giving $L=U=5$ and certifying optimality of $M_5$.
 \end{example}
 \end{samepage}
@@ -769,9 +769,9 @@ In the following we describe the novel optimization algorithms that exploit the 
 \label{sec:amomaximize:lsu}
 
 Algorithm~\ref{alg:amomaximize:su} generalizes the SAT-UNSAT strategy by allowing the requested improvement over the current best objective value to depend on a step counter, and integrates the \amosum constraint in its loop.
-It takes as input a program $\Pi$, an \amomaximize statement $\muamo$, and a function $\mathit{upd}:\rev{\mathbb{N}}\to\mathbb{N}^+$, and returns an optimal stable model $O$.
+It takes as input a program $\Pi$, an \amomaximize statement $\muamo$, and a function $\mathit{upd}:\mathbb{N}\to\mathbb{N}^+$, and returns an optimal stable model $O$.
 The function $\mathit{upd}$ specifies the requested increment at each step of a sequence of SAT outcomes.
-The counter $\mathit{step}$ starts at \rev{$0$}, is increased after each bounded SAT call, and resets to \rev{$0$} after an UNSAT call.
+The counter $\mathit{step}$ starts at $0$, is increased after each bounded SAT call, and resets to $0$ after an UNSAT call.
 Note that $\mathit{upd}$ is not required to be monotone or unbounded, but increments must be positive integers.
 Moreover, in the algorithm, $\mathit{Solve}$ is a function that returns a stable model of its argument, or $\bot$ if no stable model exists.
 
@@ -787,7 +787,7 @@ and calls the solver on $\Pi\cup\{\mathit{const}(\muamo,b)\}$.
 The term $L+\mathit{upd}(\mathit{step})$ allows the search to skip intermediate objective values. The minimum with $U$ is used as $L+\mathit{upd}(\mathit{step})$ might be greater than $U$, and we already know that a solution with a bound greater than $U$ cannot exist.
 Therefore, since $\mathit{upd}(\mathit{step})\geq1$ every bounded call tests a threshold satisfying $L<b\leq U$.
 If a stable model $M$ is found, its objective value is at least $b$ and may be larger. Thus, the algorithm updates $L:=\objf(M,\muamo)$, stores $O:=M$, and increments $\mathit{step}$.
-If the call is UNSAT, no feasible stable model has objective value at least $b$, so the algorithm sets $U:=b-1$ and resets $\mathit{step}$ to \rev{$0$}.
+If the call is UNSAT, no feasible stable model has objective value at least $b$, so the algorithm sets $U:=b-1$ and resets $\mathit{step}$ to $0$.
 With increments larger than one, this UNSAT outcome may leave unexplored objective values between $L$ and the new $U$; the search therefore continues within the reduced interval.
 When $L=U$, the stored stable model $O$ is optimal.
 
@@ -799,14 +799,14 @@ When $L=U$, the stored stable model $O$ is optimal.
 $M := \mathit{Solve}(\Pi \cup \{\mathit{const}(\muamo,\, 0)\})$\; \label{alg:amomaximize:su:firstcall}
 $L := \objf(M,\, \muamo)$; $\qquad U:=\sum_{s\in\parts(\mu)} \max\{w_i\mid\partf(\mu,\ell_i)=s\}$\;
 $O := M$\;
-$\mathit{step} := \rev{0}$\;
+$\mathit{step} := 0$\;
 \While{$L \neq U$}{ \label{alg:amomaximize:su:loop}
 	$b:=\min\{U,\ L+\mathit{upd}(\mathit{step})\}$\;
 	$\sigma := \mathit{const}(\muamo,\, b)$\; \label{alg:amomaximize:su:const}
 	$M := \mathit{Solve}(\Pi \cup \{\sigma\})$\; \label{alg:amomaximize:su:solve}
 	\If{$M = \bot$} {
 		$U := b-1$\;
-		$\mathit{step} := \rev{0}$\;
+		$\mathit{step} := 0$\;
 	}
 	\Else {
 		$L :=  \objf(M,\, \muamo)$\;
@@ -818,14 +818,14 @@ $\mathit{step} := \rev{0}$\;
 \end{algorithm}
 
 \paragraph{Step Schedules.}
-In the following, we show the behavior of the algorithms when $\mathit{upd}(k)=1$, $\mathit{upd}(k)=k$, $\mathit{upd}(k)=k^2$, and $\mathit{upd}(k)=2^k$, where $k$ denotes the current value of $\mathit{step}$ \rev{ and a value below $1$ is replaced by $1$, so that $\mathit{upd}(0)=1$ for all four functions}.
+In the following, we show the behavior of the algorithms when $\mathit{upd}(k)=1$, $\mathit{upd}(k)=k$, $\mathit{upd}(k)=k^2$, and $\mathit{upd}(k)=2^k$, where $k$ denotes the current value of $\mathit{step}$ and a value below $1$ is replaced by $1$, so that $\mathit{upd}(0)=1$ for all four functions.
 The constant function $1$ gives the unit improvement threshold used by LSU.
 The other choices make the requested increments grow linearly, quadratically, or exponentially within a sequence of SAT outcomes.
 Larger increments aim to avoid solver calls at intermediate thresholds, but can produce UNSAT queries before optimality has been established.
 After an UNSAT query, the counter restarts the schedule from its first increment within the remaining interval.
 
-The linear schedule requests increments \rev{$1,1,2,3$} in its first four steps.
-The corresponding increments are \rev{$1,1,4,9$} for the quadratic schedule and \rev{$1,2,4,8$} for the exponential schedule.
+The linear schedule requests increments $1,1,2,3$ in its first four steps.
+The corresponding increments are $1,1,4,9$ for the quadratic schedule and $1,2,4,8$ for the exponential schedule.
 On the fixed running instance of Example~\ref{ex:runningmax-revised}, the initial stable model $M_0$ gives $(L,U)=(0,6)$.
 Using the solver outcomes fixed in Section~\ref{sec:optimization}, the four schedules produce the following bounded queries:
 \begin{center}
@@ -834,15 +834,15 @@ Using the solver outcomes fixed in Section~\ref{sec:optimization}, the four sche
 Schedule $\mathit{upd}(k)$ & Tested thresholds & Returned stable models\\
 \midrule
 $1$   & $1,3,5,6$ & $M_2,M_4,M_5,\bot$\\
-$k$   & \rev{$1,3,6,5$} & $M_2,M_4,\bot,M_5$\\
-$k^2$ & \rev{$1,3,6,5$} & \rev{$M_2,M_4,\bot,M_5$}\\
-$2^k$ & \rev{$1,4,6,5$} & \rev{$M_2,M_4,\bot,M_5$}\\
+$k$   & $1,3,6,5$ & $M_2,M_4,\bot,M_5$\\
+$k^2$ & $1,3,6,5$ & $M_2,M_4,\bot,M_5$\\
+$2^k$ & $1,4,6,5$ & $M_2,M_4,\bot,M_5$\\
 \bottomrule
 \end{tabular}
 \end{center}
 Here, $\bot$ denotes UNSAT, and each $M_v$ is the stable model of objective value $v$ listed in Example~\ref{ex:runningmax}.
 The traces include stable models exceeding their thresholds, increments limited by $U$, and schedule resets after UNSAT.
-In particular, since $\mathit{step}$ starts at \rev{$0$, every schedule first requests an increment of $1$, and $\mathit{upd}(k)=2^k$ is the first to request a larger one, $2$, at $\mathit{step}=1$}.
+In particular, since $\mathit{step}$ starts at $0$, every schedule first requests an increment of $1$, and $\mathit{upd}(k)=2^k$ is the first to request a larger one, $2$, at $\mathit{step}=1$.
 
 \begin{example}[Continuing Example~\ref{ex:runningmax-revised}]\label{ex:amomaximize:su}
 Consider $(\Pi_{\mathit{amo}},\mu_2)$ with $\mathit{upd}(k)=k$.
@@ -854,24 +854,24 @@ The corresponding run is shown below, with the initial call at threshold $0$ pre
 $\mathit{step}$ & Threshold $b$ & Outcome & Stable model & Objective value\\
 \midrule
 -- & $0$ & SAT & $\{a',b',c',d'\}$ & $0$\\
-\rev{$0$} & $1$ & SAT & $\{a',b',c,d'\}$ & $2$\\
-\rev{$1$} & \rev{$3$} & SAT & $\{a,b',c',d\}$ & $4$\\
-\rev{$2$} & $6$ & UNSAT & -- & --\\
-\rev{$0$} & $5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
+$0$ & $1$ & SAT & $\{a',b',c,d'\}$ & $2$\\
+$1$ & $3$ & SAT & $\{a,b',c',d\}$ & $4$\\
+$2$ & $6$ & UNSAT & -- & --\\
+$0$ & $5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
 \bottomrule
 \end{tabular}
 \end{center}
 Initially, $(L,U)=(0,6)$.
-The query at threshold \rev{$\min\{6,0+1\}=1$} returns $M_2$, so $L$ becomes $2$ and $\mathit{step}$ becomes \rev{$1$}.
-The next threshold is \rev{$\min\{6,2+1\}=3$}, where $M_4$ updates $L=4$ and \rev{$\mathit{step}=2$}.
-The following threshold is \rev{$\min\{6,4+2\}=6$}.
-Its UNSAT outcome sets $U=5$ and resets \rev{$\mathit{step}=0$}, but does not certify optimality of $M_4$ because $L=4<U=5$.
+The query at threshold $\min\{6,0+1\}=1$ returns $M_2$, so $L$ becomes $2$ and $\mathit{step}$ becomes $1$.
+The next threshold is $\min\{6,2+1\}=3$, where $M_4$ updates $L=4$ and $\mathit{step}=2$.
+The following threshold is $\min\{6,4+2\}=6$.
+Its UNSAT outcome sets $U=5$ and resets $\mathit{step}=0$, but does not certify optimality of $M_4$ because $L=4<U=5$.
 The next query tests $\min\{5,4+1\}=5$ and returns $M_5$, making $L=U=5$.
 The algorithm therefore returns $M_5$ as optimal.
 \end{example}
 
 \begin{theorem}\label{thm:amomaximize:su}
-Let $\Pi$ be a program and $\muamo$ an \amomaximize statement such that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent, and let $\mathit{upd}:\rev{\mathbb{N}}\to\mathbb{N}^+$.
+Let $\Pi$ be a program and $\muamo$ an \amomaximize statement such that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent, and let $\mathit{upd}:\mathbb{N}\to\mathbb{N}^+$.
 Algorithm~\ref{alg:amomaximize:su} terminates and returns an optimal stable model with respect to $\muamo$ among those satisfying its \textsc{amo} constraints.
 \end{theorem}
 
@@ -909,10 +909,10 @@ Since each solver call terminates, the algorithm terminates, independently of th
 \label{alg:amomaximize:us}
 \KwIn{Program $\Pi$, \amomaximize statement $\muamo$, Function $\mathit{upd}$}
 \KwOut{An optimal stable model}
-\rev{$O := \bot$}\;
-\rev{$L := -1$}; $\qquad U:=\sum_{s\in\parts(\mu)} \max\{w_i\mid\partf(\mu,\ell_i)=s\}$\;
-\rev{$b := U$}\; \label{alg:amomaximize:us:firstcall}
-$\mathit{step} := \rev{0}$\;
+$O := \bot$\;
+$L := -1$; $\qquad U:=\sum_{s\in\parts(\mu)} \max\{w_i\mid\partf(\mu,\ell_i)=s\}$\;
+$b := U$\; \label{alg:amomaximize:us:firstcall}
+$\mathit{step} := 0$\;
 \While{$L \neq U$}{ \label{alg:amomaximize:us:loop}
 	$M := \mathit{Solve}(\Pi \cup \{\mathit{const}(\muamo,\, b)\})$\; \label{alg:amomaximize:us:solve}
 	\If{$M = \bot$} {
@@ -921,10 +921,10 @@ $\mathit{step} := \rev{0}$\;
 	\Else {
 		$L :=  \objf(M,\, \muamo)$\;
 		$O := M$\;
-		$\mathit{step} := \rev{0}$\;
+		$\mathit{step} := 0$\;
 	}
-	\rev{$b:=\max\{L+1,\ U-\mathit{upd}(\mathit{step})+1\}$}\;
-	\rev{$\mathit{step} := \mathit{step} +1$}\;
+	$b:=\max\{L+1,\ U-\mathit{upd}(\mathit{step})+1\}$\;
+	$\mathit{step} := \mathit{step} +1$\;
 }
 \Return{$O$}\; \label{alg:amomaximize:us:opt}
 \end{algorithm}
@@ -933,25 +933,25 @@ $\mathit{step} := \rev{0}$\;
 \label{sec:amomaximize:us}
 
 Algorithm~\ref{alg:amomaximize:us} explores objective bounds from the upper side of the current search interval, generalizing the UNSAT-SAT strategy and integrating the \amosum constraint in its loop.
-Its inputs are a program $\Pi$, an \amomaximize statement $\muamo$, and a function $\mathit{upd}:\rev{\mathbb{N}}\to\mathbb{N}^+$ controlling the requested decrease of the upper bound.
-Here, $\mathit{step}$ indexes a sequence of UNSAT outcomes: it starts at \rev{$0$, is reset to $0$ after a SAT call, and is increased after each selection of a threshold}.
+Its inputs are a program $\Pi$, an \amomaximize statement $\muamo$, and a function $\mathit{upd}:\mathbb{N}\to\mathbb{N}^+$ controlling the requested decrease of the upper bound.
+Here, $\mathit{step}$ starts at $0$ and is reset to $0$ after a SAT call; at the end of each iteration, its current value is used to select the next threshold before it is incremented.
 As in Section~\ref{sec:amomaximize:lsu}, the function $\mathit{upd}$ can be any positive integer-valued function, and monotonicity is not required.
 
-\rev{Unlike Algorithm~\ref{alg:amomaximize:su}, the algorithm does not start with a feasibility call: its first query directly tests whether the upper bound is reachable.}
-
+Unlike Algorithm~\ref{alg:amomaximize:su}, the algorithm does not start with a feasibility call. In particular, its first query directly tests whether the upper bound is reachable.
 The upper bound is again initialized to $U:=\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}$.
 
-\rev{Since no stable model is known yet, the algorithm sets $O:=\bot$ and $L:=-1$: all objective values are nonnegative, so $L+1=0$ is the smallest threshold worth testing.
+Since no stable model is known yet, the algorithm sets $O:=\bot$ and $L:=-1$: all objective values are nonnegative, so $L+1=0$ is the smallest threshold worth testing.
 We again assume that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent, so a stable model is eventually found.
-The first threshold is $b:=U$.}
+The first threshold is $b:=U$.
 
-While $L\neq U$, the \rev{solver checks $\Pi\cup\{\mathit{const}(\muamo,b)\}$.
+While $L\neq U$, the solver checks $\Pi\cup\{\mathit{const}(\muamo,b)\}$.
 If the result is UNSAT, the algorithm sets $U:=b-1$, continuing the sequence of decreasing thresholds.
 If a stable model $M$ is found, the algorithm updates $L:=\objf(M,\muamo)$, stores $O:=M$, and resets $\mathit{step}$ to $0$, so the next bounded query restarts the schedule within the remaining interval.
-In both cases, the} next threshold is $b:=\max\{L+1,\ U-\mathit{upd}(\mathit{step})+1\}$\rev{, and $\mathit{step}$ is increased}.
-The term $U-\mathit{upd}(\mathit{step})+1$ selects a threshold below or equal to the current upper bound, where $+1$ is needed to keep the inclusive convention for $U$, and the maximum with $L+1$ ensures that every query requests to improve $O$.
+In both cases, the next threshold is $b:=\max\{L+1,\ U-\mathit{upd}(\mathit{step})+1\}$, and $\mathit{step}$ is increased.
+The term $U-\mathit{upd}(\mathit{step})+1$ selects a threshold below or equal to the current upper bound, where $+1$ is needed to keep the inclusive convention for $U$.
+The maximum with $L+1$ ensures that every queried threshold satisfies $b>L$; once $O\neq\bot$, this requires a strict improvement over the stored stable model.
 In particular, an UNSAT query at threshold $b$ rules out all objective values in $[b,U]$, leaving $b-1$ as the new upper bound.
-Thus, \rev{apart from the first query, and} unless the threshold is limited by $L+1$, an UNSAT outcome decreases $U$ by exactly $\mathit{upd}(\mathit{step})$.
+Thus, apart from the first query and unless the threshold is limited by $L+1$, an UNSAT outcome decreases $U$ by exactly the increment used to select $b$.
 In particular, $\mathit{upd}(k)=1$ gives $b=U$.
 
 % The solver then checks $\Pi\cup\{\mathit{const}(\muamo,b)\}$.
@@ -964,75 +964,76 @@ The search terminates when $L=U$, certifying that $O$ is optimal.
 \paragraph{Step Schedules.}
 The four functions considered in Section~\ref{sec:amomaximize:lsu}, namely $\mathit{upd}(k)=1$, $k$, $k^2$, and $2^k$, now control the decreases associated with consecutive UNSAT outcomes.
 With the constant function $1$, the queries follow LUS. Thus, each query tests $b=U$, every UNSAT outcome decreases $U$ by one, and the first SAT call returns a stable model of value $U$ and certifies optimality.
-The other functions allow increasingly large portions of the upper interval to be discarded by a single UNSAT query, while a SAT outcome restarts the schedule from \rev{$\mathit{upd}(0)$.
-Since the first query tests $U$ and $\mathit{upd}(0)=1$ for all four functions, every schedule first tests $U$ and, after an UNSAT outcome, $U-1$; the schedules differ only from the third query on}.
-On the running instance of Example~\ref{ex:runningmax-revised}, the bounds are initially \rev{$(L,U)=(-1,6)$}.
+The other functions allow increasingly large portions of the upper interval to be discarded by a single UNSAT query, while a SAT outcome restarts the schedule from $\mathit{upd}(0)$.
+Since the first query tests $U$ and $\mathit{upd}(0)=1$ for all four functions, every schedule first tests $U$ and, after an UNSAT outcome, $U-1$; the schedules differ only from the third query on.
+On the running instance of Example~\ref{ex:runningmax-revised}, the bounds are initially $(L,U)=(-1,6)$.
 Using the fixed solver outcomes gives the following queries:
 \begin{center}
 \begin{tabular}{@{}c@{\quad}l@{\quad}l@{}}
 \toprule
 Schedule $\mathit{upd}(k)$ & Tested thresholds & Returned stable models\\
 \midrule
-$1$   & $6,5$   & $\bot,M_5$\\
-$k$   & \rev{$6,5$} & \rev{$\bot,M_5$}\\
-$k^2$ & \rev{$6,5$} & \rev{$\bot,M_5$}\\
-$2^k$ & \rev{$6,5$} & \rev{$\bot,M_5$}\\
+$1$   & $6,5$ & $\bot,M_5$\\
+$k$   & $6,5$ & $\bot,M_5$\\
+$k^2$ & $6,5$ & $\bot,M_5$\\
+$2^k$ & $6,5$ & $\bot,M_5$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The notation for returned stable models and UNSAT is the same as above.
-\rev{On this instance, the four schedules coincide: the query at $6$ is UNSAT, and the second query, at $\max\{0,5-1+1\}=5$, already returns the optimal stable model $M_5$.}
+On this instance, the four schedules coincide: the query at $6$ is UNSAT, and the second query, at $\max\{0,5-1+1\}=5$, already returns the optimal stable model $M_5$.
 
 \begin{example}[Continuing Example~\ref{ex:runningmax-revised}]\label{ex:amomaximize:us}
 Consider again $(\Pi_{\mathit{amo}},\mu_2)$ and let $\mathit{upd}(k)$ be $k$.
-The corresponding run is:
+The corresponding run is shown below, with $\mathit{step}$ reported at each solver call:
 \begin{center}
 \begin{tabular}{@{}c@{\quad}c@{\quad}c@{\quad}l@{\quad}c@{}}
 \toprule
 $\mathit{step}$ & Threshold $b$ & Outcome & Stable model & Objective value\\
 \midrule
--- & \rev{$6$} & \rev{UNSAT} & -- & --\\
-\rev{$0$} & $5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
+$0$ & $6$ & UNSAT & -- & --\\
+$1$ & $5$ & SAT & $\{a',b,c,d'\}$ & $5$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\rev{Initially, no stable model is known and $(L,U)=(-1,6)$.
+Initially, no stable model is known and $(L,U)=(-1,6)$.
 The first query tests $b=U=6$ and is UNSAT, so the algorithm sets $U=5$.
 The next threshold is $\max\{0,5-\mathit{upd}(0)+1\}=5$, and $\mathit{step}$ becomes $1$.
-The solver returns $M_5$, which updates $L=5$; now} $L=U=5$, so the algorithm returns $M_5$ as optimal.
+The solver returns $M_5$, which updates $L=5$; now $L=U=5$, so the algorithm returns $M_5$ as optimal.
 \end{example}
 
 \begin{samepage}
 \begin{theorem}\label{thm:amomaximize:us}
-Let $\Pi$ be a program and $\muamo$ an \amomaximize statement such that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent, and let $\mathit{upd}:\rev{\mathbb{N}}\to\mathbb{N}^+$.
+Let $\Pi$ be a program and $\muamo$ an \amomaximize statement such that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent, and let $\mathit{upd}:\mathbb{N}\to\mathbb{N}^+$.
 Algorithm~\ref{alg:amomaximize:us} terminates and returns an optimal stable model with respect to $\muamo$ among those satisfying its \textsc{amo} constraints.
 \end{theorem}
 \end{samepage}
 
 \begin{proof}
 Let $\mathcal{F}:=\mathit{SM}(\Pi\cup\{\mathit{const}(\muamo,0)\})$ and $V^\star:=\max\{\objf(M,\muamo)\mid M\in\mathcal{F}\}$.
-As in the proof of Theorem~\ref{thm:amomaximize:su}, $V^\star\rev{\geq0}$ is well defined, and a query at threshold $b$ is SAT exactly when some stable model in $\mathcal{F}$ has objective value at least $b$.
+As in the proof of Theorem~\ref{thm:amomaximize:su}, $V^\star\geq0$ is well defined, and a query at threshold $b$ is SAT exactly when some stable model in $\mathcal{F}$ has objective value at least $b$.
 
 \emph{Correctness.}
 We maintain the invariant
 $$
-\rev{\text{either } O=\bot \text{ and } L=-1, \text{ or } O\in\mathcal{F} \text{ and } \objf(O,\muamo)=L;\qquad L}\leq V^\star\leq U.
+\text{either } O=\bot \text{ and } L=-1, \text{ or } O\in\mathcal{F} \text{ and } \objf(O,\muamo)=L;\qquad L\leq V^\star\leq U.
 $$
-It holds initially because \rev{$O=\bot$, $L=-1<0\leq V^\star$,} and $U$ bounds every feasible objective value.
-\rev{We also show that, whenever the loop is entered, the threshold satisfies $L<b\leq U$.
+It holds initially because $O=\bot$, $L=-1<0\leq V^\star$, and $U$ bounds every feasible objective value.
+We also show that, whenever the loop is entered, the threshold satisfies $L<b\leq U$.
 For the first query, $b=U\geq V^\star\geq0>L$.
-For the following ones, $L<U$, and since} $\mathit{upd}(\mathit{step})\geq1$, both terms in the maximum defining $b$ are at most $U$, and the first is $L+1$.
+For subsequent queries, $b$ was selected at the end of the preceding iteration using the updated bounds and a positive increment.
+If the loop is entered again, $L<U$, so both terms in the maximum defining $b$ are at most $U$, and the first is $L+1$.
 If the query is UNSAT, no stable model in $\mathcal{F}$ has objective value at least $b$, so integrality gives $V^\star\leq b-1$.
 The assignment $U:=b-1$ therefore preserves the invariant.
 If the query is SAT, the returned stable model $M$ belongs to $\mathcal{F}$ and satisfies $b\leq\objf(M,\muamo)\leq V^\star$.
 Updating $L$ to its objective value and $O$ to $M$ also preserves the invariant.
 Incrementing or resetting $\mathit{step}$ does not affect these properties.
-At termination, $L=U\rev{\geq V^\star\geq0}$, hence \rev{$O\neq\bot$ and} $\objf(O,\muamo)=V^\star$.
+At termination, $L=U\geq V^\star\geq0$, hence $O\neq\bot$ and $\objf(O,\muamo)=V^\star$.
 \emph{Termination.}
 The invariant ensures that $U-L$ is a nonnegative integer.
 An UNSAT outcome strictly decreases $U$, since $b-1<U$, and a SAT outcome strictly increases $L$, since the returned objective value is at least $b>L$.
 Thus, each iteration decreases $U-L$ by at least one, regardless of the updates to $\mathit{step}$.
-\rev{Since initially $L=-1$}, there are at most $\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}\rev{+1}$ \rev{solver calls}.
+Since initially $L=-1$, there are at most $\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}+1$ solver calls.
 Since each call terminates, the algorithm terminates and returns the optimal stable model established above.
 \qed
 \end{proof}
@@ -1044,8 +1045,8 @@ Since each call terminates, the algorithm terminates and returns the optimal sta
 \label{alg:amomaximize:bs}
 \KwIn{Program $\Pi$, \amomaximize statement $\muamo$}
 \KwOut{An optimal stable model}
-\rev{$O := \bot$}\; \label{alg:amomaximize:bs:firstcall}
-\rev{$L := -1$}; $\qquad U:=\sum_{s\in\parts(\mu)} \max\{w_i\mid\partf(\mu,\ell_i)=s\}$\;
+$O := \bot$\; \label{alg:amomaximize:bs:firstcall}
+$L := -1$; $\qquad U:=\sum_{s\in\parts(\mu)} \max\{w_i\mid\partf(\mu,\ell_i)=s\}$\;
 
 \While{$L \neq U$}{ \label{alg:amomaximize:bs:loop}
 	$b := \left\lceil \frac{L+U}{2} \right\rceil$\;
@@ -1066,11 +1067,11 @@ Since each call terminates, the algorithm terminates and returns the optimal sta
 Algorithm~\ref{alg:amomaximize:bs} applies binary search to the objective interval, using \amosum constraints to test whether a selected threshold is reachable.
 It takes as input a program $\Pi$ and an \amomaximize statement $\muamo$.
 As in the previous algorithms, we assume that $\Pi\cup\{\mathit{const}(\muamo,0)\}$ is coherent.
-\rev{As in Algorithm~\ref{alg:amomaximize:us}, there is no initial feasibility call: no stable model is known yet, so the algorithm sets $O:=\bot$ and $L:=-1$.}
+As in Algorithm~\ref{alg:amomaximize:us}, there is no initial feasibility call: no stable model is known yet, so the algorithm sets $O:=\bot$ and $L:=-1$.
 The upper bound is initialized to $U:=\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}$.
 
 While $L\neq U$, the algorithm tests the middle value $b:=\left\lceil\frac{L+U}{2}\right\rceil$ by solving $\Pi\cup\{\mathit{const}(\muamo,b)\}$.
-Rounding upwards ensures that $L<b\leq U$, including when the bounds differ by one, so every query requires a strict improvement over the stored stable model\rev{ (or, before the first stable model, a threshold of at least $0$)}.
+Rounding upwards ensures that $L<b\leq U$, including when the bounds differ by one, so every query requires a strict improvement over the stored stable model (or, before the first stable model, a threshold of at least $0$).
 If the query is SAT, the returned stable model $M$ has objective value at least $b$; the algorithm sets $L:=\objf(M,\muamo)$ and stores $O:=M$.
 The returned value may exceed the tested value, allowing an even larger reduction of the remaining interval.
 If the query is UNSAT, all feasible objective values are below $b$, and the algorithm sets $U:=b-1$.
@@ -1080,7 +1081,7 @@ Each query at least halves the interval width, giving a logarithmic bound on the
 \begin{example}[Continuing Example~\ref{ex:runningmax-revised}]\label{ex:amomaximize:bs}
 Consider again $(\Pi_{\mathit{amo}},\mu_2)$.
 Algorithm~\ref{alg:amomaximize:bs} uses the fixed solver outcomes from Section~\ref{sec:optimization}.
-\rev{Initially, no stable model is known, giving $L=-1$}, and the partition bound gives $U=6$.
+Initially, no stable model is known, giving $L=-1$, and the partition bound gives $U=6$.
 The resulting run is:
 \begin{center}
 \begin{tabular}{@{}c@{\quad}c@{\quad}l@{\quad}c@{}}
@@ -1093,7 +1094,7 @@ $6$ & UNSAT & -- & --\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first threshold is \rev{$\lceil(-1+6)/2\rceil=3$}.
+The first threshold is $\lceil(-1+6)/2\rceil=3$.
 The solver returns $M_4$, whose objective value exceeds the threshold, so the interval becomes $[4,6]$.
 The next threshold is $\lceil(4+6)/2\rceil=5$, where $M_5$ updates the interval to $[5,6]$.
 The final query tests $\lceil(5+6)/2\rceil=6$ and is UNSAT.
@@ -1107,19 +1108,19 @@ Algorithm~\ref{alg:amomaximize:bs} terminates and returns an optimal stable mode
 
 \begin{proof}
 Let $\mathcal{F}:=\mathit{SM}(\Pi\cup\{\mathit{const}(\muamo,0)\})$ and $V^\star:=\max\{\objf(M,\muamo)\mid M\in\mathcal{F}\}$.
-As in the proof of Theorem~\ref{thm:amomaximize:su}, $V^\star\rev{\geq0}$ is well defined, and a query at threshold $b$ is SAT exactly when some stable model in $\mathcal{F}$ has objective value at least $b$.
+As in the proof of Theorem~\ref{thm:amomaximize:su}, $V^\star\geq0$ is well defined, and a query at threshold $b$ is SAT exactly when some stable model in $\mathcal{F}$ has objective value at least $b$.
 
 \emph{Correctness.}
-We maintain the invariant \rev{of the proof of Theorem~\ref{thm:amomaximize:us}}:
+We maintain the invariant of the proof of Theorem~\ref{thm:amomaximize:us}:
 $$
-\rev{\text{either } O=\bot \text{ and } L=-1, \text{ or } O\in\mathcal{F} \text{ and } \objf(O,\muamo)=L;\qquad L}\leq V^\star\leq U.
+\text{either } O=\bot \text{ and } L=-1, \text{ or } O\in\mathcal{F} \text{ and } \objf(O,\muamo)=L;\qquad L\leq V^\star\leq U.
 $$
-It holds initially because \rev{$O=\bot$, $L=-1<0\leq V^\star$,} and $U=\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}$ is an upper bound.
+It holds initially because $O=\bot$, $L=-1<0\leq V^\star$, and $U=\sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\}$ is an upper bound.
 When the loop is entered, $L<U$ and the integer middle value satisfies $L<b\leq U$.
 A SAT outcome returns $M\in\mathcal{F}$ with $b\leq\objf(M,\muamo)\leq V^\star$.
 Updating $L$ to this value and $O$ to $M$ preserves the invariant.
 An UNSAT outcome implies $V^\star<b$; since objective values are integers, setting $U:=b-1$ also preserves the invariant.
-At loop exit, $L=U\rev{\geq V^\star\geq0}$, \rev{hence $O\neq\bot$,} and the invariant gives $\objf(O,\muamo)=V^\star$, proving optimality.
+At loop exit, $L=U\geq V^\star\geq0$, hence $O\neq\bot$, and the invariant gives $\objf(O,\muamo)=V^\star$, proving optimality.
 
 \emph{Termination.}
 At each step $b = L + \frac{U-L}{2}$ if $L+U$ is even, and $b = L + \frac{U-L+1}{2}$ otherwise.
@@ -1129,7 +1130,7 @@ Thus, each iteration decreases $U-L$ by at least $\frac{U-L}{2}$.
 
 % Let $L_0$ be the lower bound computed by the first call, and $D := \sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\} - L_0$.
 % After at most $\left\lceil\log_2(D+1)\right\rceil$ bounded solver calls, the loop terminates returning an optimal stable model.
-Let $D := \sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\} \rev{+ 1}$ \rev{be the initial value of $U-L$}.
+Let $D := \sum_{s\in\parts(\mu)}\max\{w_i\mid\partf(\mu,\ell_i)=s\} + 1$ be the initial value of $U-L$.
 After at most $\left\lceil\log_2(D+1)\right\rceil$ solver calls, the loop terminates returning an optimal stable model.
 \qed
 \end{proof}
@@ -1140,7 +1141,7 @@ This section presents an empirical evaluation of the proposed algorithms against
 
 The algorithms introduced in Section~\ref{sec:amomaximize} are implemented on top of \clingo (version~5.8.0) via its C interface.
 In the following, we denote with \textsc{su}, \textsc{us}, \textsc{bs} our implementations of Algorithms~\ref{alg:amomaximize:su},~\ref{alg:amomaximize:us}, and~\ref{alg:amomaximize:bs}, respectively.
-For \textsc{su} and \textsc{us}, we test the functions $1$, $n$, $n^2$, and $2^n$ for $\mathit{upd}$, where $n$ denotes the current value of the step counter\rev{, starting at $0$, and a value below $1$ is replaced by $1$}.
+For \textsc{su} and \textsc{us}, we test the functions $1$, $n$, $n^2$, and $2^n$ for $\mathit{upd}$, where $n$ denotes the current value of the step counter, starting at $0$, and a value below $1$ is replaced by $1$.
 In some cases we also use the notation \textsc{alg}-$\mathit{upd}$ to denote the algorithm \textsc{alg} executed with the function $\mathit{upd}$.
 
 All experiments were conducted on a machine equipped with an Intel\textsuperscript{\textregistered} Xeon\textsuperscript{\textregistered} Gold 5118 CPU (2.30\,GHz), 512\,GB of RAM, running Ubuntu 20.04.2 LTS  (Linux kernel 5.4.0-137, x86\_64). 
@@ -1152,12 +1153,12 @@ The newly introduced benchmarks, namely \emph{Combinatorial Auctions} and \emph{
 
 \paragraph{Combinatorial Auctions (CA).}
 Given a set of items and a set of bids, each one offering a price for a package (i.e., a set) of items, the task is to accept a set of bids such that no item is sold twice, while maximizing the total price of the accepted bids.
-The bids are partitioned into groups of bids that pairwise share at least one item, and the \textit{At Most One} constraint arises from the fact that at most one bid per group can be accepted.
+The bids are partitioned into groups of bids that pairwise share at least one item, and the \textsc{amo} constraint arises from the fact that at most one bid per group can be accepted.
 The benchmark comprises 170 instances generated with the CATS generator~\cite{DBLP:conf/sigecom/Leyton-BrownPS00}, all with 60 items: 86 instances of the \emph{paths} distribution, with 70 to 170 bids, and 84 instances of the \emph{scheduling} distribution, with 70 to 200 bids.
 
 \paragraph{Group Assignment (GA).}
 Given a set of people, each one with a role (full professor, associate professor, or researcher) associated with a monthly salary, and a set of projects, each one active in a range of months and with a lower and an upper bound on its budget, the task is to decide which people work on each project in each month and how many hours (40, 60, 80, 100, or 125) are assigned to each of them, so that nobody works more than 125 hours per month and the cost of each project (computed from the assigned hours and salaries) is within its budget, while maximizing the total cost over all projects.
-The \textit{At Most One} constraint arises from the fact that, for each person, project, and month, at most one amount of hours can be chosen.
+The \textsc{amo} constraint arises from the fact that, for each person, project, and month, at most one amount of hours can be chosen.
 The benchmark comprises 280 instances, with 30 to 250 people and 10 to 35 projects (four instances for each combination).
 
 \paragraph{Weighted Graph Coloring (WGC).}%~\label{sec:hard}
@@ -1165,7 +1166,7 @@ The benchmark comprises 280 instances, with 30 to 250 people and 10 to 35 projec
 This benchmark is based on the graph coloring problem.
 Instances are generated from those employed in the ASP competition~\cite{DBLP:journals/ai/CalimeriGMR16}, with the colors red, green, blue, yellow, and cyan associated with the weights 2, 4, 8, 16, and 64, respectively, for a total of 300 instances.
 The objective is to maximize the sum of weighted nodes.
-Here the \textit{At Most One} constraint is derived from the fact that for each node $n$ we must choose at most one color.
+Here the \textsc{amo} constraint is derived from the fact that for each node $n$ we must choose at most one color.
 
 %
 \paragraph{Knapsack (K).}%~\label{sec:knapsack}
@@ -1178,13 +1179,13 @@ We refer to~\cite{DBLP:conf/ijcai/AlvianoDFM24} for a more detailed description 
 
 \paragraph{Traveling Salesman Problem (TSP).}
 Given a weighted graph representing a map, the task is to find a tour visiting each city (node) exactly once while maximizing the total revenue collected along the traversed edges.
-The \textit{At Most One} constraint arises from the fact that for each city, at most one successor city can be selected.
-Instances are randomly generated with edge revenues drawn uniformly from $[1, 100]$ and a map density (i.e., the probability that an edge exists between any two cities) of $0.5$\rev{, with the number of cities ranging from $10$ to $505$ in increments of $5$ (one instance for each value)}, for a total of 100 instances.
+The \textsc{amo} constraint arises from the fact that for each city, at most one successor city can be selected.
+Instances are randomly generated with edge revenues drawn uniformly from $[1, 100]$ and a map density (i.e., the probability that an edge exists between any two cities) of $0.5$, with the number of cities ranging from $10$ to $505$ in increments of $5$ (one instance for each value), for a total of 100 instances.
 
 
 \paragraph{Weighted Operator Dispatch (WOD).}
 Given a set of workers and tasks, where each worker has a maximum workload and varying efficiency per task, and tasks may depend on one another, the goal is to assign workers to tasks across discrete time slots, respecting capacity and precedence constraints, so as to maximize the total efficiency of the assignment.
-The \textit{At Most One} constraint arises from the requirement that each worker can be assigned at most one task per time slot.
+The \textsc{amo} constraint arises from the requirement that each worker can be assigned at most one task per time slot.
 The benchmark comprises 100 instances, randomly generated according to the number of units ($\mathit{nu}$), i.e., the number of available workers, sampled uniformly from $[50, 500]$; the number of tasks, sampled uniformly from $[\mathit{nu} \cdot 0.2,\ \mathit{nu} \cdot 1.2]$; the number of time slots, sampled uniformly from $[5, 100]$.
 
 \begin{table}[t]
