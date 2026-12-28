@@ -8,9 +8,6 @@ if [[ -z "$FILENAME" ]]; then
   exit 2
 fi
 
-AMOSUM_HOME=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-export PYTHONPATH="$AMOSUM_HOME"
-
 INSTANCE_FOLD=$(dirname "$FILENAME")
 instance_basename=$(basename "$FILENAME")
 
@@ -31,14 +28,13 @@ add lazy true
 add lang cpp
 add static-mpc true
 
-AMOCLINGO=(python -P -O -m amosum.amoclingo)
-CMD=("${AMOCLINGO[@]}" "${OPTS[@]}" "--encoding=$ENCODING" "--instance=$FILENAME")
+CMD=(amoclingo-aij "${OPTS[@]}" "--encoding=$ENCODING" "--instance=$FILENAME")
 
 options_file=configuration/options
 help_file=configuration/help
 
 [[ ! -s $options_file ]] && printf '%q\n' "${CMD[@]}" > $options_file
-[[ ! -s $help_file ]]    && "${AMOCLINGO[@]}" -h > $help_file
+[[ ! -s $help_file ]]    && amoclingo-aij -h > $help_file
 
 printf 'executing'
 printf ' %q' "${CMD[@]}"

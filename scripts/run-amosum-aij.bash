@@ -12,7 +12,7 @@ LOG="$EXP/log.amosum-aij"
 TO_COPY=(batch-amosum-aij.bash)
 NEEDED=(check_aij.py amosum-scripts/amoclingo-lg=c-r=minfly-l=t.sh amosum-scripts/amoclingo-lg=c-r=nomin-l=t.sh)
 NEEDED_EXP=(parallelRunner.bash extractorFiore.bash)
-BENCHMARKS=(GraphColouring Knapsack NurseScheduling-Italy)
+BENCHMARKS=(GraphColouring Knapsack Kakuro NurseScheduling-Italy)
 
 running=$(screen -ls | grep -o "[.]experiments-[^[:space:]]*" | head -n 1)
 if [[ -n $running ]]; then
@@ -55,7 +55,8 @@ cd "$EXP" || exit 1
 screen -dmS "$expName" bash -c "
     {
         source ~/miniconda3/etc/profile.d/conda.sh &&
-        conda activate amosum || { echo 'cannot activate conda env amosum'; exit 1; }
+        conda activate amosum-aij || { echo 'cannot activate conda env amosum-aij'; exit 1; }
+        command -v amoclingo-aij || { echo 'amoclingo-aij not installed: run ./install.sh'; exit 1; }
         echo \"started \$(date)\"
         bash batch-amosum-aij.bash
         rc=\$?

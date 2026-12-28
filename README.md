@@ -60,11 +60,11 @@ Create the Conda environment and install the required components:
 
 ```bash
 conda env create -f environment.yml
-source ./install_amoclingo.sh
-source ./install_amowasp.sh <path_to_wasp_exe>
+conda activate amosum-aij
+./install.sh [<path_to_wasp_exe>]
 ```
 
-where `<path_to_wasp_exe>` is the path to the `wasp` executable.
+This compiles the C++ propagator and installs `amoclingo-aij`. If `<path_to_wasp_exe>`, the path to the `wasp` executable, is given, `amowasp-aij` is installed too.
 
 ## Additional build step for the IJCAI version
 
@@ -84,7 +84,7 @@ The `<path_to_wasp_exe>` argument is optional if the executable is already avail
 ## Show help
 
 ```bash
-amoclingo -h
+amoclingo-aij -h
 ```
 
 ---
@@ -94,19 +94,19 @@ amoclingo -h
 ## AMOCLINGO — C++ propagator
 
 ```bash
-amoclingo -e <encoding> -i <instance> -l cpp
+amoclingo-aij -e <encoding> -i <instance> -l cpp
 ```
 
 ## AMOCLINGO — Python propagator
 
 ```bash
-amoclingo -e <encoding> -i <instance> -l py
+amoclingo-aij -e <encoding> -i <instance> -l py
 ```
 
 ## AMOWASP — Python propagator
 
 ```bash
-amowasp -e <encoding> -i <instance>
+amowasp-aij -e <encoding> -i <instance>
 ```
 
 ---
@@ -128,7 +128,7 @@ This strategy reduces propagation overhead by delaying reasoning until it become
 ## Full propagation with IJCAI reason (AMOSUM-INF)
 
 ```bash
-amoclingo \
+amoclingo-aij \
     -e tests/benchmarks/graph_colouring/encoding-amosum-amo.asp \
     -i tests/benchmarks/graph_colouring/instances/0001-graph_colouring-125-0_1200.asp \
     -m ijcai
@@ -137,7 +137,7 @@ amoclingo \
 ## Full propagation (AMOSUM-INF-R)
 
 ```bash
-amoclingo \
+amoclingo-aij \
     -e tests/benchmarks/graph_colouring/encoding-amosum-amo.asp \
     -i tests/benchmarks/graph_colouring/instances/0001-graph_colouring-125-0_1200.asp
 ```
@@ -145,7 +145,7 @@ amoclingo \
 ## Full propagation with Minimization (AMOSUM-INF-MR)
 
 ```bash
-amoclingo \
+amoclingo-aij \
     -e tests/benchmarks/graph_colouring/encoding-amosum-amo.asp \
     -i tests/benchmarks/graph_colouring/instances/0001-graph_colouring-125-0_1200.asp \
     -m min
@@ -154,7 +154,7 @@ amoclingo \
 ## Lazy propagation (AMOSUM-L)
 
 ```bash
-amoclingo \
+amoclingo-aij \
     -e tests/benchmarks/graph_colouring/encoding-amosum-amo.asp \
     -i tests/benchmarks/graph_colouring/instances/0001-graph_colouring-125-0_1200.asp \
     --lazy=true

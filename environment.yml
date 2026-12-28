@@ -1,4 +1,4 @@
-name: amosum
+name: amosum-aij
 
 channels:
   - conda-forge

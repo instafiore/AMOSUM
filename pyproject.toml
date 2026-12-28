@@ -1,5 +1,5 @@
 [project]
-name = "amosum"
+name = "amoclingo-aij"
 version = "0.0.1"
 authors = [
   { name="Salvatore Fiorentino", email="salvatore.fiorentino@unical.it" },
@@ -30,8 +30,5 @@ files = ["requirements.txt"]
 Homepage = "https://github.com/instafiore/amosum.git"
 
 [project.scripts]
-amoclingo = "amosum.amoclingo.__main__:optimized_run"
-amoclingo-debug = "amosum.amoclingo.__main__:run"
-
-amowasp = "amosum.amowasp.__main__:optimized_run"
-amowasp-debug = "amosum.amowasp.__main__:run"
+amoclingo-aij = "amosum.amoclingo.__main__:optimized_run"
+amoclingo-aij-debug = "amosum.amoclingo.__main__:run"

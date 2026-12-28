@@ -16,7 +16,7 @@ CHECK_TIMEOUT=300s
 ENABLE_CORRECTNESS=1
 
 expName="amosum-aij"
-expDescription="gc-kn-ns"
+expDescription="gc-kn-kk-ns"
 EXEC_ID="$EXEC_DATE${expName:+:$expName}${expDescription:+:$expDescription}"
 RESULT_DIR="$RESULT_HOME/$EXEC_ID"
 
@@ -145,7 +145,7 @@ run_benchmark() {
 
 SOLVERS=".*/amoclingo-lg=c-r=(nomin|minfly)-l=t\.sh$"
 
-BENCHMARKS=(GraphColouring Knapsack NurseScheduling-Italy)
+BENCHMARKS=(GraphColouring Knapsack Kakuro NurseScheduling-Italy)
 
 for benchmark in "${BENCHMARKS[@]}"; do
     run_benchmark ".*/$benchmark$" "Normal" "$SOLVERS"
