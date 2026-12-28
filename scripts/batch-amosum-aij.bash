@@ -2,7 +2,7 @@
 
 cd "$(dirname "$0")" || exit 1
 
-SCRIPTS_HOME=/home/mazzotta/Experiments/solvers/bin_fiorentino/AMOSUM-AIJ/scripts
+SCRIPTS_HOME=/home/mazzotta/Experiments/solvers/bin_fiorentino/AMOSUM/scripts
 
 SOLVER_DIRS=(
     "$SCRIPTS_HOME/amosum-scripts"
