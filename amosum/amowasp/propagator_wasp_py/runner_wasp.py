@@ -110,6 +110,5 @@ class RunnerWasp:
     
     def __del__(self):
         for file in self.tmp_files:
-            # debug(f"removing file {file}", force_print=True)
-            # os.remove(file)
-            pass
+            if os.path.exists(file):
+                os.remove(file)

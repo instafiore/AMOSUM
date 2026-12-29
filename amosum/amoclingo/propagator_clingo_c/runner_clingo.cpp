@@ -5,6 +5,7 @@
 #include <assert.h>
 #include "../../utility.h"
 #include "../../amosum.h"
+#include <fstream>
 #include <sstream>
 #include <iostream>
 #include <vector>
@@ -91,6 +92,17 @@ int main(int argc, char const *argv[])
     std::vector<std::string> sys_parameters;
     if (it_amosum != params.end()){
         std::string sys_parameters_str = it_amosum->second ;
+        sys_parameters = split(sys_parameters_str, ' ');
+    }
+
+    ParameterMap::iterator it_amosum_file = params.find("amosum_propagators_file");
+    if (it_amosum_file != params.end()){
+        std::ifstream propagators_file(it_amosum_file->second);
+        std::string sys_parameters_str;
+        if (!std::getline(propagators_file, sys_parameters_str)) {
+            std::cerr << "Error: Could not read file " << it_amosum_file->second << std::endl;
+            exit(CONSTANTS::ERROR_CODE);
+        }
         sys_parameters = split(sys_parameters_str, ' ');
     }
 

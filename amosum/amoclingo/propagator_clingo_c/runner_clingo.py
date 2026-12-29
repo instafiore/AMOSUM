@@ -2,6 +2,7 @@ from io import StringIO
 import json
 import math
 import subprocess
+import tempfile
 import time
 from typing import Dict, List
 import re
@@ -89,10 +90,12 @@ class RunnerClingoCpp(RunnerWasp):
         for amosum in preprocess_map["amosum_set"]:
             self.registerPropagator(amosum.prop_type, amosum.id)
 
-        prop_run = ""
+        propagators_file = None
         if len(preprocess_map["amosum_set"]) > 0:
-            prop_run = f" -amosum_propagators=\"{' '.join(self.propagators)}\" "
-            run += prop_run
+            fd, propagators_file = tempfile.mkstemp(prefix=".amosum_propagators_", suffix=".txt")
+            with os.fdopen(fd, "w") as file:
+                file.write(' '.join(self.propagators))
+            run += f" -amosum_propagators_file={propagators_file} "
 
         # print(f"weights: {str(preprocess_map["amosum_mapweights"])}")
         maximization = preprocess_map.get("maximization") # Decomment to have cost only for amomaximize problems
@@ -104,7 +107,11 @@ class RunnerClingoCpp(RunnerWasp):
         totalTime = time.time()
         result = None
         
-        result = self.handleRun(run, totalTime, maximization)
+        try:
+            result = self.handleRun(run, totalTime, maximization)
+        finally:
+            if propagators_file is not None:
+                os.remove(propagators_file)
         # print(f"Exit code: {result.exitCode}")
         
         return result
