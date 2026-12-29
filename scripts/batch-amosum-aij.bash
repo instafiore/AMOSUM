@@ -145,7 +145,7 @@ run_benchmark() {
 
 SOLVERS=".*/amoclingo-lg=c-r=(nomin|minfly)-l=t\.sh$"
 
-BENCHMARKS=(GraphColouring Knapsack Kakuro NurseScheduling-Italy)
+BENCHMARKS=(Kakuro NurseScheduling-Italy)
 
 for benchmark in "${BENCHMARKS[@]}"; do
     run_benchmark ".*/$benchmark$" "Normal" "$SOLVERS"
