@@ -1,0 +1,321 @@
+results/GraphColouring/0001-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.905	0.570	0.510	0.060	38.0	Decision	0
+results/GraphColouring/0001-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1201.270	1200.970	1200.740	0.230	250.5	Decision	0
+results/GraphColouring/0001-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.693	1200.360	1200.170	0.190	220.5	Decision	0
+results/GraphColouring/0001-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	76.148	74.890	74.800	0.090	72.1	Decision	0
+results/GraphColouring/0001-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	1.175	0.730	0.690	0.040	50.0	Decision	0
+results/GraphColouring/0002-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	1.383	0.960	0.930	0.030	53.6	Decision	0
+results/GraphColouring/0002-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1201.054	1200.800	1200.440	0.360	313.2	Decision	0
+results/GraphColouring/0002-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.319	1200.110	1200.000	0.110	93.8	Decision	0
+results/GraphColouring/0002-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	68.645	66.380	66.290	0.090	68.1	Decision	0
+results/GraphColouring/0002-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	1.360	0.800	0.770	0.030	39.6	Decision	0
+results/GraphColouring/0003-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.883	0.660	0.630	0.030	51.1	Decision	0
+results/GraphColouring/0003-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1200.411	1200.260	1199.890	0.370	333.1	Decision	0
+results/GraphColouring/0003-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.180	1200.080	1199.950	0.130	155.7	Decision	0
+results/GraphColouring/0003-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	78.198	77.000	76.940	0.060	69.7	Decision	0
+results/GraphColouring/0003-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.784	0.560	0.520	0.040	52.3	Decision	0
+results/GraphColouring/0004-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.762	0.480	0.430	0.050	39.5	Decision	0
+results/GraphColouring/0004-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1200.767	1200.580	1200.120	0.460	373.9	Decision	0
+results/GraphColouring/0004-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1201.062	1200.950	1200.810	0.140	181.5	Decision	0
+results/GraphColouring/0004-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	67.862	66.720	66.680	0.040	72.4	Decision	0
+results/GraphColouring/0004-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.739	0.470	0.430	0.040	39.4	Decision	0
+results/GraphColouring/0005-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.905	0.580	0.520	0.060	38.3	Decision	0
+results/GraphColouring/0005-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1200.353	1200.150	1199.800	0.350	284.2	Decision	0
+results/GraphColouring/0005-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1201.079	1200.980	1200.780	0.200	188.3	Decision	0
+results/GraphColouring/0005-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	140.741	138.570	138.530	0.040	68.8	Decision	0
+results/GraphColouring/0005-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.748	0.490	0.450	0.040	38.8	Decision	0
+results/GraphColouring/0006-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.822	0.600	0.550	0.050	38.1	Decision	0
+results/GraphColouring/0006-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1200.424	1200.300	1200.070	0.230	251.6	Decision	0
+results/GraphColouring/0006-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.176	1200.060	1199.840	0.220	246.0	Decision	0
+results/GraphColouring/0006-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	65.057	63.920	63.860	0.060	65.6	Decision	0
+results/GraphColouring/0006-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	1.055	0.730	0.670	0.060	38.2	Decision	0
+results/GraphColouring/0007-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.904	0.680	0.640	0.040	52.1	Decision	0
+results/GraphColouring/0007-graph_colouring-125-0_2400.asp.out	unk	unk	complete	10	869.149	867.980	867.740	0.240	302.5	Decision	0
+results/GraphColouring/0007-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.856	1200.740	1200.430	0.310	274.5	Decision	0
+results/GraphColouring/0007-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	82.866	81.710	81.660	0.050	65.7	Decision	0
+results/GraphColouring/0007-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.781	0.550	0.500	0.050	51.6	Decision	0
+results/GraphColouring/0008-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.922	0.690	0.650	0.040	50.8	Decision	0
+results/GraphColouring/0008-graph_colouring-125-0_2400.asp.out	unk	unk	outof time	143	1200.556	1200.420	1200.160	0.260	342.6	Decision	0
+results/GraphColouring/0008-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1201.328	1200.900	1200.600	0.300	97.1	Decision	0
+results/GraphColouring/0008-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	65.992	64.830	64.750	0.080	68.5	Decision	0
+results/GraphColouring/0008-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.741	0.540	0.500	0.040	51.2	Decision	0
+results/GraphColouring/0009-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.907	0.640	0.590	0.050	39.4	Decision	0
+results/GraphColouring/0009-graph_colouring-125-0_2400.asp.out	unk	unk	complete	10	742.401	741.220	740.960	0.260	255.8	Decision	0
+results/GraphColouring/0009-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1201.012	1200.900	1200.750	0.150	148.4	Decision	0
+results/GraphColouring/0009-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	122.872	121.740	121.640	0.100	101.2	Decision	0
+results/GraphColouring/0009-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.815	0.580	0.530	0.050	51.4	Decision	0
+results/GraphColouring/0010-graph_colouring-125-0_1200.asp.out	unk	unk	complete	10	0.919	0.640	0.600	0.040	51.6	Decision	0
+results/GraphColouring/0010-graph_colouring-125-0_2400.asp.out	unk	unk	complete	10	78.246	77.100	76.980	0.120	138.7	Decision	0
+results/GraphColouring/0010-graph_colouring-125-0_3600.asp.out	unk	unk	outof time	143	1200.242	1200.140	1199.820	0.320	237.5	Decision	0
+results/GraphColouring/0010-graph_colouring-125-0_4800.asp.out	unk	unk	complete	20	158.649	157.520	157.450	0.070	81.5	Decision	0
+results/GraphColouring/0010-graph_colouring-125-0_6000.asp.out	unk	unk	complete	20	0.929	0.600	0.560	0.040	39.1	Decision	0
+results/GraphColouring/0011-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.770	0.500	0.480	0.020	39.2	Decision	0
+results/GraphColouring/0011-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.897	1200.800	1200.580	0.220	275.8	Decision	0
+results/GraphColouring/0011-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.314	1200.220	1200.010	0.210	206.0	Decision	0
+results/GraphColouring/0011-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	138.265	137.130	137.060	0.070	70.1	Decision	0
+results/GraphColouring/0011-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.944	0.680	0.640	0.040	52.6	Decision	0
+results/GraphColouring/0012-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.919	0.690	0.660	0.030	54.7	Decision	0
+results/GraphColouring/0012-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.307	1200.030	1199.780	0.250	288.0	Decision	0
+results/GraphColouring/0012-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.531	1200.410	1200.200	0.210	239.8	Decision	0
+results/GraphColouring/0012-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	315.460	314.200	314.020	0.180	145.7	Decision	0
+results/GraphColouring/0012-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.747	0.490	0.460	0.030	39.2	Decision	0
+results/GraphColouring/0013-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.914	0.670	0.620	0.050	39.7	Decision	0
+results/GraphColouring/0013-graph_colouring-130-0_2496.asp.out	unk	unk	complete	10	120.861	119.720	119.540	0.180	181.3	Decision	0
+results/GraphColouring/0013-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.589	1200.490	1200.390	0.100	156.8	Decision	0
+results/GraphColouring/0013-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	204.491	203.350	203.290	0.060	98.2	Decision	0
+results/GraphColouring/0013-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	1.079	0.850	0.820	0.030	52.1	Decision	0
+results/GraphColouring/0014-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	1.082	0.840	0.790	0.050	60.8	Decision	0
+results/GraphColouring/0014-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.245	1200.110	1199.860	0.250	324.2	Decision	0
+results/GraphColouring/0014-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.593	1200.490	1200.400	0.090	127.1	Decision	0
+results/GraphColouring/0014-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	77.241	76.110	76.070	0.040	74.2	Decision	0
+results/GraphColouring/0014-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.762	0.510	0.480	0.030	39.2	Decision	0
+results/GraphColouring/0015-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.764	0.500	0.450	0.050	39.1	Decision	0
+results/GraphColouring/0015-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.909	1200.760	1200.480	0.280	334.9	Decision	0
+results/GraphColouring/0015-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1201.058	1200.940	1200.680	0.260	286.6	Decision	0
+results/GraphColouring/0015-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	77.469	76.340	76.300	0.040	73.1	Decision	0
+results/GraphColouring/0015-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.760	0.540	0.520	0.020	38.7	Decision	0
+results/GraphColouring/0016-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.911	0.580	0.530	0.050	38.9	Decision	0
+results/GraphColouring/0016-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.232	1200.100	1199.910	0.190	291.3	Decision	0
+results/GraphColouring/0016-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.960	1200.840	1200.780	0.060	90.1	Decision	0
+results/GraphColouring/0016-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	67.857	66.720	66.660	0.060	66.9	Decision	0
+results/GraphColouring/0016-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.943	0.570	0.510	0.060	39.2	Decision	0
+results/GraphColouring/0017-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.778	0.550	0.500	0.050	51.8	Decision	0
+results/GraphColouring/0017-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.368	1200.250	1200.030	0.220	278.0	Decision	0
+results/GraphColouring/0017-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.980	1200.880	1200.770	0.110	105.6	Decision	0
+results/GraphColouring/0017-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	162.784	161.660	161.580	0.080	100.3	Decision	0
+results/GraphColouring/0017-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.766	0.500	0.480	0.020	39.2	Decision	0
+results/GraphColouring/0018-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.765	0.510	0.480	0.030	39.0	Decision	0
+results/GraphColouring/0018-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.327	1200.180	1199.870	0.310	344.0	Decision	0
+results/GraphColouring/0018-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.924	1200.760	1200.310	0.450	361.1	Decision	0
+results/GraphColouring/0018-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	134.011	132.860	132.770	0.090	111.3	Decision	0
+results/GraphColouring/0018-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.759	0.510	0.450	0.060	39.2	Decision	0
+results/GraphColouring/0019-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.762	0.510	0.470	0.040	38.5	Decision	0
+results/GraphColouring/0019-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.538	1200.380	1200.140	0.240	307.7	Decision	0
+results/GraphColouring/0019-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1200.680	1200.550	1200.220	0.330	270.3	Decision	0
+results/GraphColouring/0019-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	158.231	157.090	157.030	0.060	74.9	Decision	0
+results/GraphColouring/0019-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.907	0.500	0.470	0.030	38.8	Decision	0
+results/GraphColouring/0020-graph_colouring-130-0_1248.asp.out	unk	unk	complete	10	0.762	0.510	0.480	0.030	38.7	Decision	0
+results/GraphColouring/0020-graph_colouring-130-0_2496.asp.out	unk	unk	outof time	143	1200.464	1200.330	1200.060	0.270	347.9	Decision	0
+results/GraphColouring/0020-graph_colouring-130-0_3744.asp.out	unk	unk	outof time	143	1201.039	1200.850	1200.350	0.500	450.0	Decision	0
+results/GraphColouring/0020-graph_colouring-130-0_4992.asp.out	unk	unk	complete	20	104.490	103.290	103.180	0.110	69.6	Decision	0
+results/GraphColouring/0020-graph_colouring-130-0_6240.asp.out	unk	unk	complete	20	0.760	0.510	0.450	0.060	38.9	Decision	0
+results/GraphColouring/0021-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	1.081	0.850	0.800	0.050	64.1	Decision	0
+results/GraphColouring/0021-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.241	1200.030	1199.650	0.380	391.7	Decision	0
+results/GraphColouring/0021-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1202.443	1200.460	1199.200	1.260	240.5	Decision	0
+results/GraphColouring/0021-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.346	1200.230	1200.100	0.130	126.1	Decision	0
+results/GraphColouring/0021-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	2.715	2.380	2.320	0.060	58.5	Decision	0
+results/GraphColouring/0022-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.763	0.520	0.460	0.060	39.8	Decision	0
+results/GraphColouring/0022-graph_colouring-135-0_2592.asp.out	unk	unk	complete	10	976.814	975.600	975.270	0.330	341.4	Decision	0
+results/GraphColouring/0022-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.965	1200.860	1200.600	0.260	296.8	Decision	0
+results/GraphColouring/0022-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.957	1200.850	1200.660	0.190	181.7	Decision	0
+results/GraphColouring/0022-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	1.868	1.540	1.510	0.030	55.5	Decision	0
+results/GraphColouring/0023-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.760	0.500	0.480	0.020	39.0	Decision	0
+results/GraphColouring/0023-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.644	1200.530	1200.290	0.240	305.6	Decision	0
+results/GraphColouring/0023-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.531	1200.360	1199.990	0.370	348.7	Decision	0
+results/GraphColouring/0023-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.686	1200.570	1200.310	0.260	221.2	Decision	0
+results/GraphColouring/0023-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	2.839	2.510	2.490	0.020	57.0	Decision	0
+results/GraphColouring/0024-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.724	0.490	0.460	0.030	38.8	Decision	0
+results/GraphColouring/0024-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.728	1200.460	1200.200	0.260	299.9	Decision	0
+results/GraphColouring/0024-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.368	1200.230	1199.940	0.290	299.3	Decision	0
+results/GraphColouring/0024-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1201.052	1200.940	1200.750	0.190	169.6	Decision	0
+results/GraphColouring/0024-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	1.889	1.550	1.520	0.030	56.4	Decision	0
+results/GraphColouring/0025-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.942	0.720	0.680	0.040	51.5	Decision	0
+results/GraphColouring/0025-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1201.172	1200.900	1200.600	0.300	303.1	Decision	0
+results/GraphColouring/0025-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1201.093	1200.960	1200.660	0.300	253.4	Decision	0
+results/GraphColouring/0025-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.948	1200.780	1200.570	0.210	205.6	Decision	0
+results/GraphColouring/0025-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	2.681	2.350	2.300	0.050	57.4	Decision	0
+results/GraphColouring/0026-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.956	0.700	0.650	0.050	51.8	Decision	0
+results/GraphColouring/0026-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.555	1200.420	1200.110	0.310	355.2	Decision	0
+results/GraphColouring/0026-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.894	1200.620	1200.410	0.210	286.5	Decision	0
+results/GraphColouring/0026-graph_colouring-135-0_5184.asp.out	unk	unk	complete	20	1075.239	1074.080	1073.900	0.180	185.8	Decision	0
+results/GraphColouring/0026-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	3.223	2.890	2.850	0.040	58.2	Decision	0
+results/GraphColouring/0027-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.879	0.660	0.620	0.040	55.9	Decision	0
+results/GraphColouring/0027-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.876	1200.760	1200.500	0.260	274.5	Decision	0
+results/GraphColouring/0027-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1201.553	1200.790	1200.100	0.690	290.1	Decision	0
+results/GraphColouring/0027-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.556	1200.440	1200.190	0.250	222.1	Decision	0
+results/GraphColouring/0027-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	2.405	2.070	2.030	0.040	56.2	Decision	0
+results/GraphColouring/0028-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.758	0.520	0.460	0.060	38.4	Decision	0
+results/GraphColouring/0028-graph_colouring-135-0_2592.asp.out	unk	unk	complete	10	975.705	974.500	974.160	0.340	321.1	Decision	0
+results/GraphColouring/0028-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.397	1200.240	1199.790	0.450	383.4	Decision	0
+results/GraphColouring/0028-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1201.062	1200.920	1200.760	0.160	228.5	Decision	0
+results/GraphColouring/0028-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	6.114	5.780	5.740	0.040	62.0	Decision	0
+results/GraphColouring/0029-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	1.089	0.860	0.810	0.050	67.0	Decision	0
+results/GraphColouring/0029-graph_colouring-135-0_2592.asp.out	unk	unk	outof time	143	1200.867	1200.700	1200.410	0.290	306.5	Decision	0
+results/GraphColouring/0029-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1200.617	1200.440	1200.180	0.260	291.3	Decision	0
+results/GraphColouring/0029-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.335	1200.230	1199.950	0.280	191.5	Decision	0
+results/GraphColouring/0029-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	2.189	1.850	1.800	0.050	56.5	Decision	0
+results/GraphColouring/0030-graph_colouring-135-0_1296.asp.out	unk	unk	complete	10	0.759	0.500	0.450	0.050	38.6	Decision	0
+results/GraphColouring/0030-graph_colouring-135-0_2592.asp.out	unk	unk	complete	10	792.370	791.190	790.940	0.250	271.8	Decision	0
+results/GraphColouring/0030-graph_colouring-135-0_3888.asp.out	unk	unk	outof time	143	1201.202	1201.050	1200.810	0.240	237.2	Decision	0
+results/GraphColouring/0030-graph_colouring-135-0_5184.asp.out	unk	unk	outof time	143	1200.465	1200.340	1200.150	0.190	205.3	Decision	0
+results/GraphColouring/0030-graph_colouring-135-0_6480.asp.out	unk	unk	complete	20	4.938	4.610	4.590	0.020	58.8	Decision	0
+results/GraphColouring/0031-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.776	0.520	0.460	0.060	39.4	Decision	0
+results/GraphColouring/0031-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.629	1200.510	1200.080	0.430	368.2	Decision	0
+results/GraphColouring/0031-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.269	1200.150	1200.070	0.080	142.8	Decision	0
+results/GraphColouring/0031-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	377.428	376.280	376.200	0.080	103.8	Decision	0
+results/GraphColouring/0031-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	0.938	0.700	0.660	0.040	53.3	Decision	0
+results/GraphColouring/0032-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	1.070	0.710	0.680	0.030	57.2	Decision	0
+results/GraphColouring/0032-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1201.100	1200.970	1200.630	0.340	360.7	Decision	0
+results/GraphColouring/0032-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.551	1200.440	1200.350	0.090	91.5	Decision	0
+results/GraphColouring/0032-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	83.726	82.570	82.540	0.030	73.4	Decision	0
+results/GraphColouring/0032-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	1.941	1.590	1.530	0.060	56.9	Decision	0
+results/GraphColouring/0033-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.764	0.530	0.490	0.040	39.7	Decision	0
+results/GraphColouring/0033-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1201.206	1201.040	1200.790	0.250	308.3	Decision	0
+results/GraphColouring/0033-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.136	1200.040	1199.940	0.100	93.5	Decision	0
+results/GraphColouring/0033-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	145.875	144.730	144.670	0.060	74.5	Decision	0
+results/GraphColouring/0033-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	0.926	0.700	0.650	0.050	53.0	Decision	0
+results/GraphColouring/0034-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.794	0.550	0.510	0.040	38.7	Decision	0
+results/GraphColouring/0034-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.846	1200.720	1200.510	0.210	326.5	Decision	0
+results/GraphColouring/0034-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.160	1200.030	1199.750	0.280	288.4	Decision	0
+results/GraphColouring/0034-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	202.459	201.310	201.160	0.150	103.3	Decision	0
+results/GraphColouring/0034-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	1.940	1.600	1.570	0.030	56.1	Decision	0
+results/GraphColouring/0035-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.770	0.520	0.470	0.050	38.6	Decision	0
+results/GraphColouring/0035-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.905	1200.780	1200.510	0.270	319.8	Decision	0
+results/GraphColouring/0035-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1202.502	1200.580	1199.560	1.020	153.8	Decision	0
+results/GraphColouring/0035-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	518.633	517.470	517.260	0.210	190.9	Decision	0
+results/GraphColouring/0035-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	0.922	0.680	0.640	0.040	52.4	Decision	0
+results/GraphColouring/0036-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.924	0.540	0.500	0.040	39.0	Decision	0
+results/GraphColouring/0036-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.911	1200.720	1200.320	0.400	423.0	Decision	0
+results/GraphColouring/0036-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.622	1200.510	1200.290	0.220	206.3	Decision	0
+results/GraphColouring/0036-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	145.793	144.640	144.580	0.060	74.4	Decision	0
+results/GraphColouring/0036-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	0.797	0.530	0.500	0.030	40.1	Decision	0
+results/GraphColouring/0037-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.925	0.530	0.490	0.040	39.7	Decision	0
+results/GraphColouring/0037-graph_colouring-140-0_2688.asp.out	unk	unk	complete	10	745.154	744.000	743.750	0.250	269.2	Decision	0
+results/GraphColouring/0037-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.762	1200.620	1200.540	0.080	93.7	Decision	0
+results/GraphColouring/0037-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	139.966	138.820	138.780	0.040	73.5	Decision	0
+results/GraphColouring/0037-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	1.696	1.360	1.300	0.060	55.8	Decision	0
+results/GraphColouring/0038-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.952	0.550	0.520	0.030	39.1	Decision	0
+results/GraphColouring/0038-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.285	1200.120	1199.710	0.410	349.0	Decision	0
+results/GraphColouring/0038-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1201.059	1200.910	1200.620	0.290	297.4	Decision	0
+results/GraphColouring/0038-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	349.504	348.350	348.250	0.100	97.0	Decision	0
+results/GraphColouring/0038-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	0.902	0.550	0.510	0.040	39.0	Decision	0
+results/GraphColouring/0039-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.922	0.680	0.640	0.040	57.3	Decision	0
+results/GraphColouring/0039-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1201.082	1200.970	1200.730	0.240	281.8	Decision	0
+results/GraphColouring/0039-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.451	1200.330	1200.220	0.110	94.9	Decision	0
+results/GraphColouring/0039-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	87.942	86.800	86.710	0.090	72.2	Decision	0
+results/GraphColouring/0039-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	1.629	1.290	1.250	0.040	55.6	Decision	0
+results/GraphColouring/0040-graph_colouring-140-0_1344.asp.out	unk	unk	complete	10	0.920	0.680	0.650	0.030	49.4	Decision	0
+results/GraphColouring/0040-graph_colouring-140-0_2688.asp.out	unk	unk	outof time	143	1200.130	1200.040	1199.810	0.230	357.6	Decision	0
+results/GraphColouring/0040-graph_colouring-140-0_4032.asp.out	unk	unk	outof time	143	1200.996	1200.880	1200.790	0.090	91.7	Decision	0
+results/GraphColouring/0040-graph_colouring-140-0_5376.asp.out	unk	unk	complete	20	183.732	182.600	182.520	0.080	89.9	Decision	0
+results/GraphColouring/0040-graph_colouring-140-0_6720.asp.out	unk	unk	complete	20	1.944	1.590	1.540	0.050	55.7	Decision	0
+results/GraphColouring/0041-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.924	0.720	0.670	0.050	56.7	Decision	0
+results/GraphColouring/0041-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1200.972	1200.640	1200.350	0.290	342.9	Decision	0
+results/GraphColouring/0041-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.944	1200.770	1200.650	0.120	138.5	Decision	0
+results/GraphColouring/0041-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	158.774	157.610	157.580	0.030	71.3	Decision	0
+results/GraphColouring/0041-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.915	0.690	0.630	0.060	53.1	Decision	0
+results/GraphColouring/0042-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.773	0.540	0.510	0.030	39.3	Decision	0
+results/GraphColouring/0042-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1200.425	1200.260	1199.840	0.420	413.1	Decision	0
+results/GraphColouring/0042-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.337	1200.210	1200.110	0.100	97.4	Decision	0
+results/GraphColouring/0042-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	407.545	406.370	406.270	0.100	109.2	Decision	0
+results/GraphColouring/0042-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.923	0.690	0.670	0.020	53.7	Decision	0
+results/GraphColouring/0043-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.767	0.530	0.500	0.030	39.1	Decision	0
+results/GraphColouring/0043-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1201.484	1200.890	1200.310	0.580	304.3	Decision	0
+results/GraphColouring/0043-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.528	1200.340	1199.890	0.450	274.4	Decision	0
+results/GraphColouring/0043-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	209.394	208.220	208.150	0.070	76.4	Decision	0
+results/GraphColouring/0043-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	1.931	1.590	1.580	0.010	56.6	Decision	0
+results/GraphColouring/0044-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.928	0.690	0.650	0.040	56.7	Decision	0
+results/GraphColouring/0044-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1200.880	1200.760	1200.520	0.240	352.5	Decision	0
+results/GraphColouring/0044-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.716	1200.440	1200.370	0.070	115.5	Decision	0
+results/GraphColouring/0044-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	172.575	171.410	171.370	0.040	74.9	Decision	0
+results/GraphColouring/0044-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.929	0.700	0.650	0.050	53.3	Decision	0
+results/GraphColouring/0045-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.929	0.690	0.660	0.030	54.8	Decision	0
+results/GraphColouring/0045-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1201.070	1200.900	1200.550	0.350	336.4	Decision	0
+results/GraphColouring/0045-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1201.071	1200.900	1200.560	0.340	373.2	Decision	0
+results/GraphColouring/0045-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	208.195	207.040	206.990	0.050	89.3	Decision	0
+results/GraphColouring/0045-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	2.217	1.880	1.840	0.040	55.8	Decision	0
+results/GraphColouring/0046-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.944	0.550	0.500	0.050	39.4	Decision	0
+results/GraphColouring/0046-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1201.134	1201.010	1200.740	0.270	304.4	Decision	0
+results/GraphColouring/0046-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.410	1200.300	1200.230	0.070	111.4	Decision	0
+results/GraphColouring/0046-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	244.201	243.040	242.960	0.080	98.1	Decision	0
+results/GraphColouring/0046-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.933	0.680	0.650	0.030	53.1	Decision	0
+results/GraphColouring/0047-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	1.261	1.010	0.980	0.030	65.0	Decision	0
+results/GraphColouring/0047-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1201.002	1200.840	1200.520	0.320	292.3	Decision	0
+results/GraphColouring/0047-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.487	1200.340	1200.240	0.100	93.0	Decision	0
+results/GraphColouring/0047-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	354.163	353.010	352.940	0.070	83.3	Decision	0
+results/GraphColouring/0047-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.911	0.680	0.630	0.050	53.2	Decision	0
+results/GraphColouring/0048-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.764	0.540	0.520	0.020	39.3	Decision	0
+results/GraphColouring/0048-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1201.065	1200.950	1200.680	0.270	359.6	Decision	0
+results/GraphColouring/0048-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.296	1200.170	1200.070	0.100	144.0	Decision	0
+results/GraphColouring/0048-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	370.868	369.710	369.640	0.070	92.2	Decision	0
+results/GraphColouring/0048-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	3.317	2.990	2.950	0.040	59.1	Decision	0
+results/GraphColouring/0049-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.937	0.700	0.630	0.070	54.8	Decision	0
+results/GraphColouring/0049-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1200.329	1200.180	1199.890	0.290	294.2	Decision	0
+results/GraphColouring/0049-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1201.031	1200.850	1200.450	0.400	340.9	Decision	0
+results/GraphColouring/0049-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	171.032	169.880	169.850	0.030	79.4	Decision	0
+results/GraphColouring/0049-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	4.281	3.940	3.900	0.040	65.7	Decision	0
+results/GraphColouring/0050-graph_colouring-145-0_1392.asp.out	unk	unk	complete	10	0.769	0.540	0.510	0.030	39.2	Decision	0
+results/GraphColouring/0050-graph_colouring-145-0_2784.asp.out	unk	unk	outof time	143	1200.635	1200.470	1200.190	0.280	343.6	Decision	0
+results/GraphColouring/0050-graph_colouring-145-0_4176.asp.out	unk	unk	outof time	143	1200.567	1200.390	1200.090	0.300	293.7	Decision	0
+results/GraphColouring/0050-graph_colouring-145-0_5568.asp.out	unk	unk	complete	20	347.099	345.950	345.890	0.060	77.2	Decision	0
+results/GraphColouring/0050-graph_colouring-145-0_6960.asp.out	unk	unk	complete	20	0.949	0.540	0.500	0.040	39.8	Decision	0
+results/GraphColouring/0051-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.093	0.830	0.780	0.050	60.0	Decision	0
+results/GraphColouring/0051-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.695	1200.550	1200.240	0.310	302.3	Decision	0
+results/GraphColouring/0051-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1201.116	1200.980	1200.760	0.220	266.3	Decision	0
+results/GraphColouring/0051-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.382	1200.240	1200.020	0.220	244.1	Decision	0
+results/GraphColouring/0051-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	6.143	5.800	5.760	0.040	64.9	Decision	0
+results/GraphColouring/0052-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	0.776	0.530	0.490	0.040	39.0	Decision	0
+results/GraphColouring/0052-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.914	1200.770	1200.440	0.330	287.8	Decision	0
+results/GraphColouring/0052-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1201.030	1200.850	1200.440	0.410	306.7	Decision	0
+results/GraphColouring/0052-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.955	1200.840	1200.690	0.150	146.5	Decision	0
+results/GraphColouring/0052-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	3.252	2.860	2.810	0.050	60.8	Decision	0
+results/GraphColouring/0053-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	0.926	0.550	0.500	0.050	40.0	Decision	0
+results/GraphColouring/0053-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.950	1200.810	1200.500	0.310	351.7	Decision	0
+results/GraphColouring/0053-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1203.094	1201.000	1199.730	1.270	307.1	Decision	0
+results/GraphColouring/0053-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.692	1200.590	1200.450	0.140	178.2	Decision	0
+results/GraphColouring/0053-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	3.506	3.170	3.120	0.050	57.8	Decision	0
+results/GraphColouring/0054-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.092	0.840	0.800	0.040	55.9	Decision	0
+results/GraphColouring/0054-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.683	1200.530	1200.240	0.290	423.2	Decision	0
+results/GraphColouring/0054-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.822	1200.660	1200.110	0.550	369.8	Decision	0
+results/GraphColouring/0054-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.227	1200.090	1199.840	0.250	247.0	Decision	0
+results/GraphColouring/0054-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	4.056	3.710	3.670	0.040	58.9	Decision	0
+results/GraphColouring/0055-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	0.938	0.690	0.650	0.040	56.6	Decision	0
+results/GraphColouring/0055-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.921	1200.790	1200.370	0.420	318.7	Decision	0
+results/GraphColouring/0055-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.467	1200.330	1199.990	0.340	320.6	Decision	0
+results/GraphColouring/0055-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.749	1200.620	1200.380	0.240	147.1	Decision	0
+results/GraphColouring/0055-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	4.051	3.450	3.400	0.050	60.2	Decision	0
+results/GraphColouring/0056-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.092	0.850	0.800	0.050	61.1	Decision	0
+results/GraphColouring/0056-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.552	1200.400	1200.110	0.290	331.0	Decision	0
+results/GraphColouring/0056-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1201.217	1201.000	1200.430	0.570	424.2	Decision	0
+results/GraphColouring/0056-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1201.019	1200.890	1200.670	0.220	201.1	Decision	0
+results/GraphColouring/0056-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	5.113	4.770	4.720	0.050	62.0	Decision	0
+results/GraphColouring/0057-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.069	0.710	0.640	0.070	49.8	Decision	0
+results/GraphColouring/0057-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.833	1200.550	1200.240	0.310	366.3	Decision	0
+results/GraphColouring/0057-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.238	1200.020	1199.610	0.410	369.4	Decision	0
+results/GraphColouring/0057-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.474	1200.320	1200.080	0.240	228.9	Decision	0
+results/GraphColouring/0057-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	3.496	3.140	3.100	0.040	58.3	Decision	0
+results/GraphColouring/0058-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.079	0.830	0.780	0.050	56.8	Decision	0
+results/GraphColouring/0058-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1201.161	1200.980	1200.660	0.320	322.9	Decision	0
+results/GraphColouring/0058-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.587	1200.430	1200.090	0.340	289.5	Decision	0
+results/GraphColouring/0058-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1201.193	1200.900	1200.620	0.280	129.1	Decision	0
+results/GraphColouring/0058-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	2.160	1.780	1.750	0.030	57.2	Decision	0
+results/GraphColouring/0059-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.113	0.880	0.830	0.050	61.5	Decision	0
+results/GraphColouring/0059-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.186	1200.050	1199.660	0.390	326.3	Decision	0
+results/GraphColouring/0059-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.796	1200.660	1200.370	0.290	266.9	Decision	0
+results/GraphColouring/0059-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.471	1200.190	1200.050	0.140	146.9	Decision	0
+results/GraphColouring/0059-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	3.470	3.120	3.080	0.040	60.5	Decision	0
+results/GraphColouring/0060-graph_colouring-150-0_1440.asp.out	unk	unk	complete	10	1.067	0.820	0.800	0.020	58.9	Decision	0
+results/GraphColouring/0060-graph_colouring-150-0_2880.asp.out	unk	unk	outof time	143	1200.979	1200.820	1200.490	0.330	343.3	Decision	0
+results/GraphColouring/0060-graph_colouring-150-0_4320.asp.out	unk	unk	outof time	143	1200.412	1200.260	1200.010	0.250	251.4	Decision	0
+results/GraphColouring/0060-graph_colouring-150-0_5760.asp.out	unk	unk	outof time	143	1200.441	1200.280	1200.150	0.130	129.1	Decision	0
+results/GraphColouring/0060-graph_colouring-150-0_7200.asp.out	unk	unk	complete	20	2.671	2.320	2.290	0.030	57.7	Decision	0
+results/GraphColouring/encoding-amosum-amo.asp.out	unk	unk	complete	0	0.146	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-amosum-eo.asp.out	unk	unk	complete	0	0.146	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-checker.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-checker-full-amo.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-checker-full-eo.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-checker-meta-amo.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-checker-meta-eo.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-clingo-lp-amo.asp.out	unk	unk	complete	0	0.146	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-flingo-amo.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-meta-all.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-meta.asp.out	unk	unk	complete	0	0.158	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-meta-nbamo_asp.asp.out	unk	unk	complete	0	0.144	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-meta-nbamo_prop.asp.out	unk	unk	complete	0	0.148	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-amosum-all.asp.out	unk	unk	complete	0	0.144	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-amosum.asp.out	unk	unk	complete	0	0.155	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-amosum-nbamo_asp.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-amosum-nbamo_prop.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-eosum-all.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-metapropagator-eosum.asp.out	unk	unk	complete	0	0.158	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-plain-amo.asp.out	unk	unk	complete	0	0.144	0.000	0.000	0.000	0.0	Decision	0
+results/GraphColouring/encoding-plain-eo.asp.out	unk	unk	complete	0	0.144	0.000	0.000	0.000	0.0	Decision	0
