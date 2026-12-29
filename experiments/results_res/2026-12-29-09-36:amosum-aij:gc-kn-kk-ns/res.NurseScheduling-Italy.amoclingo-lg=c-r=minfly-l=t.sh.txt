@@ -1,0 +1,223 @@
+results/NurseScheduling-Italy/028d-014n-s000-v00-barely_sat.asp.out	unk	unk	complete	10	1.043	0.750	0.700	0.050	60.7	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v00-direct_unsat.asp.out	unk	unk	complete	20	26.443	25.220	25.130	0.090	66.2	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.767	1200.520	1200.430	0.090	101.4	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v00-sat.asp.out	unk	unk	complete	10	1.323	0.800	0.760	0.040	50.6	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v01-barely_sat.asp.out	unk	unk	complete	10	1.070	0.570	0.500	0.070	37.5	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v01-direct_unsat.asp.out	unk	unk	complete	20	30.039	28.800	28.750	0.050	67.9	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v01-joint_unsat.asp.out	unk	unk	outof time	143	1201.162	1200.890	1200.750	0.140	83.9	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v01-sat.asp.out	unk	unk	complete	10	1.154	0.790	0.720	0.070	60.6	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v02-barely_sat.asp.out	unk	unk	complete	10	1.044	0.610	0.570	0.040	52.0	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v02-direct_unsat.asp.out	unk	unk	complete	20	8.271	7.520	7.450	0.070	66.8	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.412	1200.300	1200.230	0.070	75.1	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v02-sat.asp.out	unk	unk	complete	10	0.914	0.510	0.500	0.010	51.2	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v03-barely_sat.asp.out	unk	unk	complete	10	0.731	0.390	0.350	0.040	37.0	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v03-direct_unsat.asp.out	unk	unk	complete	20	7.230	6.610	6.570	0.040	67.3	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.671	1200.600	1200.560	0.040	76.2	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v03-sat.asp.out	unk	unk	complete	10	0.903	0.620	0.570	0.050	37.8	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v04-barely_sat.asp.out	unk	unk	complete	10	0.770	0.530	0.490	0.040	52.3	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v04-direct_unsat.asp.out	unk	unk	complete	20	2.174	1.840	1.770	0.070	66.8	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.400	1200.300	1200.240	0.060	77.3	Decision	0
+results/NurseScheduling-Italy/028d-014n-s000-v04-sat.asp.out	unk	unk	complete	10	0.915	0.500	0.460	0.040	37.5	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v00-barely_sat.asp.out	unk	unk	complete	10	1.211	0.850	0.780	0.070	76.3	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v00-direct_unsat.asp.out	unk	unk	complete	20	26.204	25.010	24.930	0.080	96.3	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.760	1200.590	1200.480	0.110	122.6	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v00-sat.asp.out	unk	unk	complete	10	1.254	1.050	0.970	0.080	77.6	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v01-barely_sat.asp.out	unk	unk	complete	10	1.226	0.780	0.710	0.070	89.4	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v01-direct_unsat.asp.out	unk	unk	complete	20	39.501	38.310	38.250	0.060	98.4	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.359	1200.170	1200.060	0.110	118.6	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v01-sat.asp.out	unk	unk	complete	10	1.241	0.930	0.870	0.060	98.8	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v02-barely_sat.asp.out	unk	unk	complete	10	1.111	0.690	0.610	0.080	76.5	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v02-direct_unsat.asp.out	unk	unk	complete	20	6.501	6.130	6.070	0.060	98.1	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v02-joint_unsat.asp.out	unk	unk	outof time	143	1201.018	1200.850	1200.730	0.120	114.9	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v02-sat.asp.out	unk	unk	complete	10	1.425	0.960	0.880	0.080	99.3	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v03-barely_sat.asp.out	unk	unk	complete	10	1.106	0.810	0.750	0.060	98.6	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v03-direct_unsat.asp.out	unk	unk	complete	20	7.682	7.050	6.970	0.080	98.2	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.729	1200.580	1200.450	0.130	127.2	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v03-sat.asp.out	unk	unk	complete	10	1.233	0.980	0.910	0.070	99.2	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v04-barely_sat.asp.out	unk	unk	complete	10	1.089	0.840	0.800	0.040	94.5	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v04-direct_unsat.asp.out	unk	unk	complete	20	2.636	2.270	2.180	0.090	98.4	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.288	1200.140	1200.050	0.090	112.9	Decision	0
+results/NurseScheduling-Italy/028d-028n-s003-v04-sat.asp.out	unk	unk	complete	10	1.263	0.950	0.860	0.090	99.7	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v00-barely_sat.asp.out	unk	unk	complete	10	1.094	0.660	0.620	0.040	68.5	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v00-direct_unsat.asp.out	unk	unk	outof time	143	1201.305	1201.030	1200.960	0.070	93.4	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.979	1200.810	1200.670	0.140	115.2	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v00-sat.asp.out	unk	unk	complete	10	0.939	0.650	0.610	0.040	60.6	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v01-barely_sat.asp.out	unk	unk	complete	10	0.889	0.630	0.600	0.030	62.3	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.644	1200.500	1200.400	0.100	96.4	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.443	1200.280	1200.160	0.120	112.5	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v01-sat.asp.out	unk	unk	complete	10	0.934	0.670	0.600	0.070	69.1	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v02-barely_sat.asp.out	unk	unk	complete	10	0.931	0.680	0.620	0.060	60.9	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v02-direct_unsat.asp.out	unk	unk	outof time	143	1200.657	1200.520	1200.470	0.050	95.1	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.576	1200.420	1200.290	0.130	99.0	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v02-sat.asp.out	unk	unk	complete	10	0.920	0.630	0.570	0.060	60.4	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v03-barely_sat.asp.out	unk	unk	complete	10	0.945	0.660	0.610	0.050	69.1	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.609	1200.530	1200.430	0.100	98.1	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.235	1200.150	1200.090	0.060	91.6	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v03-sat.asp.out	unk	unk	complete	10	0.919	0.520	0.500	0.020	54.5	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v04-barely_sat.asp.out	unk	unk	complete	10	0.765	0.500	0.470	0.030	60.7	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v04-direct_unsat.asp.out	unk	unk	outof time	143	1201.118	1200.990	1200.920	0.070	96.1	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.503	1200.420	1200.310	0.110	98.0	Decision	0
+results/NurseScheduling-Italy/042d-014n-s001-v04-sat.asp.out	unk	unk	complete	10	1.057	0.830	0.790	0.040	57.8	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v00-barely_sat.asp.out	unk	unk	complete	10	1.412	1.060	0.940	0.120	119.3	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v00-direct_unsat.asp.out	unk	unk	outof time	143	1202.167	1200.850	1200.110	0.740	131.7	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.515	1200.390	1200.250	0.140	145.1	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v00-sat.asp.out	unk	unk	complete	10	1.246	0.930	0.860	0.070	119.9	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v01-barely_sat.asp.out	unk	unk	complete	10	1.404	1.190	1.070	0.120	108.9	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.781	1200.590	1200.510	0.080	134.8	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.923	1200.810	1200.710	0.100	148.8	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v01-sat.asp.out	unk	unk	complete	10	1.902	1.450	1.390	0.060	120.1	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v02-barely_sat.asp.out	unk	unk	complete	10	1.671	1.280	1.200	0.080	120.3	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v02-direct_unsat.asp.out	unk	unk	outof time	143	1201.210	1201.030	1200.940	0.090	131.6	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.750	1200.650	1200.540	0.110	144.2	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v02-sat.asp.out	unk	unk	complete	10	1.932	1.610	1.500	0.110	120.3	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v03-barely_sat.asp.out	unk	unk	complete	10	1.419	1.200	1.090	0.110	120.6	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.276	1200.180	1200.070	0.110	136.0	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.399	1200.210	1200.110	0.100	140.6	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v03-sat.asp.out	unk	unk	complete	10	2.183	1.490	1.410	0.080	121.3	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v04-barely_sat.asp.out	unk	unk	complete	10	1.270	0.940	0.860	0.080	120.4	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v04-direct_unsat.asp.out	unk	unk	outof time	143	1201.172	1200.990	1200.890	0.100	133.6	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.792	1200.380	1200.090	0.290	148.5	Decision	0
+results/NurseScheduling-Italy/042d-028n-s004-v04-sat.asp.out	unk	unk	complete	10	1.903	1.530	1.430	0.100	120.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v00-barely_sat.asp.out	unk	unk	complete	10	1.086	0.810	0.740	0.070	84.2	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.487	1200.330	1200.270	0.060	103.0	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v00-joint_unsat.asp.out	unk	unk	outof time	143	1201.172	1201.020	1200.930	0.090	121.5	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v00-sat.asp.out	unk	unk	complete	10	1.076	0.790	0.730	0.060	88.9	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v01-barely_sat.asp.out	unk	unk	complete	10	1.099	0.820	0.770	0.050	89.1	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.300	1200.200	1200.130	0.070	109.5	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v01-joint_unsat.asp.out	unk	unk	outof time	143	1201.002	1200.830	1200.650	0.180	134.4	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v01-sat.asp.out	unk	unk	complete	10	1.100	0.820	0.760	0.060	88.3	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v02-barely_sat.asp.out	unk	unk	complete	10	0.917	0.640	0.590	0.050	88.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v02-direct_unsat.asp.out	unk	unk	outof time	143	1200.470	1200.350	1200.250	0.100	106.1	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.920	1200.780	1200.700	0.080	113.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v02-sat.asp.out	unk	unk	complete	10	1.241	0.960	0.890	0.070	88.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v03-barely_sat.asp.out	unk	unk	complete	10	0.943	0.720	0.650	0.070	88.7	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.343	1200.250	1200.160	0.090	110.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v03-joint_unsat.asp.out	unk	unk	outof time	143	1201.176	1200.960	1200.820	0.140	118.1	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v03-sat.asp.out	unk	unk	complete	10	1.103	0.870	0.800	0.070	88.9	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v04-barely_sat.asp.out	unk	unk	complete	10	1.074	0.680	0.600	0.080	88.7	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v04-direct_unsat.asp.out	unk	unk	outof time	143	1200.740	1200.630	1200.510	0.120	111.3	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.180	1200.070	1199.950	0.120	121.8	Decision	0
+results/NurseScheduling-Italy/056d-014n-s002-v04-sat.asp.out	unk	unk	complete	10	1.087	0.670	0.640	0.030	88.7	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v00-barely_sat.asp.out	unk	unk	complete	10	1.410	1.120	1.040	0.080	137.3	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.835	1200.570	1200.480	0.090	151.3	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v00-joint_unsat.asp.out	unk	unk	outof time	143	1201.240	1201.000	1200.830	0.170	187.4	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v00-sat.asp.out	unk	unk	complete	10	1.392	0.970	0.900	0.070	126.6	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v01-barely_sat.asp.out	unk	unk	complete	10	1.402	1.090	1.020	0.070	110.8	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.580	1200.410	1200.270	0.140	157.2	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.551	1200.260	1200.010	0.250	200.0	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v01-sat.asp.out	unk	unk	complete	10	2.442	2.130	2.030	0.100	140.7	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v02-barely_sat.asp.out	unk	unk	complete	10	1.627	1.150	1.040	0.110	140.7	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v02-direct_unsat.asp.out	unk	unk	outof time	143	1201.209	1201.050	1200.940	0.110	154.2	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v02-joint_unsat.asp.out	unk	unk	outof time	143	1201.190	1201.040	1200.890	0.150	168.8	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v02-sat.asp.out	unk	unk	complete	10	2.800	2.390	2.300	0.090	141.0	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v03-barely_sat.asp.out	unk	unk	complete	10	1.447	0.980	0.850	0.130	141.4	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.397	1200.250	1200.130	0.120	159.7	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.540	1200.350	1200.160	0.190	175.3	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v03-sat.asp.out	unk	unk	complete	10	2.227	1.840	1.730	0.110	140.6	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v04-barely_sat.asp.out	unk	unk	complete	10	1.650	1.240	1.130	0.110	141.6	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v04-direct_unsat.asp.out	unk	unk	outof time	143	1201.057	1200.950	1200.780	0.170	160.0	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.772	1200.440	1200.280	0.160	176.7	Decision	0
+results/NurseScheduling-Italy/056d-028n-s005-v04-sat.asp.out	unk	unk	complete	10	2.777	2.350	2.270	0.080	141.0	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v00-barely_sat.asp.out	unk	unk	complete	10	2.211	1.780	1.610	0.170	171.4	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.835	1200.690	1200.500	0.190	221.3	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v00-joint_unsat.asp.out	unk	unk	outof time	143	1201.101	1200.960	1200.780	0.180	229.5	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v00-sat.asp.out	unk	unk	complete	10	2.110	1.650	1.460	0.190	214.6	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v01-barely_sat.asp.out	unk	unk	complete	10	2.258	1.890	1.710	0.180	214.6	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v01-direct_unsat.asp.out	unk	unk	outof time	143	1201.009	1200.800	1200.590	0.210	229.0	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.732	1200.570	1200.340	0.230	244.4	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v01-sat.asp.out	unk	unk	complete	10	4.736	4.310	4.180	0.130	215.9	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v02-barely_sat.asp.out	unk	unk	complete	10	2.215	1.750	1.610	0.140	213.9	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v02-direct_unsat.asp.out	unk	unk	outof time	143	1200.157	1200.020	1199.780	0.240	224.4	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v02-joint_unsat.asp.out	unk	unk	outof time	143	1201.019	1200.890	1200.670	0.220	235.1	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v02-sat.asp.out	unk	unk	complete	10	5.662	5.300	5.140	0.160	215.3	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v03-barely_sat.asp.out	unk	unk	complete	10	1.947	1.340	1.240	0.100	132.1	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.586	1200.420	1200.250	0.170	230.5	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v03-joint_unsat.asp.out	unk	unk	outof time	143	1201.960	1200.390	1199.280	1.110	268.4	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v03-sat.asp.out	unk	unk	complete	10	3.889	3.390	3.240	0.150	216.2	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v04-barely_sat.asp.out	unk	unk	complete	10	2.533	2.150	1.990	0.160	215.5	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v04-direct_unsat.asp.out	unk	unk	outof time	143	1200.362	1200.130	1199.800	0.330	229.0	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.965	1200.830	1200.560	0.270	288.7	Decision	0
+results/NurseScheduling-Italy/056d-042n-s007-v04-sat.asp.out	unk	unk	complete	10	24.751	23.590	23.420	0.170	225.0	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v00-barely_sat.asp.out	unk	unk	complete	10	2.208	1.900	1.780	0.120	166.1	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.824	1200.710	1200.570	0.140	194.8	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.227	1200.110	1199.970	0.140	197.9	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v00-sat.asp.out	unk	unk	complete	10	2.198	1.800	1.650	0.150	183.3	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v01-barely_sat.asp.out	unk	unk	complete	10	2.168	1.600	1.510	0.090	157.2	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.376	1200.180	1200.000	0.180	210.0	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v01-joint_unsat.asp.out	unk	unk	outof time	143	1200.886	1200.720	1200.440	0.280	240.9	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v01-sat.asp.out	unk	unk	complete	10	3.797	3.380	3.230	0.150	184.5	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v02-barely_sat.asp.out	unk	unk	complete	10	1.958	1.600	1.480	0.120	183.4	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v02-direct_unsat.asp.out	unk	unk	outof time	143	1200.523	1200.390	1200.240	0.150	206.5	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.358	1200.240	1200.040	0.200	215.6	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v02-sat.asp.out	unk	unk	complete	10	7.197	6.450	6.330	0.120	184.4	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v03-barely_sat.asp.out	unk	unk	complete	10	2.195	1.760	1.560	0.200	172.3	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.272	1200.090	1199.900	0.190	208.5	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.327	1200.160	1199.980	0.180	210.7	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v03-sat.asp.out	unk	unk	complete	10	3.308	2.960	2.840	0.120	184.7	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v04-barely_sat.asp.out	unk	unk	outof time	143	1200.338	1200.230	1200.000	0.230	246.2	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v04-direct_unsat.asp.out	unk	unk	outof time	143	1200.598	1200.470	1200.340	0.130	206.8	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.745	1200.310	1199.830	0.480	247.6	Decision	0
+results/NurseScheduling-Italy/084d-028n-s006-v04-sat.asp.out	unk	unk	outof time	143	1201.094	1200.970	1200.760	0.210	275.5	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v00-barely_sat.asp.out	unk	unk	complete	10	2.736	2.170	1.940	0.230	287.3	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.610	1200.520	1200.240	0.280	296.2	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v00-joint_unsat.asp.out	unk	unk	outof time	143	1201.019	1200.930	1200.630	0.300	347.9	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v00-sat.asp.out	unk	unk	complete	10	3.071	2.680	2.450	0.230	288.8	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v01-barely_sat.asp.out	unk	unk	complete	10	3.010	2.320	2.070	0.250	290.9	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v01-direct_unsat.asp.out	unk	unk	outof time	143	1201.053	1200.820	1200.580	0.240	307.7	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v01-joint_unsat.asp.out	unk	unk	outof time	143	1201.201	1201.060	1200.760	0.300	344.1	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v01-sat.asp.out	unk	unk	complete	10	5.531	4.960	4.800	0.160	290.8	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v02-barely_sat.asp.out	unk	unk	complete	10	2.761	2.450	2.230	0.220	291.0	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v02-direct_unsat.asp.out	unk	unk	outof time	143	1201.048	1200.850	1200.630	0.220	302.3	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.232	1200.110	1199.760	0.350	327.7	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v02-sat.asp.out	unk	unk	complete	10	13.030	12.390	12.230	0.160	291.3	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v03-barely_sat.asp.out	unk	unk	complete	10	2.669	2.300	2.100	0.200	292.1	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v03-direct_unsat.asp.out	unk	unk	outof time	143	1201.144	1200.910	1200.670	0.240	309.3	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.360	1200.140	1199.830	0.310	322.7	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v03-sat.asp.out	unk	unk	complete	10	8.928	8.310	8.070	0.240	292.5	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v04-barely_sat.asp.out	unk	unk	outof time	143	1200.651	1200.530	1200.090	0.440	372.7	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v04-direct_unsat.asp.out	unk	unk	outof time	143	1201.220	1200.980	1200.690	0.290	297.3	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.909	1200.720	1199.200	1.520	332.5	Decision	0
+results/NurseScheduling-Italy/084d-042n-s008-v04-sat.asp.out	unk	unk	complete	10	173.140	170.910	170.560	0.350	327.5	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v00-barely_sat.asp.out	unk	unk	complete	10	4.052	3.600	3.270	0.330	430.4	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v00-direct_unsat.asp.out	unk	unk	outof time	143	1200.272	1200.150	1199.360	0.790	433.7	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v00-joint_unsat.asp.out	unk	unk	outof time	143	1200.977	1200.840	1200.240	0.600	500.5	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v00-sat.asp.out	unk	unk	complete	10	6.725	6.350	6.040	0.310	434.5	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v01-barely_sat.asp.out	unk	unk	complete	10	9.617	8.310	7.890	0.420	506.4	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v01-direct_unsat.asp.out	unk	unk	outof time	143	1200.974	1200.780	1200.180	0.600	457.6	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v01-joint_unsat.asp.out	unk	unk	outof time	143	1201.050	1200.770	1200.180	0.590	476.0	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v01-sat.asp.out	unk	unk	complete	10	9.413	8.720	8.390	0.330	435.2	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v02-barely_sat.asp.out	unk	unk	complete	10	4.651	4.280	3.940	0.340	435.4	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v02-direct_unsat.asp.out	unk	unk	outof time	143	1200.242	1200.040	1199.490	0.550	454.3	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v02-joint_unsat.asp.out	unk	unk	outof time	143	1200.307	1200.060	1199.410	0.650	458.1	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v02-sat.asp.out	unk	unk	outof time	143	1200.646	1200.430	1199.850	0.580	510.9	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v03-barely_sat.asp.out	unk	unk	complete	10	4.364	3.720	3.370	0.350	436.9	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v03-direct_unsat.asp.out	unk	unk	outof time	143	1200.512	1200.260	1199.760	0.500	448.2	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v03-joint_unsat.asp.out	unk	unk	outof time	143	1200.759	1200.350	1199.370	0.980	490.4	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v03-sat.asp.out	unk	unk	complete	10	15.643	14.980	14.600	0.380	437.1	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v04-barely_sat.asp.out	unk	unk	outof time	143	1201.224	1200.930	1200.180	0.750	504.8	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v04-direct_unsat.asp.out	unk	unk	outof time	143	1201.219	1200.980	1200.360	0.620	449.8	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v04-joint_unsat.asp.out	unk	unk	outof time	143	1200.413	1200.250	1199.410	0.840	502.0	Decision	0
+results/NurseScheduling-Italy/084d-056n-s009-v04-sat.asp.out	unk	unk	complete	10	710.473	709.200	708.720	0.480	557.3	Decision	0
+results/NurseScheduling-Italy/10nurses.asp_italy.out	unk	unk	complete	10	96.618	95.440	95.240	0.200	242.5	Decision	0
+results/NurseScheduling-Italy/164nurses.asp_italy.out	unk	unk	outof memory	143	37.668	36.780	30.800	5.980	9466.8	Decision	0
+results/NurseScheduling-Italy/20nurses.asp_italy.out	unk	unk	outof time	143	1200.389	1200.070	1199.090	0.980	639.9	Decision	0
+results/NurseScheduling-Italy/41nurses.asp_italy.out	unk	unk	outof time	143	1201.385	1200.600	1197.660	2.940	1224.5	Decision	0
+results/NurseScheduling-Italy/82nurses.asp_italy.out	unk	unk	outof time	143	1203.023	1200.910	1192.770	8.140	3414.0	Decision	0
+results/NurseScheduling-Italy/encoding-amosum-amo.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding.asp.out	unk	unk	complete	0	0.144	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-checker-full.asp.out	unk	unk	complete	0	0.146	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-checker-meta.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-clingo-lp.asp.out	unk	unk	complete	0	0.152	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-flingo.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta-all.asp.out	unk	unk	complete	0	0.146	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta-gccasp_day.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta-gccasp_nurse.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta-gcccnt_nurse.asp.out	unk	unk	complete	0	0.147	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-meta-nogcc_eoasp.asp.out	unk	unk	complete	0	0.160	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator-all.asp.out	unk	unk	complete	0	0.149	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator.asp.out	unk	unk	complete	0	0.143	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator-gccasp_day.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator-gccasp_nurse.asp.out	unk	unk	complete	0	0.145	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator-gcccnt_nurse.asp.out	unk	unk	complete	0	0.153	0.000	0.000	0.000	0.0	Decision	0
+results/NurseScheduling-Italy/encoding-metapropagator-nogcc_eoasp.asp.out	unk	unk	complete	0	0.155	0.000	0.000	0.000	0.0	Decision	0

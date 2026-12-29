@@ -1,0 +1,128 @@
+results/Kakuro/encoding-amosum-amo.asp.out	unk	unk	complete	0	0.151	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding.asp.out	unk	unk	complete	0	0.129	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-checker-full.asp.out	unk	unk	complete	0	0.142	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-checker-meta.asp.out	unk	unk	complete	0	0.139	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-clingo-lp.asp.out	unk	unk	complete	0	0.141	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-flingo.asp.out	unk	unk	complete	0	0.142	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-meta.asp.out	unk	unk	complete	0	0.129	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/encoding-metapropagator.asp.out	unk	unk	complete	0	0.142	0.000	0.000	0.000	0.0	Decision	0
+results/Kakuro/kakuro-b05x05-s000-joint_unsat.asp.out	unk	unk	complete	20	84.138	82.750	82.460	0.290	330.1	Decision	0
+results/Kakuro/kakuro-b05x05-s000-loose_sat.asp.out	unk	unk	complete	10	2.167	1.610	1.420	0.190	266.0	Decision	0
+results/Kakuro/kakuro-b05x05-s000-sum_unsat.asp.out	unk	unk	outof time	143	1200.493	1200.210	1199.810	0.400	382.6	Decision	0
+results/Kakuro/kakuro-b05x05-s000-tight_sat.asp.out	unk	unk	complete	10	2.639	2.240	1.980	0.260	265.6	Decision	0
+results/Kakuro/kakuro-b05x05-s001-joint_unsat.asp.out	unk	unk	complete	20	25.694	24.320	24.070	0.250	324.9	Decision	0
+results/Kakuro/kakuro-b05x05-s001-loose_sat.asp.out	unk	unk	complete	10	1.924	1.420	1.220	0.200	265.9	Decision	0
+results/Kakuro/kakuro-b05x05-s001-sum_unsat.asp.out	unk	unk	outof time	143	1200.607	1200.070	1199.080	0.990	388.2	Decision	0
+results/Kakuro/kakuro-b05x05-s001-tight_sat.asp.out	unk	unk	complete	10	2.448	1.620	1.400	0.220	266.8	Decision	0
+results/Kakuro/kakuro-b05x05-s002-joint_unsat.asp.out	unk	unk	complete	20	51.962	50.650	50.260	0.390	327.6	Decision	0
+results/Kakuro/kakuro-b05x05-s002-loose_sat.asp.out	unk	unk	complete	10	2.118	1.580	1.400	0.180	268.3	Decision	0
+results/Kakuro/kakuro-b05x05-s002-sum_unsat.asp.out	unk	unk	outof time	143	1202.515	1201.060	1200.010	1.050	369.7	Decision	0
+results/Kakuro/kakuro-b05x05-s002-tight_sat.asp.out	unk	unk	complete	10	1.979	1.300	1.100	0.200	268.4	Decision	0
+results/Kakuro/kakuro-b05x05-s003-joint_unsat.asp.out	unk	unk	complete	20	36.286	35.020	34.710	0.310	326.3	Decision	0
+results/Kakuro/kakuro-b05x05-s003-loose_sat.asp.out	unk	unk	complete	10	3.467	3.160	2.980	0.180	267.3	Decision	0
+results/Kakuro/kakuro-b05x05-s003-sum_unsat.asp.out	unk	unk	outof time	143	1200.546	1200.400	1200.060	0.340	371.4	Decision	0
+results/Kakuro/kakuro-b05x05-s003-tight_sat.asp.out	unk	unk	complete	10	1.939	1.570	1.350	0.220	266.6	Decision	0
+results/Kakuro/kakuro-b05x05-s004-joint_unsat.asp.out	unk	unk	complete	20	59.605	58.370	58.100	0.270	328.8	Decision	0
+results/Kakuro/kakuro-b05x05-s004-loose_sat.asp.out	unk	unk	complete	10	2.253	1.880	1.670	0.210	266.8	Decision	0
+results/Kakuro/kakuro-b05x05-s004-sum_unsat.asp.out	unk	unk	outof time	143	1200.954	1200.730	1200.230	0.500	380.2	Decision	0
+results/Kakuro/kakuro-b05x05-s004-tight_sat.asp.out	unk	unk	complete	10	2.713	2.330	2.160	0.170	265.9	Decision	0
+results/Kakuro/kakuro-b06x06-s000-joint_unsat.asp.out	unk	unk	complete	20	58.423	57.110	56.530	0.580	565.6	Decision	0
+results/Kakuro/kakuro-b06x06-s000-loose_sat.asp.out	unk	unk	complete	10	3.164	2.830	2.540	0.290	484.9	Decision	0
+results/Kakuro/kakuro-b06x06-s000-sum_unsat.asp.out	unk	unk	outof time	143	1201.465	1201.070	1200.000	1.070	611.9	Decision	0
+results/Kakuro/kakuro-b06x06-s000-tight_sat.asp.out	unk	unk	complete	10	4.633	4.000	3.660	0.340	483.9	Decision	0
+results/Kakuro/kakuro-b06x06-s001-joint_unsat.asp.out	unk	unk	complete	20	64.899	63.600	62.930	0.670	565.0	Decision	0
+results/Kakuro/kakuro-b06x06-s001-loose_sat.asp.out	unk	unk	complete	10	7.582	6.910	6.550	0.360	484.2	Decision	0
+results/Kakuro/kakuro-b06x06-s001-sum_unsat.asp.out	unk	unk	outof time	143	1201.446	1200.860	1199.620	1.240	616.8	Decision	0
+results/Kakuro/kakuro-b06x06-s001-tight_sat.asp.out	unk	unk	complete	10	3.395	2.700	2.420	0.280	484.5	Decision	0
+results/Kakuro/kakuro-b06x06-s002-joint_unsat.asp.out	unk	unk	complete	20	61.549	60.290	59.790	0.500	565.3	Decision	0
+results/Kakuro/kakuro-b06x06-s002-loose_sat.asp.out	unk	unk	complete	10	4.026	3.620	3.260	0.360	485.2	Decision	0
+results/Kakuro/kakuro-b06x06-s002-sum_unsat.asp.out	unk	unk	outof time	143	1200.554	1200.240	1199.050	1.190	594.1	Decision	0
+results/Kakuro/kakuro-b06x06-s002-tight_sat.asp.out	unk	unk	complete	10	5.135	4.650	4.240	0.410	484.2	Decision	0
+results/Kakuro/kakuro-b06x06-s003-joint_unsat.asp.out	unk	unk	complete	20	48.488	47.230	46.790	0.440	564.6	Decision	0
+results/Kakuro/kakuro-b06x06-s003-loose_sat.asp.out	unk	unk	complete	10	3.223	2.780	2.440	0.340	485.1	Decision	0
+results/Kakuro/kakuro-b06x06-s003-sum_unsat.asp.out	unk	unk	outof time	143	1200.527	1200.010	1198.980	1.030	618.5	Decision	0
+results/Kakuro/kakuro-b06x06-s003-tight_sat.asp.out	unk	unk	complete	10	3.414	3.020	2.750	0.270	484.0	Decision	0
+results/Kakuro/kakuro-b06x06-s004-joint_unsat.asp.out	unk	unk	complete	20	54.717	53.410	52.730	0.680	565.1	Decision	0
+results/Kakuro/kakuro-b06x06-s004-loose_sat.asp.out	unk	unk	complete	10	7.353	6.310	5.930	0.380	486.3	Decision	0
+results/Kakuro/kakuro-b06x06-s004-sum_unsat.asp.out	unk	unk	outof time	143	1201.047	1200.890	1200.130	0.760	606.9	Decision	0
+results/Kakuro/kakuro-b06x06-s004-tight_sat.asp.out	unk	unk	complete	10	5.489	4.940	4.620	0.320	484.6	Decision	0
+results/Kakuro/kakuro-b07x07-s000-joint_unsat.asp.out	unk	unk	complete	20	87.100	85.790	84.890	0.900	939.5	Decision	0
+results/Kakuro/kakuro-b07x07-s000-loose_sat.asp.out	unk	unk	complete	10	4.850	4.400	3.840	0.560	836.5	Decision	0
+results/Kakuro/kakuro-b07x07-s000-sum_unsat.asp.out	unk	unk	outof time	143	1200.861	1200.350	1198.850	1.500	964.8	Decision	0
+results/Kakuro/kakuro-b07x07-s000-tight_sat.asp.out	unk	unk	complete	10	5.730	5.320	4.690	0.630	836.5	Decision	0
+results/Kakuro/kakuro-b07x07-s001-joint_unsat.asp.out	unk	unk	complete	20	98.564	97.310	96.520	0.790	939.4	Decision	0
+results/Kakuro/kakuro-b07x07-s001-loose_sat.asp.out	unk	unk	complete	10	12.566	11.370	10.770	0.600	839.2	Decision	0
+results/Kakuro/kakuro-b07x07-s001-sum_unsat.asp.out	unk	unk	outof time	143	1201.157	1200.910	1199.770	1.140	976.8	Decision	0
+results/Kakuro/kakuro-b07x07-s001-tight_sat.asp.out	unk	unk	complete	10	7.476	6.810	6.240	0.570	837.0	Decision	0
+results/Kakuro/kakuro-b07x07-s002-joint_unsat.asp.out	unk	unk	complete	20	68.576	67.320	66.530	0.790	939.6	Decision	0
+results/Kakuro/kakuro-b07x07-s002-loose_sat.asp.out	unk	unk	complete	10	26.121	24.950	24.350	0.600	841.7	Decision	0
+results/Kakuro/kakuro-b07x07-s002-sum_unsat.asp.out	unk	unk	outof time	143	1200.456	1200.010	1198.680	1.330	979.9	Decision	0
+results/Kakuro/kakuro-b07x07-s002-tight_sat.asp.out	unk	unk	complete	10	23.692	23.000	22.370	0.630	841.9	Decision	0
+results/Kakuro/kakuro-b07x07-s003-joint_unsat.asp.out	unk	unk	complete	20	83.684	82.450	81.770	0.680	939.4	Decision	0
+results/Kakuro/kakuro-b07x07-s003-loose_sat.asp.out	unk	unk	complete	10	15.451	14.770	14.180	0.590	837.4	Decision	0
+results/Kakuro/kakuro-b07x07-s003-sum_unsat.asp.out	unk	unk	outof time	143	1201.023	1200.610	1198.970	1.640	959.2	Decision	0
+results/Kakuro/kakuro-b07x07-s003-tight_sat.asp.out	unk	unk	complete	10	28.426	27.210	26.580	0.630	840.4	Decision	0
+results/Kakuro/kakuro-b07x07-s004-joint_unsat.asp.out	unk	unk	complete	20	78.825	77.580	77.000	0.580	949.9	Decision	0
+results/Kakuro/kakuro-b07x07-s004-loose_sat.asp.out	unk	unk	complete	10	5.741	5.360	4.830	0.530	836.6	Decision	0
+results/Kakuro/kakuro-b07x07-s004-sum_unsat.asp.out	unk	unk	outof time	143	1201.564	1201.000	1199.330	1.670	967.2	Decision	0
+results/Kakuro/kakuro-b07x07-s004-tight_sat.asp.out	unk	unk	complete	10	51.787	50.620	49.980	0.640	848.3	Decision	0
+results/Kakuro/kakuro-b08x08-s000-joint_unsat.asp.out	unk	unk	complete	20	44.056	42.770	41.690	1.080	1497.2	Decision	0
+results/Kakuro/kakuro-b08x08-s000-loose_sat.asp.out	unk	unk	complete	10	46.973	45.730	44.700	1.030	1379.8	Decision	0
+results/Kakuro/kakuro-b08x08-s000-sum_unsat.asp.out	unk	unk	outof time	143	1201.227	1200.970	1199.430	1.540	1523.4	Decision	0
+results/Kakuro/kakuro-b08x08-s000-tight_sat.asp.out	unk	unk	complete	10	29.331	28.130	27.200	0.930	1378.7	Decision	0
+results/Kakuro/kakuro-b08x08-s001-joint_unsat.asp.out	unk	unk	complete	20	69.242	67.900	66.790	1.110	1500.1	Decision	0
+results/Kakuro/kakuro-b08x08-s001-loose_sat.asp.out	unk	unk	complete	10	59.785	58.460	57.540	0.920	1387.6	Decision	0
+results/Kakuro/kakuro-b08x08-s001-sum_unsat.asp.out	unk	unk	outof time	143	1201.261	1200.150	1196.720	3.430	1521.3	Decision	0
+results/Kakuro/kakuro-b08x08-s001-tight_sat.asp.out	unk	unk	complete	10	215.047	213.690	212.600	1.090	1421.2	Decision	0
+results/Kakuro/kakuro-b08x08-s002-joint_unsat.asp.out	unk	unk	complete	20	68.645	67.360	66.420	0.940	1506.4	Decision	0
+results/Kakuro/kakuro-b08x08-s002-loose_sat.asp.out	unk	unk	complete	10	194.806	193.580	192.500	1.080	1405.6	Decision	0
+results/Kakuro/kakuro-b08x08-s002-sum_unsat.asp.out	unk	unk	outof time	143	1202.207	1200.900	1197.380	3.520	1514.1	Decision	0
+results/Kakuro/kakuro-b08x08-s002-tight_sat.asp.out	unk	unk	complete	10	78.780	77.520	76.580	0.940	1393.0	Decision	0
+results/Kakuro/kakuro-b08x08-s003-joint_unsat.asp.out	unk	unk	complete	20	98.478	97.130	95.870	1.260	1512.2	Decision	0
+results/Kakuro/kakuro-b08x08-s003-loose_sat.asp.out	unk	unk	complete	10	209.290	207.900	206.680	1.220	1413.2	Decision	0
+results/Kakuro/kakuro-b08x08-s003-sum_unsat.asp.out	unk	unk	outof time	143	1201.034	1200.670	1198.810	1.860	1522.1	Decision	0
+results/Kakuro/kakuro-b08x08-s003-tight_sat.asp.out	unk	unk	complete	10	68.467	67.220	66.270	0.950	1390.3	Decision	0
+results/Kakuro/kakuro-b08x08-s004-joint_unsat.asp.out	unk	unk	complete	20	140.327	138.830	137.410	1.420	1510.8	Decision	0
+results/Kakuro/kakuro-b08x08-s004-loose_sat.asp.out	unk	unk	complete	10	17.237	16.330	15.340	0.990	1375.2	Decision	0
+results/Kakuro/kakuro-b08x08-s004-sum_unsat.asp.out	unk	unk	outof time	143	1202.133	1201.100	1197.910	3.190	1507.3	Decision	0
+results/Kakuro/kakuro-b08x08-s004-tight_sat.asp.out	unk	unk	complete	10	61.747	60.500	59.570	0.930	1386.9	Decision	0
+results/Kakuro/kakuro-b09x09-s000-joint_unsat.asp.out	unk	unk	complete	20	140.190	138.230	136.430	1.800	2316.1	Decision	0
+results/Kakuro/kakuro-b09x09-s000-loose_sat.asp.out	unk	unk	complete	10	41.738	40.260	38.700	1.560	2146.1	Decision	0
+results/Kakuro/kakuro-b09x09-s000-sum_unsat.asp.out	unk	unk	outof time	143	1201.071	1200.290	1197.890	2.400	2295.1	Decision	0
+results/Kakuro/kakuro-b09x09-s000-tight_sat.asp.out	unk	unk	complete	10	139.170	137.860	136.350	1.510	2169.0	Decision	0
+results/Kakuro/kakuro-b09x09-s001-joint_unsat.asp.out	unk	unk	complete	20	728.605	726.680	724.220	2.460	2396.4	Decision	0
+results/Kakuro/kakuro-b09x09-s001-loose_sat.asp.out	unk	unk	complete	10	362.494	360.900	358.820	2.080	2204.6	Decision	0
+results/Kakuro/kakuro-b09x09-s001-sum_unsat.asp.out	unk	unk	outof time	143	1201.516	1200.630	1197.720	2.910	2275.3	Decision	0
+results/Kakuro/kakuro-b09x09-s001-tight_sat.asp.out	unk	unk	complete	10	366.939	365.350	363.470	1.880	2205.9	Decision	0
+results/Kakuro/kakuro-b09x09-s002-joint_unsat.asp.out	unk	unk	complete	20	679.270	677.880	675.710	2.170	2394.1	Decision	0
+results/Kakuro/kakuro-b09x09-s002-loose_sat.asp.out	unk	unk	complete	10	369.347	367.940	366.430	1.510	2196.7	Decision	0
+results/Kakuro/kakuro-b09x09-s002-sum_unsat.asp.out	unk	unk	outof time	143	1200.644	1200.240	1198.330	1.910	2290.1	Decision	0
+results/Kakuro/kakuro-b09x09-s002-tight_sat.asp.out	unk	unk	complete	10	330.202	328.490	326.550	1.940	2197.1	Decision	0
+results/Kakuro/kakuro-b09x09-s003-joint_unsat.asp.out	unk	unk	complete	20	804.413	801.260	797.750	3.510	2399.8	Decision	0
+results/Kakuro/kakuro-b09x09-s003-loose_sat.asp.out	unk	unk	complete	10	718.018	716.440	714.430	2.010	2240.2	Decision	0
+results/Kakuro/kakuro-b09x09-s003-sum_unsat.asp.out	unk	unk	outof time	143	1201.291	1200.790	1198.520	2.270	2281.0	Decision	0
+results/Kakuro/kakuro-b09x09-s003-tight_sat.asp.out	unk	unk	complete	10	612.486	610.530	608.740	1.790	2232.5	Decision	0
+results/Kakuro/kakuro-b09x09-s004-joint_unsat.asp.out	unk	unk	complete	20	319.600	317.470	315.170	2.300	2347.5	Decision	0
+results/Kakuro/kakuro-b09x09-s004-loose_sat.asp.out	unk	unk	complete	10	658.386	655.900	653.170	2.730	2247.5	Decision	0
+results/Kakuro/kakuro-b09x09-s004-sum_unsat.asp.out	unk	unk	outof time	143	1203.099	1200.730	1196.310	4.420	2293.9	Decision	0
+results/Kakuro/kakuro-b09x09-s004-tight_sat.asp.out	unk	unk	complete	10	212.773	210.530	208.480	2.050	2181.7	Decision	0
+results/Kakuro/kakuro-b10x10-s000-joint_unsat.asp.out	unk	unk	outof time	143	1201.885	1200.800	1196.920	3.880	3530.4	Decision	0
+results/Kakuro/kakuro-b10x10-s000-loose_sat.asp.out	unk	unk	outof time	143	1201.516	1200.890	1197.750	3.140	3355.1	Decision	0
+results/Kakuro/kakuro-b10x10-s000-sum_unsat.asp.out	unk	unk	outof time	143	1204.254	1200.200	1193.580	6.620	3353.2	Decision	0
+results/Kakuro/kakuro-b10x10-s000-tight_sat.asp.out	unk	unk	outof time	143	1203.686	1200.730	1194.350	6.380	3350.1	Decision	0
+results/Kakuro/kakuro-b10x10-s001-joint_unsat.asp.out	unk	unk	complete	20	158.210	156.490	153.970	2.520	3409.4	Decision	0
+results/Kakuro/kakuro-b10x10-s001-loose_sat.asp.out	unk	unk	outof time	143	1202.409	1200.730	1195.190	5.540	3345.3	Decision	0
+results/Kakuro/kakuro-b10x10-s001-sum_unsat.asp.out	unk	unk	outof time	143	1201.330	1200.030	1195.890	4.140	3347.0	Decision	0
+results/Kakuro/kakuro-b10x10-s001-tight_sat.asp.out	unk	unk	complete	10	1067.567	1065.330	1061.900	3.430	3334.1	Decision	0
+results/Kakuro/kakuro-b10x10-s002-joint_unsat.asp.out	unk	unk	complete	20	298.718	295.520	291.910	3.610	3445.5	Decision	0
+results/Kakuro/kakuro-b10x10-s002-loose_sat.asp.out	unk	unk	outof time	143	1201.838	1200.240	1196.140	4.100	3352.6	Decision	0
+results/Kakuro/kakuro-b10x10-s002-sum_unsat.asp.out	unk	unk	outof time	143	1201.101	1200.170	1196.480	3.690	3377.4	Decision	0
+results/Kakuro/kakuro-b10x10-s002-tight_sat.asp.out	unk	unk	outof time	143	1203.463	1200.040	1193.290	6.750	3362.1	Decision	0
+results/Kakuro/kakuro-b10x10-s003-joint_unsat.asp.out	unk	unk	outof time	143	1201.505	1200.570	1196.780	3.790	3546.5	Decision	0
+results/Kakuro/kakuro-b10x10-s003-loose_sat.asp.out	unk	unk	complete	10	176.734	175.020	172.450	2.570	3238.4	Decision	0
+results/Kakuro/kakuro-b10x10-s003-sum_unsat.asp.out	unk	unk	outof time	143	1201.788	1200.860	1197.160	3.700	3371.7	Decision	0
+results/Kakuro/kakuro-b10x10-s003-tight_sat.asp.out	unk	unk	complete	10	43.446	41.500	39.360	2.140	3215.4	Decision	0
+results/Kakuro/kakuro-b10x10-s004-joint_unsat.asp.out	unk	unk	complete	20	683.109	680.110	675.360	4.750	3490.3	Decision	0
+results/Kakuro/kakuro-b10x10-s004-loose_sat.asp.out	unk	unk	outof time	143	1203.684	1200.500	1193.930	6.570	3357.3	Decision	0
+results/Kakuro/kakuro-b10x10-s004-sum_unsat.asp.out	unk	unk	outof time	143	1202.161	1200.240	1195.470	4.770	3366.4	Decision	0
+results/Kakuro/kakuro-b10x10-s004-tight_sat.asp.out	unk	unk	complete	10	363.605	361.650	358.590	3.060	3288.8	Decision	0
